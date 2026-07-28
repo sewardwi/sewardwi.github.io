@@ -1,0 +1,41 @@
+# AI Anti-Aircraft Turret
+
+A browser game (player-flown plane vs. an automated turret) and a perception →
+prediction → control stack for shooting the plane down. All inference runs
+client-side; models are trained offline in Python and exported to ONNX.
+
+## Layout
+
+```
+anti-aircraft/
+  index.html        page served by GitHub Pages
+  game/game.js      fixed-timestep loop, plane physics, turret, projectiles, render
+  ai/intercept.js   closed-form constant-velocity intercept (analytic baseline)
+  ai/predictor.js   learned predictor — loads models/predictor.onnx via onnxruntime-web
+  ai/recorder.js    captures play sessions as JSON for offline training
+  models/           exported predictor.onnx + meta.json (created by training/export_onnx.py)
+```
+
+Training code lives at the repo root in `training/` (Python, not part of any
+build). See `training/README.md`.
+
+## What makes this an AI problem
+
+The turret has **finite projectile speed** and a **bounded slew rate**, so it
+must lead the target and start turning early. With instant bullets and instant
+aim the optimal policy is trivially "aim at the current pixel."
+
+## Build phases
+
+1. **Done — game + physics.** Player plane, turret with slew/speed limits, hit
+   detection, manual + analytic-AI (oracle state) turret, overlays, stats.
+2. **Pipeline ready — learned predictor.** In-browser data recording, GRU
+   predictor + training pipeline (`training/`), ONNX export, and a Const-vel vs
+   Learned turret toggle that intercepts along the predicted path. Run training
+   (`training/README.md`) to produce the model and beat the baseline.
+3. Vision perception: CNN regresses plane position from a stack of canvas
+   frames, replacing the oracle. Measure degradation vs. oracle.
+4. (Optional) RL controller benchmarked against the analytic controller.
+
+Each phase keeps the loop/physics/scoring identical and only swaps the
+perception/prediction front-end.

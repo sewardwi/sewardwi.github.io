@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { href: '/disc-golf/', label: 'Disc Golf' },
   { href: '/diffusion/', label: 'Diffusion Models' },
   { href: '/biefeld-brown/', label: 'Biefeld-Brown' },
+  { href: '/anti-aircraft/', label: 'AA Turret' },
 ];
 
 function Navbar() {

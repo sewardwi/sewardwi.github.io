@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Anti-Aircraft Turret — William Seward</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <style>
+    html, body { overscroll-behavior: none; }
+    #game { width: 100%; max-width: 960px; height: auto; aspect-ratio: 960 / 600;
+            background: #0b1220; border-radius: 10px; touch-action: none; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav id="navbar"></nav>
+  <script type="text/babel" src="/components/navbar.js"></script>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-2">AI Anti-Aircraft Turret</h1>
+    <p class="text-gray-600 mb-6">
+      Fly the plane; the turret tries to shoot it down. With finite bullet speed and a
+      bounded slew rate, the turret has to <em>lead</em> the target. Phase 1: playable game +
+      an analytic intercept turret reading perfect state. Later phases add a vision model
+      (CNN over the canvas) and a learned trajectory predictor.
+    </p>
+
+    <div class="flex flex-wrap gap-2 mb-3">
+      <button id="toggle-mode"
+        class="px-3 py-1.5 rounded bg-blue-600 text-white text-sm hover:bg-blue-700">Turret: AI</button>
+      <button id="toggle-source"
+        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Predictor: Const-vel</button>
+      <button id="toggle-overlay"
+        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Overlays: On</button>
+      <button id="toggle-record"
+        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Record</button>
+      <button id="download-data"
+        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Download</button>
+      <button id="reset-stats"
+        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Reset stats</button>
+    </div>
+
+    <canvas id="game"></canvas>
+
+    <p id="stats" class="mt-3 font-mono text-sm text-gray-700"></p>
+
+    <div class="mt-4 text-sm text-gray-600 space-y-1">
+      <p><span class="font-semibold">Fly:</span> Arrow keys / WASD — left·right turn, up·down throttle.</p>
+      <p><span class="font-semibold">Manual turret:</span> aim with the mouse, hold to fire.</p>
+      <p><span class="font-semibold">AI turret:</span> a pink ✕ marks the predicted intercept point; the dashed pink curve is the learned predicted path.</p>
+      <p><span class="font-semibold">Predictor:</span> <em>Const-vel</em> is the analytic baseline. <em>Learned</em> uses the ONNX model from <code>training/</code> (falls back to const-vel until you train &amp; export one).</p>
+      <p><span class="font-semibold">Record → Download:</span> capture your flight as a JSON session to train the predictor on real maneuvering.</p>
+    </div>
+  </main>
+
+  <!-- onnxruntime-web for in-browser inference of the learned predictor. -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+
+  <!-- Game scripts: plain JS, loaded after the DOM content above. -->
+  <script src="/anti-aircraft/ai/intercept.js"></script>
+  <script src="/anti-aircraft/ai/recorder.js"></script>
+  <script src="/anti-aircraft/ai/predictor.js"></script>
+  <script src="/anti-aircraft/game/game.js"></script>
+
+  <script data-goatcounter="https://wsewy4.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

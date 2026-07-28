@@ -2,4 +2,4 @@
 .claude/
 
 # Local scratch / work-in-progress
-training/
+__pycache__
