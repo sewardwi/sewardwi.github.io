@@ -38,6 +38,7 @@ def main():
         input_names=[C.INPUT_NAME], output_names=[C.OUTPUT_NAME],
         dynamic_axes={C.INPUT_NAME: {0: "batch"}, C.OUTPUT_NAME: {0: "batch"}},
         opset_version=17,
+        dynamo=False,
     )
     print(f"wrote {onnx_path}")
 
