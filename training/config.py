@@ -23,3 +23,23 @@ FIELD_H = 600.0
 
 INPUT_NAME = "history"
 OUTPUT_NAME = "future"
+
+# ---- Vision perception (Phase 3) ---------------------------------------------
+# A CNN regresses the plane's CURRENT position from a stack of low-res grayscale
+# frames that contain ONLY the plane (a dedicated perception buffer, not the
+# cluttered game canvas). It replaces the oracle position read; velocity is then
+# finite-differenced from successive estimates. These constants are exported into
+# models/vision_meta.json and mirrored by anti-aircraft/ai/vision.js.
+VIS_DOWNSCALE = 8                        # full-res px per perception px
+VIS_W = int(FIELD_W // VIS_DOWNSCALE)    # 120
+VIS_H = int(FIELD_H // VIS_DOWNSCALE)    # 75
+VIS_FRAMES = 3                           # stacked frames fed to the CNN
+VIS_STRIDE = 2                           # physics steps between stacked frames
+VIS_SS = 3                               # supersampling factor for anti-aliasing
+
+# Plane body polygon in local px (matches drawPlane() in game.js): an arrow
+# drawn as two triangles (A,B,C) and (A,C,D).
+PLANE_POLY = [(14.0, 0.0), (-10.0, -8.0), (-6.0, 0.0), (-10.0, 8.0)]
+
+VIS_INPUT_NAME = "frames"
+VIS_OUTPUT_NAME = "pos"                   # normalized (x/FIELD_W, y/FIELD_H) in [0,1]

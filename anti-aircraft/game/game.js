@@ -51,6 +51,8 @@
     aiMode: true,
     overlays: true,
     predictorSource: 'const', // 'const' = analytic intercept, 'learned' = ONNX predictor
+    perception: 'oracle',     // 'oracle' = true state, 'vision' = CNN from pixels
+    visErr: null,             // smoothed |vision estimate - true| in px
     lastIntercept: null,
     elapsed: 0,
     shots: 0,
@@ -102,15 +104,55 @@
     if (state.plane.hitFlash > 0) state.plane.hitFlash -= dt;
   }
 
-  // Push the plane's true state to the recorder and the predictor's history.
+  // Push the plane's true state to the recorder, render the vision frame, and
+  // feed the predictor's history with whatever the turret can actually observe.
   function feedDataConsumers() {
     const p = state.plane;
     const v = planeVelocity(p);
-    if (window.Recorder) window.Recorder.push(state.elapsed, p, v);
+    if (window.Recorder) window.Recorder.push(state.elapsed, p, v); // labels: always true
+
+    // Vision always renders the plane-only frame; inference runs only when the
+    // turret is using vision (keeps the oracle path cost-free).
+    if (window.Vision) {
+      window.Vision.pushFrame(p);
+      if (state.aiMode && state.perception === 'vision') {
+        window.Vision.maybePredict();
+        trackVisionError(p);
+      }
+    }
+
+    // Predictor history uses sensed positions so the learned path reflects the
+    // observation source (oracle vs. vision).
     if (window.Predictor) {
-      window.Predictor.pushSample(p.x, p.y);
+      const s = sensedState();
+      window.Predictor.pushSample(s.x, s.y);
       if (state.aiMode && state.predictorSource === 'learned') window.Predictor.maybePredict();
     }
+  }
+
+  // The state the turret is allowed to see: true oracle state, or the CNN's
+  // pixel-derived estimate (with velocity finite-differenced by vision.js).
+  function sensedState() {
+    const p = state.plane;
+    if (state.perception === 'vision' && window.Vision && window.Vision.isReady()) {
+      const pos = window.Vision.getPosition();
+      if (pos) {
+        const vv = window.Vision.getVelocity() || { x: 0, y: 0 };
+        return { x: pos.x, y: pos.y, vx: vv.x, vy: vv.y, sensed: true };
+      }
+    }
+    const v = planeVelocity(p);
+    return { x: p.x, y: p.y, vx: v.x, vy: v.y, sensed: false };
+  }
+
+  // Smoothed live degradation metric: distance between the vision estimate and
+  // the true plane. Zero for the oracle by definition.
+  function trackVisionError(p) {
+    const pos = window.Vision && window.Vision.getPosition();
+    if (!pos) return;
+    const e = Math.hypot(pos.x - p.x, pos.y - p.y);
+    if (e > 200) return; // ignore transient spikes right after a screen wrap
+    state.visErr = state.visErr == null ? e : state.visErr * 0.9 + e * 0.1;
   }
 
   function updatePlane(dt) {
@@ -167,16 +209,18 @@
     if (wantFire && t.cooldownLeft <= 0) fire();
   }
 
-  // Pick the aim solution for AI mode. Returns {angle, point, t} or null.
+  // Pick the aim solution for AI mode. Returns {angle, point, t} or null. Uses
+  // sensed state (oracle or vision) for both the learned path (fed upstream) and
+  // the constant-velocity fallback here.
   function solveAim() {
-    const p = state.plane;
+    const s = sensedState();
     if (state.predictorSource === 'learned') {
       const path = window.Predictor && window.Predictor.getPath();
       if (path) return interceptAlongPath(path);
       // fall through to constant-velocity if the learned path isn't ready
     }
     return window.Intercept.solve(
-      { x: p.x, y: p.y }, planeVelocity(p),
+      { x: s.x, y: s.y }, { x: s.vx, y: s.vy },
       { x: TURRET.x, y: TURRET.y }, TURRET.projectileSpeed
     );
   }
@@ -327,6 +371,19 @@
       }
     }
 
+    // vision position estimate (green ring) — how well the CNN tracks the plane
+    if (state.aiMode && state.perception === 'vision') {
+      const pos = window.Vision && window.Vision.getPosition();
+      if (pos) {
+        ctx.strokeStyle = 'rgba(74,222,128,0.9)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, PLANE.radius + 5, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+      }
+    }
+
     // predicted intercept marker
     if (state.aiMode && state.lastIntercept) {
       const pt = state.lastIntercept.point;
@@ -344,7 +401,7 @@
   let statsEl, modeBtn, overlayBtn;
   let statsAccum = 0;
 
-  let sourceBtn, recordBtn, downloadBtn;
+  let sourceBtn, perceptionBtn, recordBtn, downloadBtn;
 
   function refreshStats() {
     if (!statsEl) return;
@@ -359,10 +416,21 @@
         src = '   Predictor: const-velocity';
       }
     }
+    let perc = '';
+    if (state.aiMode) {
+      if (state.perception === 'vision') {
+        const ready = window.Vision && window.Vision.isReady();
+        perc = ready
+          ? `   Perception: vision (~${state.visErr != null ? state.visErr.toFixed(1) : '--'}px err)`
+          : `   Perception: vision→oracle (${window.Vision ? window.Vision.status() : 'n/a'})`;
+      } else {
+        perc = '   Perception: oracle';
+      }
+    }
     const rec = window.Recorder && window.Recorder.isArmed()
       ? `   ● REC ${window.Recorder.count()}` : '';
     statsEl.textContent =
-      `Mode: ${state.aiMode ? 'AI' : 'Manual'}${src}   ` +
+      `Mode: ${state.aiMode ? 'AI' : 'Manual'}${perc}${src}   ` +
       `Shots: ${state.shots}   Hits: ${state.hits}   Hit rate: ${rate}%${rec}`;
   }
 
@@ -371,6 +439,7 @@
     modeBtn = document.getElementById('toggle-mode');
     overlayBtn = document.getElementById('toggle-overlay');
     sourceBtn = document.getElementById('toggle-source');
+    perceptionBtn = document.getElementById('toggle-perception');
     recordBtn = document.getElementById('toggle-record');
     downloadBtn = document.getElementById('download-data');
     const resetBtn = document.getElementById('reset-stats');
@@ -388,6 +457,13 @@
       state.predictorSource = state.predictorSource === 'const' ? 'learned' : 'const';
       sourceBtn.textContent = state.predictorSource === 'learned'
         ? 'Predictor: Learned' : 'Predictor: Const-vel';
+      refreshStats();
+    });
+    if (perceptionBtn) perceptionBtn.addEventListener('click', () => {
+      state.perception = state.perception === 'oracle' ? 'vision' : 'oracle';
+      state.visErr = null;
+      perceptionBtn.textContent = state.perception === 'vision'
+        ? 'Perception: Vision' : 'Perception: Oracle';
       refreshStats();
     });
     recordBtn.addEventListener('click', () => {
@@ -416,6 +492,7 @@
     bindInput(canvas);
     wireControls();
     if (window.Predictor) window.Predictor.init('/anti-aircraft/models');
+    if (window.Vision) window.Vision.init('/anti-aircraft/models');
     refreshStats();
 
     let last = performance.now();

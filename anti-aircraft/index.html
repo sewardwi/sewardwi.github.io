@@ -32,6 +32,8 @@
         class="px-3 py-1.5 rounded bg-blue-600 text-white text-sm hover:bg-blue-700">Turret: AI</button>
       <button id="toggle-source"
         class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Predictor: Const-vel</button>
+      <button id="toggle-perception"
+        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Perception: Oracle</button>
       <button id="toggle-overlay"
         class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Overlays: On</button>
       <button id="toggle-record"
@@ -51,6 +53,7 @@
       <p><span class="font-semibold">Manual turret:</span> aim with the mouse, hold to fire.</p>
       <p><span class="font-semibold">AI turret:</span> a pink ✕ marks the predicted intercept point; the dashed pink curve is the learned predicted path.</p>
       <p><span class="font-semibold">Predictor:</span> <em>Const-vel</em> is the analytic baseline. <em>Learned</em> uses the ONNX model from <code>training/</code> (falls back to const-vel until you train &amp; export one).</p>
+      <p><span class="font-semibold">Perception:</span> <em>Oracle</em> reads the plane's true position. <em>Vision</em> instead regresses it from pixels with a CNN (green ring = estimate); the stats show the live tracking error vs. the oracle.</p>
       <p><span class="font-semibold">Record → Download:</span> capture your flight as a JSON session to train the predictor on real maneuvering.</p>
     </div>
   </main>
@@ -62,6 +65,7 @@
   <script src="/anti-aircraft/ai/intercept.js"></script>
   <script src="/anti-aircraft/ai/recorder.js"></script>
   <script src="/anti-aircraft/ai/predictor.js"></script>
+  <script src="/anti-aircraft/ai/vision.js"></script>
   <script src="/anti-aircraft/game/game.js"></script>
 
   <script data-goatcounter="https://wsewy4.goatcounter.com/count"

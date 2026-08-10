@@ -1,0 +1,12 @@
+{
+  "w": 120,
+  "h": 75,
+  "frames": 3,
+  "stride": 2,
+  "downscale": 8,
+  "ss": 3,
+  "field_w": 960.0,
+  "field_h": 600.0,
+  "input_name": "frames",
+  "output_name": "pos"
+}
