@@ -121,8 +121,12 @@ const smoothstep = (e0, e1, x) => {
 /* ---------- hero background: a live ripple tank ---------- */
 
 // Two drifting point sources interfere on a dot lattice; the cursor adds a third.
-function WaveField() {
+// Optional getHole() returns the on-screen box of content to keep clear plus a
+// 0–1 strength; the field leaves a soft oval gap around that box.
+function WaveField({ getHole }) {
   const ref = React.useRef(null);
+  const getHoleRef = React.useRef(getHole);
+  getHoleRef.current = getHole;
 
   React.useEffect(() => {
     const canvas = ref.current;
@@ -135,18 +139,40 @@ function WaveField() {
 
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
-      const narrow = w < 768;
       const sources = [
         { x: w * (0.14 + 0.04 * Math.sin(t * 0.21)), y: h * (0.32 + 0.1 * Math.cos(t * 0.17)), a: 1 },
         { x: w * (0.86 + 0.04 * Math.cos(t * 0.13)), y: h * (0.7 + 0.08 * Math.sin(t * 0.19)), a: 1 },
       ];
       if (pointer.s > 0.01) sources.push({ x: pointer.x, y: pointer.y, a: 1.6 * pointer.s });
 
+      // Clear zone: a pill hugging the content box (plus a margin), with a soft
+      // edge. It fills back in as the content fades out on scroll.
+      let hole = null;
+      const box = getHoleRef.current ? getHoleRef.current() : null;
+      if (box && box.strength > 0.01 && box.width > 0) {
+        const cr = canvas.getBoundingClientRect();
+        const hx = box.width / 2 + 28, hy = box.height / 2 + 28;
+        hole = {
+          cx: box.left - cr.left + box.width / 2,
+          cy: box.top - cr.top + box.height / 2,
+          hx, hy, r: Math.min(hx, hy),
+          s: box.strength,
+        };
+      }
+
       for (let y = GAP / 2; y < h; y += GAP) {
         const fadeY = smoothstep(0, 0.14, y / h) * smoothstep(0, 0.14, 1 - y / h);
         for (let x = GAP / 2; x < w; x += GAP) {
-          // Keep the field off the centered name and buttons; the cursor reveals it locally.
-          let m = (narrow ? 0.2 : smoothstep(0.17, 0.42, Math.abs(x / w - 0.5))) * fadeY;
+          let m = fadeY;
+          if (hole) {
+            // Signed distance to the pill: negative inside, 0 on its edge.
+            const qx = Math.abs(x - hole.cx) - (hole.hx - hole.r);
+            const qy = Math.abs(y - hole.cy) - (hole.hy - hole.r);
+            const ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+            const d = Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx, qy), 0) - hole.r;
+            m *= 1 - hole.s * (1 - smoothstep(0, 56, d));
+          }
+          // The cursor still reveals the field locally, even inside the oval.
           if (pointer.s > 0.01) {
             const dx = x - pointer.x, dy = y - pointer.y;
             m = Math.max(m, pointer.s * 0.5 * Math.exp(-(dx * dx + dy * dy) / 45000));
@@ -197,6 +223,9 @@ function WaveField() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!running) draw(4);
+      // With reduced motion there is only this static frame: redraw it once the
+      // web font has loaded, since the name's width (and so the oval) changes.
+      if (REDUCED_MOTION && document.fonts) document.fonts.ready.then(() => { if (!running) draw(4); });
     }
 
     const onMove = (e) => {
@@ -229,11 +258,50 @@ function WaveField() {
 
 function Hero() {
   const delay = (ms) => ({ animationDelay: `${ms}ms` });
+  const contentRef = React.useRef(null);
+  const blockRef = React.useRef(null); // the name + buttons: the field keeps an oval clear around it
+  const fadeRef = React.useRef(1);     // current opacity of the hero content (1 → 0 on scroll)
+
+  const getHole = React.useCallback(() => {
+    const el = blockRef.current;
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height, strength: fadeRef.current };
+  }, []);
+
+  // As the page scrolls, the name and buttons fade out and drift up at half
+  // speed, so the focus areas (and everything below) slide up past them.
+  React.useEffect(() => {
+    const el = contentRef.current;
+    if (!el || REDUCED_MOTION) return undefined;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = Math.max(0, window.scrollY);
+      const faded = smoothstep(0, el.offsetHeight * 0.6, y); // gone after ~60% of the area
+      fadeRef.current = 1 - faded;
+      el.style.opacity = String(1 - faded);
+      el.style.transform = y > 0 ? `translate3d(0, ${(y * 0.5).toFixed(1)}px, 0)` : '';
+      el.style.pointerEvents = faded > 0.95 ? 'none' : '';
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section className="relative overflow-hidden border-b border-zinc-900/[0.06] bg-white">
-      <WaveField />
-      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-28">
-        <div className="flex flex-col items-center text-center">
+    // One screen tall (see .hero-screen): the focus areas sit on the bottom edge on load.
+    <section className="hero-screen relative flex flex-col overflow-hidden border-b border-zinc-900/[0.06] bg-white">
+      <WaveField getHole={getHole} />
+      <div ref={contentRef}
+        className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-20">
+        <div ref={blockRef} className="flex flex-col items-center self-center text-center">
           <h1 className="rise text-5xl font-semibold tracking-[-0.045em] text-zinc-900 sm:text-7xl">
             William Seward
           </h1>
@@ -266,7 +334,7 @@ function Hero() {
       <div className="relative border-t border-zinc-900/[0.06] bg-white/70 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl divide-y divide-zinc-900/[0.06] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
           {FOCUS_AREAS.map((f, i) => (
-            <div key={f.title} className={`rise py-6 sm:py-7 ${['sm:pr-8', 'sm:px-8', 'sm:pl-8'][i]}`} style={delay(240 + i * 60)}>
+            <div key={f.title} className={`rise py-4 sm:py-7 ${['sm:pr-8', 'sm:px-8', 'sm:pl-8'][i]}`} style={delay(240 + i * 60)}>
               <p className="flex items-center gap-2 text-sm font-medium text-zinc-900">
                 <span className={`h-1.5 w-1.5 rounded-full ${f.dot}`} />
                 {f.title}

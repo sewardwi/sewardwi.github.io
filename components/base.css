@@ -43,6 +43,14 @@ html, body { overscroll-behavior: none; }
           mask-image: linear-gradient(to left, #000 10%, transparent 70%);
 }
 
+/* Home hero: one screen tall below the nav (56px + 1px hairline), so the focus
+   areas sit flush with the bottom of the viewport on load (svh ignores mobile
+   toolbars). */
+.hero-screen {
+  min-height: calc(100vh - 3.5rem - 1px);
+  min-height: calc(100svh - 3.5rem - 1px);
+}
+
 /* Entrance animation for content rendered by React after load. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
