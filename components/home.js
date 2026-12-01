@@ -137,16 +137,16 @@ function WaveField() {
       ctx.clearRect(0, 0, w, h);
       const narrow = w < 768;
       const sources = [
-        { x: w * (0.7 + 0.05 * Math.sin(t * 0.21)), y: h * (0.3 + 0.1 * Math.cos(t * 0.17)), a: 1 },
-        { x: w * (0.9 + 0.04 * Math.cos(t * 0.13)), y: h * (0.78 + 0.08 * Math.sin(t * 0.19)), a: 1 },
+        { x: w * (0.14 + 0.04 * Math.sin(t * 0.21)), y: h * (0.32 + 0.1 * Math.cos(t * 0.17)), a: 1 },
+        { x: w * (0.86 + 0.04 * Math.cos(t * 0.13)), y: h * (0.7 + 0.08 * Math.sin(t * 0.19)), a: 1 },
       ];
       if (pointer.s > 0.01) sources.push({ x: pointer.x, y: pointer.y, a: 1.6 * pointer.s });
 
       for (let y = GAP / 2; y < h; y += GAP) {
         const fadeY = smoothstep(0, 0.14, y / h) * smoothstep(0, 0.14, 1 - y / h);
         for (let x = GAP / 2; x < w; x += GAP) {
-          // Keep the field off the text column; the cursor reveals it locally.
-          let m = (narrow ? 0.2 : smoothstep(0.36, 0.74, x / w)) * fadeY;
+          // Keep the field off the centered name and buttons; the cursor reveals it locally.
+          let m = (narrow ? 0.2 : smoothstep(0.17, 0.42, Math.abs(x / w - 0.5))) * fadeY;
           if (pointer.s > 0.01) {
             const dx = x - pointer.x, dy = y - pointer.y;
             m = Math.max(m, pointer.s * 0.5 * Math.exp(-(dx * dx + dy * dy) / 45000));
@@ -233,17 +233,11 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-zinc-900/[0.06] bg-white">
       <WaveField />
       <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-28">
-        <div>
+        <div className="flex flex-col items-center text-center">
           <h1 className="rise text-5xl font-semibold tracking-[-0.045em] text-zinc-900 sm:text-7xl">
             William Seward
           </h1>
-          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-zinc-600 sm:text-xl" style={delay(120)}>
-            I build simulations, models, and software where{' '}
-            <span className="text-zinc-900">quantum computing</span>,{' '}
-            <span className="text-zinc-900">machine learning</span>, and{' '}
-            <span className="text-zinc-900">aerospace</span> meet, then turn the physics into things you can play with.
-          </p>
-          <div className="rise mt-10 flex flex-wrap items-center gap-3" style={delay(180)}>
+          <div className="rise mt-10 flex flex-wrap items-center justify-center gap-3" style={delay(180)}>
             <a href="#projects"
               className="group inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-700">
               View projects
