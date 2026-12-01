@@ -1,8 +1,9 @@
 /*
- * Building blocks shared by the base pages (home, section landing pages,
- * project pages). Visualization pages don't load this file.
+ * Building blocks shared by every page except the AI turret game: home,
+ * about, section landing pages, project pages, and the lab (visualization)
+ * pages, which use LabPage, VizSection and LAB_UI at the bottom of this file.
  *
- * Load order: navbar.js → ui.js → page script → footer.js
+ * Load order: navbar.js → ui.js → page/visualization scripts → footer.js
  */
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -332,5 +333,109 @@ function SectionPage({ eyebrow, title, description, art: Art, accent = 'indigo',
         </ol>
       </main>
     </>
+  );
+}
+
+/* ---------- lab pages (the visualization pages) ---------- */
+
+// Each lab keeps the accent it has on the home page. `accent` drives sliders
+// and section numbers through the --lab-accent CSS variable set by LabPage.
+const LAB_THEMES = {
+  quantum:         { name: 'Quantum Computing',    href: '/quantum/',       accent: '#4f46e5', dot: 'bg-indigo-500' },
+  rocketry:        { name: 'Rocketry',             href: '/rocketry/',      accent: '#f97316', dot: 'bg-orange-500' },
+  diffusion:       { name: 'Diffusion Models',     href: '/diffusion/',     accent: '#c026d3', dot: 'bg-fuchsia-500' },
+  'disc-golf':     { name: 'Disc Golf Physics',    href: '/disc-golf/',     accent: '#0284c7', dot: 'bg-sky-500' },
+  'biefeld-brown': { name: 'Biefeld-Brown Effect', href: '/biefeld-brown/', accent: '#d97706', dot: 'bg-amber-500' },
+  'langtons-ant':  { name: "Langton's Ant",        href: '/langtons-ant/',  accent: '#059669', dot: 'bg-emerald-500' },
+};
+
+/*
+ * Shared class vocabulary for the insides of visualizations, so every lab
+ * looks like one site. Use these strings instead of ad-hoc gray/blue styling:
+ *   className: LAB_UI.btn            (JSX: className={LAB_UI.btn})
+ *   className: LAB_UI.panel + ' flex-1'
+ * Layout (flex/grid/gap/width) is still written per component; these cover
+ * surfaces, text and controls. None of them carry outer margins.
+ * `label` and `statLabel` are uppercase: wrap math or Greek inside them in a
+ * `normal-case` span, or ᾱ turns into Ᾱ.
+ */
+const LAB_UI = {
+  // Text
+  title: 'text-2xl font-semibold tracking-[-0.02em] text-zinc-900',          // a visualization's h2
+  lead: 'mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-600',          // the paragraph under it
+  heading: 'text-sm font-semibold text-zinc-900',                            // h3 inside a panel
+  label: 'font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400',  // tiny caption above a figure
+  caption: 'text-xs leading-relaxed text-zinc-500',                          // helper/footnote text
+  link: 'font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition hover:decoration-zinc-900',
+  // Surfaces
+  stage: 'rounded-2xl border border-zinc-900/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(24,24,27,0.04)] sm:p-6', // main interactive area
+  panel: 'rounded-xl border border-zinc-900/[0.07] bg-white p-4',            // sub-panel (inside a stage or standalone)
+  inset: 'rounded-lg border border-zinc-900/[0.06] bg-zinc-50 p-3',          // formula boxes, readout groups
+  dark: 'rounded-xl bg-[#0b1220] p-3 ring-1 ring-inset ring-white/[0.06] sm:p-4', // dark figure panels (keep their inner colors)
+  code: 'rounded-lg border border-zinc-900/[0.06] bg-zinc-50 px-3 py-2 font-mono text-[13px] text-zinc-800',
+  // Controls
+  btn: 'inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:pointer-events-none disabled:opacity-40',
+  btnSecondary: 'inline-flex items-center justify-center gap-1.5 rounded-full border border-zinc-900/10 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition hover:border-zinc-900/25 hover:text-zinc-900 disabled:pointer-events-none disabled:opacity-40',
+  segment: 'inline-flex flex-wrap gap-0.5 rounded-full border border-zinc-900/[0.08] bg-zinc-100 p-0.5', // wrapper for a button group / toggle
+  segmentItem: 'rounded-full px-3 py-1 text-xs font-medium text-zinc-500 transition hover:text-zinc-900',
+  segmentItemActive: 'rounded-full bg-white px-3 py-1 text-xs font-medium text-zinc-900 shadow-sm ring-1 ring-zinc-900/[0.06]',
+  field: 'flex flex-col gap-1.5',                                            // wraps a label + control
+  fieldLabel: 'flex items-center justify-between gap-3 text-xs font-medium text-zinc-500',
+  value: 'font-mono text-xs text-zinc-900',                                  // live numeric value next to a label
+  range: 'lab-range',                                                        // <input type="range">, takes the lab accent
+  select: 'rounded-lg border border-zinc-900/10 bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10',
+  check: 'h-4 w-4 rounded border-zinc-300 accent-zinc-900',
+  // Readouts
+  stat: 'rounded-xl border border-zinc-900/[0.06] bg-zinc-50 px-3 py-2.5',
+  statLabel: 'text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-400',
+  statValue: 'mt-1 font-mono text-sm text-zinc-900',
+};
+
+/*
+ * <LabPage lab title description [parent] [meta] [dark] [width]>
+ *   lab:     key of LAB_THEMES
+ *   parent:  true on pages inside a lab (quantum/*, rocketry/*): the eyebrow
+ *            becomes a link back to the lab's index page
+ *   meta:    optional small mono line under the description (counts, sources)
+ *   dark:    dark header for the dark rocketry simulations
+ * Children are usually <VizSection>s.
+ */
+function LabPage({ lab, title, description, parent = false, meta, dark = false, width = 'max-w-5xl', children }) {
+  const theme = LAB_THEMES[lab] || LAB_THEMES.quantum;
+  const EyebrowTag = parent ? 'a' : 'p';
+  return (
+    <div style={{ '--lab-accent': theme.accent }}>
+      <header className={`relative overflow-hidden border-b ${dark ? 'border-white/[0.08] bg-[#0a0a14]' : 'border-zinc-900/[0.06] bg-white'}`}>
+        <div className={`${dark ? 'bg-grid-dark' : 'bg-grid'} mask-fade-l absolute inset-0`} />
+        <div className={`rise relative mx-auto ${width} px-4 py-12 sm:px-6 sm:py-16`}>
+          <EyebrowTag {...(parent ? { href: theme.href } : {})}
+            className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${dark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-900'}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
+            {parent ? theme.name : 'Interactive lab'}
+          </EyebrowTag>
+          <h1 className={`mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl ${dark ? 'text-white' : 'text-zinc-900'}`}>{title}</h1>
+          {description && (
+            <div className={`mt-4 max-w-3xl text-lg leading-relaxed ${dark ? 'text-zinc-400' : 'text-zinc-600'}`}>{description}</div>
+          )}
+          {meta && (
+            <div className={`mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] ${dark ? 'text-zinc-500' : 'text-zinc-400'}`}>{meta}</div>
+          )}
+        </div>
+      </header>
+      <main className={`mx-auto ${width} px-4 pb-20 pt-12 sm:px-6 sm:pt-16`}>{children}</main>
+    </div>
+  );
+}
+
+// One visualization on a lab page: a numbered block separated by a hairline.
+// Leave out `index` on single-visualization pages.
+function VizSection({ index, dark = false, children }) {
+  return (
+    <section className={`border-t py-12 first:border-t-0 first:pt-0 sm:py-16 ${dark ? 'border-white/[0.08]' : 'border-zinc-900/[0.07]'}`}>
+      {index != null && (
+        <p className="mb-3 font-mono text-xs" style={{ color: 'var(--lab-accent)' }}>{String(index).padStart(2, '0')}</p>
+      )}
+      {children}
+    </section>
   );
 }

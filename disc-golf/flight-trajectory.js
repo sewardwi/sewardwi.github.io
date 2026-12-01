@@ -357,74 +357,85 @@ function FlightTrajectory() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-2">Flight Trajectory</h2>
-      <p className="text-gray-600 mb-4 text-sm">
+      <h2 className={LAB_UI.title}>Flight Trajectory</h2>
+      <p className={LAB_UI.lead}>
         Simulated flight path based on throw parameters. The disc turns right at high speed
         and fades left as it slows (RHBH throw). Yellow markers show disc bank angle.
       </p>
 
-      {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Release Speed: {speed} m/s ({(speed * 2.237).toFixed(0)} mph)
-          </label>
-          <input type="range" min="15" max="30" step="1" value={speed}
-            onChange={e => setSpeed(Number(e.target.value))} className="w-full" />
-        </div>
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Spin Rate: {spinRPM} RPM
-          </label>
-          <input type="range" min="400" max="1200" step="50" value={spinRPM}
-            onChange={e => setSpinRPM(Number(e.target.value))} className="w-full" />
-        </div>
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Hyzer Angle: {hyzerDeg}° {hyzerDeg > 0 ? '(hyzer)' : hyzerDeg < 0 ? '(anhyzer)' : '(flat)'}
-          </label>
-          <input type="range" min="-30" max="30" step="1" value={hyzerDeg}
-            onChange={e => setHyzerDeg(Number(e.target.value))} className="w-full" />
-        </div>
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Nose Angle: {noseDeg}° {noseDeg > 0 ? '(nose up)' : noseDeg < 0 ? '(nose down)' : '(level)'}
-          </label>
-          <input type="range" min="-15" max="15" step="1" value={noseDeg}
-            onChange={e => setNoseDeg(Number(e.target.value))} className="w-full" />
-        </div>
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">Disc Stability</label>
-          <div className="flex gap-2 mt-1">
-            {Object.entries(STABILITY_PRESETS).map(([key, val]) => (
-              <button key={key}
-                onClick={() => setStability(key)}
-                className={`px-3 py-1.5 rounded text-sm font-medium ${
-                  stability === key
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                }`}>
-                {val.name}
-              </button>
-            ))}
+      <div className="mt-6">
+        <div className={LAB_UI.stage}>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
+            {/* Canvases (draw() pins their CSS size inline; the ! classes let them shrink on small screens) */}
+            <div className="mx-auto w-full max-w-[580px] space-y-3">
+              <canvas ref={topCanvasRef} className="block !h-auto !w-full rounded-xl" />
+              <canvas ref={sideCanvasRef} className="block !h-auto !w-full rounded-xl" />
+            </div>
+
+            <aside className="mx-auto flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
+              {/* Controls */}
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Release Speed <span className={LAB_UI.value}>{speed} m/s ({(speed * 2.237).toFixed(0)} mph)</span>
+                </span>
+                <input type="range" min="15" max="30" step="1" value={speed}
+                  onChange={e => setSpeed(Number(e.target.value))} className={LAB_UI.range} />
+              </label>
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Spin Rate <span className={LAB_UI.value}>{spinRPM} RPM</span>
+                </span>
+                <input type="range" min="400" max="1200" step="50" value={spinRPM}
+                  onChange={e => setSpinRPM(Number(e.target.value))} className={LAB_UI.range} />
+              </label>
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Hyzer Angle <span className={LAB_UI.value}>{hyzerDeg}° {hyzerDeg > 0 ? '(hyzer)' : hyzerDeg < 0 ? '(anhyzer)' : '(flat)'}</span>
+                </span>
+                <input type="range" min="-30" max="30" step="1" value={hyzerDeg}
+                  onChange={e => setHyzerDeg(Number(e.target.value))} className={LAB_UI.range} />
+              </label>
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Nose Angle <span className={LAB_UI.value}>{noseDeg}° {noseDeg > 0 ? '(nose up)' : noseDeg < 0 ? '(nose down)' : '(level)'}</span>
+                </span>
+                <input type="range" min="-15" max="15" step="1" value={noseDeg}
+                  onChange={e => setNoseDeg(Number(e.target.value))} className={LAB_UI.range} />
+              </label>
+              <div className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>Disc Stability</span>
+                <div className={LAB_UI.segment}>
+                  {Object.entries(STABILITY_PRESETS).map(([key, val]) => (
+                    <button key={key}
+                      onClick={() => setStability(key)}
+                      className={`${stability === key ? LAB_UI.segmentItemActive : LAB_UI.segmentItem} flex-1`}>
+                      {val.name}
+                    </button>
+                  ))}
+                </div>
+                <span className={LAB_UI.caption}>
+                  Turn: {STABILITY_PRESETS[stability].turn} / Fade: {STABILITY_PRESETS[stability].fade}
+                </span>
+              </div>
+
+              {/* Flight summary */}
+              <dl className={LAB_UI.inset + ' space-y-2'}>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-sm text-zinc-600">Max height</dt>
+                  <dd className="font-mono text-sm text-zinc-900">{Math.max(...points.map(p => p.z)).toFixed(1)}m</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-sm text-zinc-600">Flight time</dt>
+                  <dd className="font-mono text-sm text-zinc-900">{points[points.length - 1].t.toFixed(1)}s</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-sm text-zinc-600">Lateral drift</dt>
+                  <dd className="font-mono text-sm text-zinc-900">{points[points.length - 1].y.toFixed(1)}m</dd>
+                </div>
+              </dl>
+            </aside>
           </div>
-          <p className="text-xs text-gray-400 mt-1">
-            Turn: {STABILITY_PRESETS[stability].turn} / Fade: {STABILITY_PRESETS[stability].fade}
-          </p>
         </div>
-      </div>
-
-      {/* Canvases */}
-      <div className="space-y-4">
-        <canvas ref={topCanvasRef} className="rounded-lg border border-gray-700 w-full max-w-[580px]" />
-        <canvas ref={sideCanvasRef} className="rounded-lg border border-gray-700 w-full max-w-[580px]" />
-      </div>
-
-      {/* Flight summary */}
-      <div className="mt-4 flex gap-6 text-sm text-gray-500">
-        <span>Max height: {Math.max(...points.map(p => p.z)).toFixed(1)}m</span>
-        <span>Flight time: {points[points.length - 1].t.toFixed(1)}s</span>
-        <span>Lateral drift: {points[points.length - 1].y.toFixed(1)}m</span>
       </div>
     </div>
   );
@@ -612,27 +623,37 @@ function StraightThrowChallenge() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-2">Why Throwing Straight Is So Hard</h2>
-      <p className="text-gray-600 mb-4 text-sm">
+      <h2 className={LAB_UI.title}>Why Throwing Straight Is So Hard</h2>
+      <p className={LAB_UI.lead}>
         Even tiny variations in release angles, speed, or spin cause the disc to curve dramatically.
         The green line shows a "perfect" throw. Each colored pair shows what happens when a single
         parameter is off by a small amount — everything else held constant.
       </p>
 
-      <div className="flex items-center gap-3 mb-4">
-        <label className="text-sm text-gray-600">Error magnitude:</label>
-        <input type="range" min="0.2" max="2.0" step="0.1" value={variationScale}
-          onChange={e => setVariationScale(Number(e.target.value))}
-          className="w-48" />
-        <span className="text-sm text-gray-500">{(variationScale * 100).toFixed(0)}%</span>
-      </div>
+      <div className="mt-6">
+        <div className={LAB_UI.stage}>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
+            {/* draw() pins the canvas CSS size inline; the ! classes let it shrink on small screens */}
+            <div className="mx-auto w-full max-w-[580px]">
+              <canvas ref={canvasRef} className="block !h-auto !w-full rounded-xl" />
+            </div>
 
-      <canvas ref={canvasRef} className="rounded-lg border border-gray-700 w-full max-w-[580px]" />
+            <aside className="mx-auto flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Error magnitude <span className={LAB_UI.value}>{(variationScale * 100).toFixed(0)}%</span>
+                </span>
+                <input type="range" min="0.2" max="2.0" step="0.1" value={variationScale}
+                  onChange={e => setVariationScale(Number(e.target.value))}
+                  className={LAB_UI.range} />
+              </label>
 
-      <div className="mt-4 text-sm text-gray-500 space-y-1">
-        <p>A typical amateur's release varies by ±3-5° in hyzer and nose angle, ±2-3 m/s in speed,
-          and ±100-200 RPM in spin. Pros reduce these to ±1-2° and ±1 m/s — and still rarely throw
-          perfectly straight.</p>
+              <p className={LAB_UI.caption}>A typical amateur's release varies by ±3-5° in hyzer and nose angle, ±2-3 m/s in speed,
+                and ±100-200 RPM in spin. Pros reduce these to ±1-2° and ±1 m/s — and still rarely throw
+                perfectly straight.</p>
+            </aside>
+          </div>
+        </div>
       </div>
     </div>
   );

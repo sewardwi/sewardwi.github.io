@@ -203,21 +203,30 @@ function VQEEnergyLandscape() {
       hovertemplate: 'θ₁: %{x:.2f}<br>θ₂: %{y:.2f}<br>E: %{z:.4f} Ha<extra>Step %{pointNumber}</extra>'
     });
 
+    // Light theme to match the site: transparent backgrounds, zinc-200 grid,
+    // zinc-500 ticks. Width follows the container (autosize + responsive).
+    // The 3D camera has a fixed vertical field of view, so a narrow plot crops
+    // the sides of the scene: step the camera back along the same viewing
+    // direction as the plot narrows (unchanged at desktop widths), and on phones
+    // also shorten the plot and drop its margins.
+    var plotWidth = plotRef.current.clientWidth;
+    var narrow = plotWidth < 400;
+    var zoomOut = Math.min(1.5, Math.max(1, 600 / plotWidth));
     var layout = {
       scene: {
-        xaxis: { title: 'θ₁', range: [0, Math.PI], color: '#9ca3af' },
-        yaxis: { title: 'θ₂', range: [0, Math.PI], color: '#9ca3af' },
-        zaxis: { title: 'Energy (Ha)', color: '#9ca3af' },
-        bgcolor: '#111827',
-        camera: { eye: { x: 1.5, y: 1.5, z: 0.8 } }
+        xaxis: { title: 'θ₁', range: [0, Math.PI], color: '#71717a', gridcolor: '#e4e4e7' },
+        yaxis: { title: 'θ₂', range: [0, Math.PI], color: '#71717a', gridcolor: '#e4e4e7' },
+        zaxis: { title: 'Energy (Ha)', color: '#71717a', gridcolor: '#e4e4e7' },
+        bgcolor: 'rgba(0,0,0,0)',
+        camera: { eye: { x: 1.5 * zoomOut, y: 1.5 * zoomOut, z: 0.8 * zoomOut } }
       },
-      paper_bgcolor: '#111827',
-      plot_bgcolor: '#111827',
-      font: { color: '#d1d5db', size: 11 },
-      margin: { l: 10, r: 10, t: 30, b: 10 },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { family: 'Geist, ui-sans-serif, system-ui', color: '#71717a', size: 11 },
+      margin: narrow ? { l: 0, r: 0, t: 0, b: 0 } : { l: 10, r: 10, t: 30, b: 10 },
       showlegend: false,
-      width: 600,
-      height: 420,
+      autosize: true,
+      height: narrow ? 300 : 420,
     };
 
     Plotly.react(plotRef.current, traces, layout, { responsive: true, displayModeBar: false });
@@ -239,112 +248,123 @@ function VQEEnergyLandscape() {
   var nParams = molecule === 'H2' ? 2 : 4;
 
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'VQE Energy Landscape'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'VQE Energy Landscape'),
+      React.createElement('p', { className: LAB_UI.lead },
         'The VQE optimizer navigates a parameterized energy surface to find the molecular ground state. ',
         'The 3D surface shows energy as a function of two variational parameters (θ₁, θ₂). ',
         'The red trajectory traces the optimizer\'s gradient descent path toward the minimum. ',
         'The green plane marks the exact ground state energy.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-4 mb-4' },
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-2' },
-          'Molecule:',
-          React.createElement('select', {
-            value: molecule,
-            onChange: function(e) { setMolecule(e.target.value); },
-            className: 'bg-gray-100 border rounded px-2 py-1 text-sm'
-          },
-            React.createElement('option', { value: 'H2' }, 'H₂'),
-            React.createElement('option', { value: 'LiH' }, 'LiH')
-          )
-        ),
-        React.createElement('button', {
-          onClick: function() { reset(); setPlaying(true); },
-          className: 'px-4 py-2 bg-indigo-600 text-white rounded text-sm font-medium'
-        }, 'Run Optimizer'),
-        playing ? React.createElement('button', {
-          onClick: function() { setPlaying(false); },
-          className: 'px-4 py-2 bg-yellow-600 text-white rounded text-sm font-medium'
-        }, 'Pause') : null,
-        React.createElement('button', {
-          onClick: reset,
-          className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium'
-        }, 'Reset'),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', { type: 'checkbox', checked: showExactPlane, onChange: function() { setShowExactPlane(!showExactPlane); } }),
-          'Show exact energy plane'
-        )
-      ),
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
 
-      // Main content: 3D plot + sidebar
-      React.createElement('div', { className: 'flex flex-col md:flex-row gap-4' },
-
-        // 3D Plot
-        React.createElement('div', { className: 'bg-gray-900 rounded-lg p-2 flex-1' },
-          React.createElement('div', { ref: plotRef, style: { width: '100%', maxWidth: '600px' } })
-        ),
-
-        // Sidebar
-        React.createElement('div', { className: 'w-full md:w-56 space-y-3' },
-
-          // Circuit ansatz
-          React.createElement('div', { className: 'bg-gray-900 rounded-lg p-3' },
-            React.createElement('div', { className: 'text-xs text-gray-400 mb-2' }, 'Circuit Ansatz'),
-            React.createElement('svg', { width: circW, height: circH, viewBox: '0 0 ' + circW + ' ' + circH, className: 'w-full' },
-              React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#111827', rx: 4 }),
-              // Two qubit wires
-              React.createElement('text', { x: 5, y: 30, fill: '#9ca3af', fontSize: '9' }, '|0⟩'),
-              React.createElement('line', { x1: 25, y1: 27, x2: circW - 10, y2: 27, stroke: '#4b5563', strokeWidth: 1 }),
-              React.createElement('text', { x: 5, y: 60, fill: '#9ca3af', fontSize: '9' }, '|0⟩'),
-              React.createElement('line', { x1: 25, y1: 57, x2: circW - 10, y2: 57, stroke: '#4b5563', strokeWidth: 1 }),
-              // Ry gates with current values
-              React.createElement('rect', { x: 40, y: 17, width: 40, height: 20, rx: 3, fill: '#1e1b4b', stroke: '#6366f1', strokeWidth: 1 }),
-              React.createElement('text', { x: 60, y: 30, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle' }, 'Ry(' + currentPoint.t1.toFixed(2) + ')'),
-              React.createElement('rect', { x: 40, y: 47, width: 40, height: 20, rx: 3, fill: '#1e1b4b', stroke: '#6366f1', strokeWidth: 1 }),
-              React.createElement('text', { x: 60, y: 60, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle' }, 'Ry(' + currentPoint.t2.toFixed(2) + ')'),
-              // CNOT
-              React.createElement('line', { x1: 105, y1: 27, x2: 105, y2: 57, stroke: '#6366f1', strokeWidth: 1 }),
-              React.createElement('circle', { cx: 105, cy: 27, r: 3, fill: '#6366f1' }),
-              React.createElement('circle', { cx: 105, cy: 57, r: 6, fill: 'none', stroke: '#6366f1', strokeWidth: 1.5 }),
-              React.createElement('line', { x1: 99, y1: 57, x2: 111, y2: 57, stroke: '#6366f1', strokeWidth: 1 }),
-              React.createElement('line', { x1: 105, y1: 51, x2: 105, y2: 63, stroke: '#6366f1', strokeWidth: 1 }),
-              // Measurement
-              React.createElement('rect', { x: 135, y: 19, width: 14, height: 14, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
-              React.createElement('text', { x: 142, y: 30, fill: '#60a5fa', fontSize: '8', textAnchor: 'middle' }, 'M'),
-              React.createElement('rect', { x: 135, y: 49, width: 14, height: 14, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
-              React.createElement('text', { x: 142, y: 60, fill: '#60a5fa', fontSize: '8', textAnchor: 'middle' }, 'M')
-            )
-          ),
-
-          // Current state info
-          React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-            React.createElement('div', { className: 'text-gray-500' }, 'Optimizer Step'),
-            React.createElement('div', { className: 'font-mono font-bold text-gray-700' }, animStep + ' / ' + maxStep)
-          ),
-          React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-            React.createElement('div', { className: 'text-gray-500' }, 'Current Energy'),
-            React.createElement('div', { className: 'font-mono font-bold text-indigo-600' }, currentPoint.energy.toFixed(4) + ' Ha')
-          ),
-          React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-            React.createElement('div', { className: 'text-gray-500' }, 'Exact Energy'),
-            React.createElement('div', { className: 'font-mono font-bold text-green-600' }, config.exactEnergy.toFixed(4) + ' Ha')
-          ),
-          React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-            React.createElement('div', { className: 'text-gray-500' }, 'Error'),
-            React.createElement('div', { className: 'font-mono font-bold text-red-500' },
-              (Math.abs(currentPoint.energy - config.exactEnergy) * 1000).toFixed(2) + ' mHa'
-            )
-          ),
-          React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-            React.createElement('div', { className: 'text-gray-500' }, 'Parameters'),
-            React.createElement('div', { className: 'font-mono text-gray-700' },
-              'θ₁ = ' + currentPoint.t1.toFixed(3)
+          // Controls
+          React.createElement('div', { className: 'flex flex-wrap items-center gap-x-6 gap-y-3' },
+            React.createElement('label', { className: LAB_UI.fieldLabel },
+              'Molecule',
+              React.createElement('select', {
+                value: molecule,
+                onChange: function(e) { setMolecule(e.target.value); },
+                className: LAB_UI.select
+              },
+                React.createElement('option', { value: 'H2' }, 'H₂'),
+                React.createElement('option', { value: 'LiH' }, 'LiH')
+              )
             ),
-            React.createElement('div', { className: 'font-mono text-gray-700' },
-              'θ₂ = ' + currentPoint.t2.toFixed(3)
+            React.createElement('div', { className: 'flex flex-wrap gap-2' },
+              React.createElement('button', {
+                onClick: function() { reset(); setPlaying(true); },
+                className: LAB_UI.btn
+              }, 'Run Optimizer'),
+              playing ? React.createElement('button', {
+                onClick: function() { setPlaying(false); },
+                className: LAB_UI.btnSecondary
+              }, 'Pause') : null,
+              React.createElement('button', {
+                onClick: reset,
+                className: LAB_UI.btnSecondary
+              }, 'Reset')
+            ),
+            React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+              React.createElement('input', { type: 'checkbox', checked: showExactPlane, onChange: function() { setShowExactPlane(!showExactPlane); }, className: LAB_UI.check }),
+              'Show exact energy plane'
+            )
+          ),
+
+          // Main content: 3D plot + sidebar
+          React.createElement('div', { className: 'mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_14rem]' },
+
+            // 3D Plot
+            React.createElement('div', { className: 'flex min-w-0 items-center rounded-xl border border-zinc-900/[0.07] bg-white p-2 sm:p-4' },
+              React.createElement('div', { ref: plotRef, style: { width: '100%', minWidth: 0 } })
+            ),
+
+            // Sidebar
+            React.createElement('div', { className: 'flex flex-col gap-3' },
+
+              // Circuit ansatz
+              React.createElement('div', { className: LAB_UI.dark },
+                React.createElement('div', { className: 'mx-auto max-w-xs' },
+                  React.createElement('div', { className: LAB_UI.label }, 'Circuit Ansatz'),
+                  React.createElement('svg', { width: circW, height: circH, viewBox: '0 0 ' + circW + ' ' + circH, className: 'mt-2 block h-auto w-full' },
+                    React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#111827', rx: 4 }),
+                    // Two qubit wires
+                    React.createElement('text', { x: 5, y: 30, fill: '#9ca3af', fontSize: '9' }, '|0⟩'),
+                    React.createElement('line', { x1: 25, y1: 27, x2: circW - 10, y2: 27, stroke: '#4b5563', strokeWidth: 1 }),
+                    React.createElement('text', { x: 5, y: 60, fill: '#9ca3af', fontSize: '9' }, '|0⟩'),
+                    React.createElement('line', { x1: 25, y1: 57, x2: circW - 10, y2: 57, stroke: '#4b5563', strokeWidth: 1 }),
+                    // Ry gates with current values
+                    React.createElement('rect', { x: 40, y: 17, width: 40, height: 20, rx: 3, fill: '#1e1b4b', stroke: '#6366f1', strokeWidth: 1 }),
+                    React.createElement('text', { x: 60, y: 30, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle' }, 'Ry(' + currentPoint.t1.toFixed(2) + ')'),
+                    React.createElement('rect', { x: 40, y: 47, width: 40, height: 20, rx: 3, fill: '#1e1b4b', stroke: '#6366f1', strokeWidth: 1 }),
+                    React.createElement('text', { x: 60, y: 60, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle' }, 'Ry(' + currentPoint.t2.toFixed(2) + ')'),
+                    // CNOT
+                    React.createElement('line', { x1: 105, y1: 27, x2: 105, y2: 57, stroke: '#6366f1', strokeWidth: 1 }),
+                    React.createElement('circle', { cx: 105, cy: 27, r: 3, fill: '#6366f1' }),
+                    React.createElement('circle', { cx: 105, cy: 57, r: 6, fill: 'none', stroke: '#6366f1', strokeWidth: 1.5 }),
+                    React.createElement('line', { x1: 99, y1: 57, x2: 111, y2: 57, stroke: '#6366f1', strokeWidth: 1 }),
+                    React.createElement('line', { x1: 105, y1: 51, x2: 105, y2: 63, stroke: '#6366f1', strokeWidth: 1 }),
+                    // Measurement
+                    React.createElement('rect', { x: 135, y: 19, width: 14, height: 14, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
+                    React.createElement('text', { x: 142, y: 30, fill: '#60a5fa', fontSize: '8', textAnchor: 'middle' }, 'M'),
+                    React.createElement('rect', { x: 135, y: 49, width: 14, height: 14, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
+                    React.createElement('text', { x: 142, y: 60, fill: '#60a5fa', fontSize: '8', textAnchor: 'middle' }, 'M')
+                  )
+                )
+              ),
+
+              // Current state info
+              React.createElement('div', { className: 'grid grid-cols-2 gap-3 md:grid-cols-1' },
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Optimizer Step'),
+                  React.createElement('div', { className: LAB_UI.statValue }, animStep + ' / ' + maxStep)
+                ),
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Current Energy'),
+                  React.createElement('div', { className: 'mt-1 font-mono text-sm text-indigo-600' }, currentPoint.energy.toFixed(4) + ' Ha')
+                ),
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Exact Energy'),
+                  React.createElement('div', { className: 'mt-1 font-mono text-sm text-green-600' }, config.exactEnergy.toFixed(4) + ' Ha')
+                ),
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Error'),
+                  React.createElement('div', { className: 'mt-1 font-mono text-sm text-red-500' },
+                    (Math.abs(currentPoint.energy - config.exactEnergy) * 1000).toFixed(2) + ' mHa'
+                  )
+                ),
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Parameters'),
+                  React.createElement('div', { className: LAB_UI.statValue },
+                    'θ₁ = ' + currentPoint.t1.toFixed(3)
+                  ),
+                  React.createElement('div', { className: 'font-mono text-sm text-zinc-900' },
+                    'θ₂ = ' + currentPoint.t2.toFixed(3)
+                  )
+                )
+              )
             )
           )
         )

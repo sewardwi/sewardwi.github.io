@@ -273,7 +273,7 @@ function AboutPage() {
               <p>
                 I'm a computer science master's student at Northeastern and an R&D Software Engineering Intern on
                 Keysight's Quantum Engineering Systems team. I finished my B.S. in computer science Summa Cum Laude, with a
-                concentration in AI and minors in Math and Physics. I'm currently planned to continue full time at Keysight 
+                concentration in AI and minors in Math and Physics. I'm planning to continue full time at Keysight
                 after my master's.
               </p>
               <p>

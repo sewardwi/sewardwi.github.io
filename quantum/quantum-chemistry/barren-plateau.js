@@ -157,160 +157,175 @@ function BarrenPlateau() {
   var maxVar = Math.max.apply(null, variances);
 
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Barren Plateaus & Trainability'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Barren Plateaus & Trainability'),
+      React.createElement('p', { className: LAB_UI.lead },
         'As qubits increase, the cost function gradient vanishes exponentially — the "barren plateau" problem. ',
         'The heatmap shows gradient magnitude across parameter space. With few qubits, there\'s a clear path to the minimum. ',
         'With many qubits, the landscape flattens and optimizers get stuck. This is one of the biggest open problems in variational quantum algorithms.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-4 mb-4' },
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-2' },
-          'Qubits: ' + nQubits,
-          React.createElement('input', {
-            type: 'range', min: '4', max: '16', step: '4', value: nQubits,
-            onChange: function(e) { setNQubits(Number(e.target.value)); },
-            className: 'w-32'
-          })
-        ),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', { type: 'checkbox', checked: showPath, onChange: function() { setShowPath(!showPath); } }),
-          'Show optimizer path'
-        ),
-        React.createElement('button', {
-          onClick: function() { reset(); setPlaying(true); },
-          className: 'px-4 py-2 bg-indigo-600 text-white rounded text-sm font-medium'
-        }, 'Run Optimizer'),
-        React.createElement('button', {
-          onClick: reset,
-          className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium'
-        }, 'Reset')
-      ),
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
 
-      React.createElement('div', { className: 'bg-gray-900 rounded-lg p-4 mb-4' },
-        React.createElement('div', { className: 'flex flex-col md:flex-row gap-6' },
-
-          // Heatmap
-          React.createElement('div', null,
-            React.createElement('div', { className: 'text-xs text-gray-400 mb-2' }, 'Gradient Magnitude (θ₁ vs θ₂)'),
-            React.createElement('svg', { width: svgW, height: svgH, viewBox: '0 0 ' + svgW + ' ' + svgH, className: 'max-w-full' },
-
-              // Heatmap cells
-              grid.map(function(row, r) {
-                return row.map(function(val, c) {
-                  return React.createElement('rect', {
-                    key: r + '-' + c,
-                    x: 40 + c * cellSize, y: 10 + r * cellSize,
-                    width: cellSize, height: cellSize,
-                    fill: gradToColor(val)
-                  });
-                });
-              }),
-
-              // Minimum marker
-              React.createElement('circle', {
-                cx: 40 + 0.333 * GRID_SIZE * cellSize, cy: 10 + 0.25 * GRID_SIZE * cellSize,
-                r: 6, fill: 'none', stroke: '#fbbf24', strokeWidth: 2
-              }),
-              React.createElement('text', {
-                x: 40 + 0.333 * GRID_SIZE * cellSize + 10, y: 10 + 0.25 * GRID_SIZE * cellSize + 4,
-                fill: '#fbbf24', fontSize: '9'
-              }, 'min'),
-
-              // Optimizer path
-              showPath ? path.slice(0, animStep + 1).map(function(pt, i) {
-                var px = 40 + pt.x * cellSize + cellSize / 2;
-                var py = 10 + pt.y * cellSize + cellSize / 2;
-                var isLast = i === animStep;
-                return React.createElement('g', { key: 'path-' + i },
-                  i > 0 ? React.createElement('line', {
-                    x1: 40 + path[i-1].x * cellSize + cellSize / 2,
-                    y1: 10 + path[i-1].y * cellSize + cellSize / 2,
-                    x2: px, y2: py,
-                    stroke: '#e5e7eb', strokeWidth: 1.5, opacity: 0.6
-                  }) : null,
-                  React.createElement('circle', {
-                    cx: px, cy: py, r: isLast ? 5 : 2.5,
-                    fill: isLast ? '#ef4444' : '#e5e7eb', opacity: isLast ? 1 : 0.6
-                  })
-                );
-              }) : null,
-
-              // Axis labels
-              React.createElement('text', {
-                x: 40 + heatW / 2, y: svgH - 5,
-                fill: '#9ca3af', fontSize: '10', textAnchor: 'middle'
-              }, 'θ₁'),
-              React.createElement('text', {
-                x: 10, y: 10 + heatH / 2,
-                fill: '#9ca3af', fontSize: '10', textAnchor: 'middle',
-                transform: 'rotate(-90, 10, ' + (10 + heatH / 2) + ')'
-              }, 'θ₂')
+          // Controls
+          React.createElement('div', { className: 'flex flex-wrap items-center gap-x-6 gap-y-4' },
+            React.createElement('label', { className: LAB_UI.field + ' w-full sm:w-52' },
+              React.createElement('span', { className: LAB_UI.fieldLabel },
+                'Qubits',
+                React.createElement('span', { className: LAB_UI.value }, nQubits)
+              ),
+              React.createElement('input', {
+                type: 'range', min: '4', max: '16', step: '4', value: nQubits,
+                onChange: function(e) { setNQubits(Number(e.target.value)); },
+                className: LAB_UI.range
+              })
             ),
-
-            // Color scale
-            React.createElement('div', { className: 'flex items-center gap-2 mt-2 text-xs text-gray-500' },
-              React.createElement('span', null, '|∇E| :'),
-              React.createElement('div', {
-                style: { width: '100px', height: '12px', background: 'linear-gradient(to right, rgb(220,40,30), rgb(120,120,30), rgb(40,240,50))', borderRadius: '2px' }
-              }),
-              React.createElement('span', null, 'Low → High')
+            React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+              React.createElement('input', { type: 'checkbox', checked: showPath, onChange: function() { setShowPath(!showPath); }, className: LAB_UI.check }),
+              'Show optimizer path'
+            ),
+            React.createElement('div', { className: 'flex gap-2' },
+              React.createElement('button', {
+                onClick: function() { reset(); setPlaying(true); },
+                className: LAB_UI.btn
+              }, 'Run Optimizer'),
+              React.createElement('button', {
+                onClick: reset,
+                className: LAB_UI.btnSecondary
+              }, 'Reset')
             )
           ),
 
-          // Right: Variance chart + info
-          React.createElement('div', { className: 'flex-1' },
-            React.createElement('div', { className: 'text-xs text-gray-400 mb-2' }, 'Gradient Variance vs Qubit Count'),
-            React.createElement('svg', { width: 250, height: 160, viewBox: '0 0 250 160', className: 'w-full max-w-[250px]' },
-              React.createElement('rect', { x: 40, y: 10, width: 190, height: 110, fill: '#111827', rx: 4 }),
+          React.createElement('div', { className: 'mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_19rem]' },
 
-              QUBIT_COUNTS.map(function(n, i) {
-                var barWidth = 30;
-                var gap = 190 / QUBIT_COUNTS.length;
-                var x = 40 + gap * i + (gap - barWidth) / 2;
-                var barHeight = maxVar > 0 ? (variances[i] / maxVar) * 100 : 0;
-                var y = 120 - barHeight;
-                var isSelected = n === nQubits;
-                return React.createElement('g', { key: 'bar-' + n },
-                  React.createElement('rect', {
-                    x: x, y: y, width: barWidth, height: barHeight,
-                    fill: isSelected ? '#818cf8' : '#4b5563', rx: 3
+            // Heatmap
+            React.createElement('div', { className: LAB_UI.dark },
+              React.createElement('div', { className: 'mx-auto max-w-[460px]' },
+                React.createElement('div', { className: LAB_UI.label },
+                  'Gradient Magnitude ', React.createElement('span', { className: 'normal-case' }, '(θ₁ vs θ₂)')
+                ),
+                // crispEdges on the cell rects: scaled down on small screens they'd otherwise show hairline seams.
+                React.createElement('svg', { width: svgW, height: svgH, viewBox: '0 0 ' + svgW + ' ' + svgH, className: 'mt-2 block h-auto w-full font-mono [&>rect]:[shape-rendering:crispEdges]' },
+
+                  // Heatmap cells
+                  grid.map(function(row, r) {
+                    return row.map(function(val, c) {
+                      return React.createElement('rect', {
+                        key: r + '-' + c,
+                        x: 40 + c * cellSize, y: 10 + r * cellSize,
+                        width: cellSize, height: cellSize,
+                        fill: gradToColor(val)
+                      });
+                    });
+                  }),
+
+                  // Minimum marker
+                  React.createElement('circle', {
+                    cx: 40 + 0.333 * GRID_SIZE * cellSize, cy: 10 + 0.25 * GRID_SIZE * cellSize,
+                    r: 6, fill: 'none', stroke: '#fbbf24', strokeWidth: 2
                   }),
                   React.createElement('text', {
-                    x: x + barWidth / 2, y: y - 5,
-                    fill: '#9ca3af', fontSize: '8', textAnchor: 'middle'
-                  }, variances[i].toExponential(1)),
+                    x: 40 + 0.333 * GRID_SIZE * cellSize + 10, y: 10 + 0.25 * GRID_SIZE * cellSize + 4,
+                    fill: '#fbbf24', fontSize: '9'
+                  }, 'min'),
+
+                  // Optimizer path
+                  showPath ? path.slice(0, animStep + 1).map(function(pt, i) {
+                    var px = 40 + pt.x * cellSize + cellSize / 2;
+                    var py = 10 + pt.y * cellSize + cellSize / 2;
+                    var isLast = i === animStep;
+                    return React.createElement('g', { key: 'path-' + i },
+                      i > 0 ? React.createElement('line', {
+                        x1: 40 + path[i-1].x * cellSize + cellSize / 2,
+                        y1: 10 + path[i-1].y * cellSize + cellSize / 2,
+                        x2: px, y2: py,
+                        stroke: '#e5e7eb', strokeWidth: 1.5, opacity: 0.6
+                      }) : null,
+                      React.createElement('circle', {
+                        cx: px, cy: py, r: isLast ? 5 : 2.5,
+                        fill: isLast ? '#ef4444' : '#e5e7eb', opacity: isLast ? 1 : 0.6
+                      })
+                    );
+                  }) : null,
+
+                  // Axis labels
                   React.createElement('text', {
-                    x: x + barWidth / 2, y: 140,
-                    fill: '#d1d5db', fontSize: '10', textAnchor: 'middle'
-                  }, n + 'q')
-                );
-              })
+                    x: 40 + heatW / 2, y: svgH - 5,
+                    fill: '#9ca3af', fontSize: '10', textAnchor: 'middle'
+                  }, 'θ₁'),
+                  React.createElement('text', {
+                    x: 10, y: 10 + heatH / 2,
+                    fill: '#9ca3af', fontSize: '10', textAnchor: 'middle',
+                    transform: 'rotate(-90, 10, ' + (10 + heatH / 2) + ')'
+                  }, 'θ₂')
+                ),
+
+                // Color scale
+                React.createElement('div', { className: 'flex items-center gap-2 mt-2 text-xs text-zinc-500' },
+                  React.createElement('span', null, '|∇E| :'),
+                  React.createElement('div', {
+                    style: { width: '100px', height: '12px', background: 'linear-gradient(to right, rgb(220,40,30), rgb(120,120,30), rgb(40,240,50))', borderRadius: '2px' }
+                  }),
+                  React.createElement('span', null, 'Low → High')
+                )
+              )
             ),
 
-            // Info cards
-            React.createElement('div', { className: 'space-y-2 mt-4' },
-              React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-                React.createElement('div', { className: 'text-gray-500' }, 'Gradient Variance'),
-                React.createElement('div', { className: 'font-mono font-bold ' + (nQubits <= 8 ? 'text-green-600' : 'text-red-500') },
-                  totalVar.toExponential(3)
+            // Sidebar: variance chart + readouts
+            React.createElement('div', { className: 'flex flex-col gap-4' },
+              React.createElement('div', { className: LAB_UI.dark },
+                React.createElement('div', { className: LAB_UI.label }, 'Gradient Variance vs Qubit Count'),
+                React.createElement('svg', { width: 250, height: 160, viewBox: '0 0 250 160', className: 'mt-2 block h-auto w-full max-w-[250px] font-mono' },
+                  React.createElement('rect', { x: 40, y: 10, width: 190, height: 110, fill: '#111827', rx: 4 }),
+
+                  QUBIT_COUNTS.map(function(n, i) {
+                    var barWidth = 30;
+                    var gap = 190 / QUBIT_COUNTS.length;
+                    var x = 40 + gap * i + (gap - barWidth) / 2;
+                    var barHeight = maxVar > 0 ? (variances[i] / maxVar) * 100 : 0;
+                    var y = 120 - barHeight;
+                    var isSelected = n === nQubits;
+                    return React.createElement('g', { key: 'bar-' + n },
+                      React.createElement('rect', {
+                        x: x, y: y, width: barWidth, height: barHeight,
+                        fill: isSelected ? '#818cf8' : '#4b5563', rx: 3
+                      }),
+                      React.createElement('text', {
+                        x: x + barWidth / 2, y: y - 5,
+                        fill: '#9ca3af', fontSize: '8', textAnchor: 'middle'
+                      }, variances[i].toExponential(1)),
+                      React.createElement('text', {
+                        x: x + barWidth / 2, y: 140,
+                        fill: '#d1d5db', fontSize: '10', textAnchor: 'middle'
+                      }, n + 'q')
+                    );
+                  })
                 )
               ),
-              React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-                React.createElement('div', { className: 'text-gray-500' }, 'Optimizer Progress'),
-                React.createElement('div', { className: 'font-mono font-bold text-gray-700' },
-                  'Step ' + animStep + '/' + (path.length - 1) +
-                  (animStep >= path.length - 1 && nQubits > 8 ? ' (stuck!)' : '')
-                )
-              ),
-              React.createElement('div', { className: 'bg-gray-100 rounded p-2 text-xs' },
-                React.createElement('div', { className: 'text-gray-500' }, 'Trainability'),
-                React.createElement('div', { className: 'font-mono font-bold ' + (nQubits <= 4 ? 'text-green-600' : nQubits <= 8 ? 'text-yellow-600' : 'text-red-600') },
-                  nQubits <= 4 ? 'Good — clear gradient signal' :
-                  nQubits <= 8 ? 'Degraded — convergence slows' :
-                  'Barren plateau — exponentially flat'
+
+              // Info cards
+              React.createElement('div', { className: 'grid gap-3 sm:grid-cols-3 md:grid-cols-1' },
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Gradient Variance'),
+                  React.createElement('div', { className: 'mt-1 font-mono text-sm ' + (nQubits <= 8 ? 'text-green-600' : 'text-red-500') },
+                    totalVar.toExponential(3)
+                  )
+                ),
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Optimizer Progress'),
+                  React.createElement('div', { className: LAB_UI.statValue },
+                    'Step ' + animStep + '/' + (path.length - 1) +
+                    (animStep >= path.length - 1 && nQubits > 8 ? ' (stuck!)' : '')
+                  )
+                ),
+                React.createElement('div', { className: LAB_UI.stat },
+                  React.createElement('div', { className: LAB_UI.statLabel }, 'Trainability'),
+                  React.createElement('div', { className: 'mt-1 font-mono text-sm ' + (nQubits <= 4 ? 'text-green-600' : nQubits <= 8 ? 'text-yellow-600' : 'text-red-600') },
+                    nQubits <= 4 ? 'Good — clear gradient signal' :
+                    nQubits <= 8 ? 'Degraded — convergence slows' :
+                    'Barren plateau — exponentially flat'
+                  )
                 )
               )
             )

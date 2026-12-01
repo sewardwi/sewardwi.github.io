@@ -4,20 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantum Chemistry — William Seward</title>
+  <meta name="description" content="Interactive visualizations exploring how quantum computers solve chemistry problems, from the variational quantum eigensolver (VQE) algorithm to mapping molecular Hamiltonians onto qubits." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
-  <style>html, body { overscroll-behavior: none; }</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-zinc-50 font-sans text-zinc-900">
   <nav id="navbar"></nav>
-  <script type="text/babel" src="/components/navbar.js"></script>
-
   <div id="root"></div>
+  <footer id="footer" data-flush></footer>
 
+  <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
   <script type="text/babel" src="vqe-loop.js"></script>
   <script type="text/babel" src="vqe-energy-landscape.js"></script>
   <script type="text/babel" src="h2-dissociation.js"></script>
@@ -27,37 +40,27 @@
   <script type="text/babel" src="hamiltonian-zoo.js"></script>
   <script type="text/babel" src="noise-mitigation.js"></script>
   <script type="text/babel">
-    function QuantumChemistryPage() {
-      return (
-        <div className="max-w-5xl mx-auto px-4 py-8">
-          <h1 className="text-3xl font-bold mb-2">Quantum Chemistry</h1>
-          <p className="text-gray-600 mb-8">
-            Interactive visualizations exploring how quantum computers solve chemistry problems —
-            from the variational quantum eigensolver (VQE) algorithm to mapping molecular Hamiltonians onto qubits.
-          </p>
-          <VQELoop />
-          <hr className="my-8 border-gray-300" />
-          <VQEEnergyLandscape />
-          <hr className="my-8 border-gray-300" />
-          <H2Dissociation />
-          <hr className="my-8 border-gray-300" />
-          <HamiltonianMapping />
-          <hr className="my-8 border-gray-300" />
-          <HamiltonianDecomposition />
-          <hr className="my-8 border-gray-300" />
-          <BarrenPlateau />
-          <hr className="my-8 border-gray-300" />
-          <HamiltonianZoo />
-          <hr className="my-8 border-gray-300" />
-          <NoiseMitigation />
-        </div>
-      );
-    }
-
-    ReactDOM.createRoot(document.getElementById('root')).render(<QuantumChemistryPage />);
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <LabPage
+        lab="quantum"
+        parent
+        title="Quantum Chemistry"
+        description="Interactive visualizations exploring how quantum computers solve chemistry problems — from the variational quantum eigensolver (VQE) algorithm to mapping molecular Hamiltonians onto qubits."
+        meta="8 visualizations"
+      >
+        <VizSection index={1}><VQELoop /></VizSection>
+        <VizSection index={2}><VQEEnergyLandscape /></VizSection>
+        <VizSection index={3}><H2Dissociation /></VizSection>
+        <VizSection index={4}><HamiltonianMapping /></VizSection>
+        <VizSection index={5}><HamiltonianDecomposition /></VizSection>
+        <VizSection index={6}><BarrenPlateau /></VizSection>
+        <VizSection index={7}><HamiltonianZoo /></VizSection>
+        <VizSection index={8}><NoiseMitigation /></VizSection>
+      </LabPage>
+    );
   </script>
-  <footer id="footer"></footer>
   <script type="text/babel" src="/components/footer.js"></script>
+
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

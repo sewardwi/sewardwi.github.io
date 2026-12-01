@@ -94,7 +94,7 @@ function drawMoon(ctx, s, scale, { minR = 4, label = 'Moon' } = {}) {
   mg.addColorStop(0, '#e2ded4'); mg.addColorStop(0.55, '#a09890'); mg.addColorStop(1, '#383838');
   ctx.beginPath(); ctx.arc(s.sx, s.sy, mr, 0, Math.PI * 2); ctx.fillStyle = mg; ctx.fill();
   if (label) {
-    ctx.fillStyle = 'rgba(210,205,195,0.78)'; ctx.font = '11px monospace';
+    ctx.fillStyle = 'rgba(210,205,195,0.78)'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
     ctx.fillText(label, s.sx + mr + 4, s.sy + 4);
   }
   return mr;
@@ -109,17 +109,23 @@ function drawVehicleDot(ctx, sx, sy, { glow = 18, r = 5, color = '#ffffff' } = {
 }
 
 // ── Shared UI styles + presentational components ──────────────────────────────
-const panelBox  = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '12px' };
-const eyebrow   = { fontSize: '10px', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' };
+// Dark "mission control" chrome in the site's dark palette (the zinc-on-#0a0a14
+// tokens of the dark navbar/footer): hairline cards, Geist for UI text, Geist
+// Mono for labels, numbers and timestamps. Orange (#f97316, the rocketry lab
+// accent) marks UI state only. Vehicle, stage and trajectory colours are data
+// and come from each page. Colours that change on hover live in Tailwind
+// classes, because an inline style would win over the :hover rule.
+const panelBox  = { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px' };
+const eyebrow   = {
+  fontFamily: "'Geist Mono', ui-monospace, monospace", fontSize: '11px', lineHeight: '16px',
+  color: '#71717a', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '12px',
+};
 
 // Card section used by the technical write-ups under a simulation.
 function Section({ title, children }) {
   return (
-    <section style={{
-      background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
-      borderRadius: '12px', padding: '24px', marginTop: '16px',
-    }}>
-      <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#f3f4f6', marginBottom: '14px' }}>{title}</h2>
+    <section className="p-5 sm:p-7" style={{ ...panelBox, marginTop: '16px' }}>
+      <h2 style={{ fontSize: '18px', lineHeight: '26px', fontWeight: 600, letterSpacing: '-0.015em', color: '#f4f4f5', marginBottom: '12px' }}>{title}</h2>
       {children}
     </section>
   );
@@ -127,12 +133,12 @@ function Section({ title, children }) {
 
 function SpecTable({ rows }) {
   return (
-    <table style={{ width: '100%', fontSize: '13px', color: '#d1d5db', borderCollapse: 'collapse' }}>
+    <table style={{ width: '100%', fontSize: '13px', color: '#a1a1aa', borderCollapse: 'collapse' }}>
       <tbody>
         {rows.map(([k, v], i) => (
-          <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-            <td style={{ padding: '8px 12px 8px 0', color: '#9ca3af', verticalAlign: 'top', width: '40%' }}>{k}</td>
-            <td style={{ padding: '8px 0', color: '#e5e7eb' }}>{v}</td>
+          <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+            <td style={{ padding: '9px 12px 9px 0', color: '#71717a', verticalAlign: 'top', width: '40%' }}>{k}</td>
+            <td style={{ padding: '9px 0', color: '#e4e4e7' }}>{v}</td>
           </tr>
         ))}
       </tbody>
@@ -145,11 +151,11 @@ function TrailLegend({ title = 'Trail Colors', items }) {
   return (
     <React.Fragment>
       <div style={eyebrow}>{title}</div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {items.map(([color, label]) => (
-          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: '18px', height: '3px', borderRadius: '2px', background: color, flexShrink: 0 }} />
-            <span style={{ fontSize: '10px', color: '#9ca3af' }}>{label}</span>
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ width: '18px', height: '3px', borderRadius: '9999px', background: color, flexShrink: 0 }} />
+            <span style={{ fontSize: '12px', lineHeight: '16px', color: '#a1a1aa' }}>{label}</span>
           </div>
         ))}
       </div>
@@ -213,12 +219,26 @@ function RocketrySim({
     draw(cv.getContext('2d'), { W: cv.width, H: cv.height, t: tNow, view });
   }, [simTime, view, draw, ready, tEnd]);
 
-  const pill = (active, onClick, label, activeBg, activeColor) => (
-    <button onClick={onClick} style={{
-      padding: '6px 13px', borderRadius: '7px', border: 'none', cursor: 'pointer',
-      fontSize: '12px', fontFamily: 'monospace',
-      background: active ? activeBg : '#1f2937', color: active ? activeColor : '#6b7280',
-    }}>{label}</button>
+  const MONO = "'Geist Mono', ui-monospace, monospace";
+  const label = { fontFamily: MONO, fontSize: '11px', lineHeight: '16px', color: '#71717a', textTransform: 'uppercase', letterSpacing: '0.12em' };
+  // Segmented-control track. Wraps on very narrow screens; the 18px radius is a
+  // full pill on one row and a rounded box if it wraps.
+  const segment = {
+    display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px', padding: '3px', maxWidth: '100%',
+    borderRadius: '18px', border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)',
+  };
+  const icon = { width: 12, height: 12, viewBox: '0 0 12 12', 'aria-hidden': true, style: { flexShrink: 0 } };
+
+  // One option in a segmented control (speed / view).
+  const pill = (active, onClick, text, mono) => (
+    <button onClick={onClick} aria-pressed={active}
+      className={active ? 'text-zinc-50' : 'text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-100'}
+      style={{
+        padding: '5px 10px', borderRadius: '9999px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
+        fontSize: '12px', lineHeight: '16px', fontWeight: 500, fontFamily: mono ? MONO : undefined,
+        background: active ? 'rgba(255,255,255,0.1)' : undefined,
+        boxShadow: active ? 'inset 0 0 0 1px rgba(255,255,255,0.06)' : undefined,
+      }}>{text}</button>
   );
 
   const legendBody = typeof legend === 'function' ? legend(view)
@@ -228,91 +248,131 @@ function RocketrySim({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       {/* Canvas */}
-      <div style={{ position: 'relative' }}>
+      <div style={{ position: 'relative', overflow: 'hidden', borderRadius: '16px',
+        border: '1px solid rgba(255,255,255,0.08)', background: canvasBg }}>
         <canvas ref={canvasRef} width={width} height={height}
-          style={{ width: '100%', borderRadius: '12px', background: canvasBg, display: 'block' }} />
+          style={{ width: '100%', background: canvasBg, display: 'block' }} />
         {!ready && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center',
-            justifyContent: 'center', color: '#6b7280', fontSize: '13px' }}>Computing trajectory…</div>
+          <div style={{ ...label, position: 'absolute', inset: 0, display: 'flex', alignItems: 'center',
+            justifyContent: 'center', color: '#a1a1aa' }}>Computing trajectory…</div>
         )}
       </div>
 
       {/* Controls */}
-      <div style={{ ...panelBox, padding: '14px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
-        <button onClick={() => setPlaying(p => !p)} disabled={!ready} style={{
-          padding: '8px 22px', borderRadius: '8px', border: 'none', cursor: 'pointer',
-          background: playing ? '#374151' : '#2563eb', color: '#fff', fontWeight: '600', fontSize: '14px',
-        }}>{playing ? '⏸ Pause' : '▶ Play'}</button>
+      <div style={{ ...panelBox, padding: '16px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button onClick={() => setPlaying(p => !p)} disabled={!ready}
+              className="cursor-pointer bg-white text-[#0a0a14] transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white"
+              style={{
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', minWidth: '104px',
+                padding: '8px 18px', borderRadius: '9999px', border: 'none', fontSize: '14px', lineHeight: '20px', fontWeight: 500,
+              }}>
+              {playing
+                ? <svg {...icon}><rect x="2.25" y="1.5" width="2.5" height="9" rx="0.75" fill="currentColor" /><rect x="7.25" y="1.5" width="2.5" height="9" rx="0.75" fill="currentColor" /></svg>
+                : <svg {...icon}><path d="M3.25 1.9v8.2a.7.7 0 0 0 1.06.6l6.8-4.1a.7.7 0 0 0 0-1.2l-6.8-4.1a.7.7 0 0 0-1.06.6z" fill="currentColor" /></svg>}
+              {playing ? 'Pause' : 'Play'}
+            </button>
 
-        <button onClick={() => { setSimTime(0); setPlaying(false); }} style={{
-          padding: '8px 14px', borderRadius: '8px', border: 'none', cursor: 'pointer',
-          background: '#1f2937', color: '#9ca3af', fontSize: '13px',
-        }}>↺ Reset</button>
+            <button onClick={() => { setSimTime(0); setPlaying(false); }}
+              className="border border-white/[0.12] text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '7px 16px', borderRadius: '9999px',
+                background: 'transparent', cursor: 'pointer', fontSize: '14px', lineHeight: '20px', fontWeight: 500,
+              }}>
+              <svg {...icon} fill="none"><path d="M2.6 6.4A3.5 3.5 0 1 0 3.7 3.3M2.4 1.6v2.2h2.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              Reset
+            </button>
+          </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#9ca3af', fontSize: '12px' }}>
-          <span>Speed:</span>
-          {speeds.map(s => (
-            <React.Fragment key={s}>{pill(speed === s, () => setSpeed(s), speedLabel(s), '#1d4ed8', '#ffffff')}</React.Fragment>
-          ))}
-          {speedNote && <span style={{ fontSize: '10px', color: '#5b616b' }}>{speedNote}</span>}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 10px' }}>
+            <span style={label}>Speed</span>
+            <div style={segment}>
+              {speeds.map(s => (
+                <React.Fragment key={s}>{pill(speed === s, () => setSpeed(s), speedLabel(s), true)}</React.Fragment>
+              ))}
+            </div>
+            {speedNote && <span style={{ fontFamily: MONO, fontSize: '11px', lineHeight: '16px', color: '#71717a' }}>{speedNote}</span>}
+          </div>
+
+          {views && views.length > 1 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 10px' }}>
+              <span style={label}>View</span>
+              <div style={segment}>
+                {views.map(v => (
+                  <React.Fragment key={v.id}>{pill(view === v.id, () => setView(v.id), v.label, false)}</React.Fragment>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        {views && views.length > 1 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#9ca3af', fontSize: '12px' }}>
-            <span>View:</span>
-            {views.map(v => (
-              <React.Fragment key={v.id}>{pill(view === v.id, () => setView(v.id), v.label, '#065f46', '#6ee7b7')}</React.Fragment>
-            ))}
-          </div>
-        )}
-
-        <input type="range" min={0} max={tEnd} step={1} value={tNow}
-          onChange={e => { setSimTime(Number(e.target.value)); setPlaying(false); }}
-          style={{ flex: 1, minWidth: '80px', accentColor: '#2563eb' }} />
+        {/* Scrubber */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '16px' }}>
+          <span style={{ fontFamily: MONO, fontSize: '11px', color: '#71717a', whiteSpace: 'nowrap' }}>{fmtMissionTime(0)}</span>
+          <input type="range" min={0} max={tEnd} step={1} value={tNow} aria-label="Mission time"
+            onChange={e => { setSimTime(Number(e.target.value)); setPlaying(false); }}
+            style={{ flex: 1, minWidth: 0, accentColor: '#f97316', colorScheme: 'dark', cursor: 'pointer' }} />
+          <span style={{ fontFamily: MONO, fontSize: '11px', color: '#71717a', whiteSpace: 'nowrap' }}>{fmtMissionTime(tEnd)}</span>
+        </div>
       </div>
 
       {/* Status */}
-      <div style={{ ...panelBox, padding: '16px', display: 'grid', gridTemplateColumns: '160px 1fr 2fr', gap: '20px' }}>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-[180px_minmax(0,1fr)_minmax(0,2fr)]"
+        style={{ ...panelBox, padding: '18px 20px' }}>
         <div>
-          <div style={eyebrow}>Mission Time</div>
-          <div style={{ fontSize: '20px', fontFamily: 'monospace', fontWeight: '700', color: '#60a5fa' }}>{fmtMissionTime(tNow)}</div>
+          <div style={{ ...eyebrow, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span className={playing ? 'soft-pulse' : undefined} style={{ width: '6px', height: '6px', borderRadius: '9999px',
+              flexShrink: 0, background: playing ? '#f97316' : '#52525b' }} />
+            Mission Time
+          </div>
+          <div style={{ fontFamily: MONO, fontSize: '22px', lineHeight: '28px', fontWeight: 500, letterSpacing: '-0.02em',
+            color: '#f4f4f5', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{fmtMissionTime(tNow)}</div>
         </div>
         <div>
           <div style={eyebrow}>Phase</div>
-          <div style={{ fontSize: '15px', fontWeight: '600', color: '#f3f4f6' }}>{phase.label}</div>
+          <div style={{ fontSize: '15px', lineHeight: '24px', fontWeight: 600, letterSpacing: '-0.01em', color: '#f4f4f5' }}>{phase.label}</div>
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <div style={eyebrow}>Status</div>
-          <div style={{ fontSize: '12px', color: '#9ca3af', lineHeight: '1.55' }}>{phase.desc}</div>
+          <div style={{ fontSize: '13px', lineHeight: '1.6', color: '#a1a1aa' }}>{phase.desc}</div>
         </div>
       </div>
 
       {/* Timeline + Legend */}
-      <div style={{ display: 'grid', gridTemplateColumns: legendBody ? '1fr 210px' : '1fr', gap: '12px' }}>
-        <div style={{ ...panelBox, padding: '14px' }}>
-          <div style={eyebrow}>Mission Timeline — click to jump</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px', maxHeight: '420px', overflowY: 'auto' }}>
+      <div className={legendBody ? 'grid gap-3 md:grid-cols-[minmax(0,1fr)_240px]' : 'grid gap-3'}>
+        <div style={{ ...panelBox, padding: '16px', minWidth: 0 }}>
+          <div style={{ ...eyebrow, display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '0 4px' }}>
+            <span>Mission Timeline</span>
+            <span style={{ color: '#52525b' }}>Click to jump</span>
+          </div>
+          <div className="grid gap-0.5 sm:grid-cols-2" style={{ maxHeight: '420px', overflowY: 'auto' }}>
             {phases.map(ph => {
               const past   = tNow >= ph.t;
               const active = ph.id === phase.id;
               return (
-                <button key={ph.id} onClick={() => { setSimTime(ph.t); setPlaying(false); }} style={{
-                  display: 'flex', alignItems: 'center', gap: '6px',
-                  padding: '5px 7px', borderRadius: '6px', border: 'none', textAlign: 'left', cursor: 'pointer',
-                  background: active ? 'rgba(37,99,235,0.18)' : 'transparent',
-                  outline: active ? '1px solid rgba(37,99,235,0.4)' : 'none',
-                }}>
-                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', flexShrink: 0,
-                    background: active ? '#60a5fa' : past ? '#34d399' : '#374151' }} />
-                  <span style={{ flex: 1, fontSize: '11px', color: active ? '#93c5fd' : past ? '#6ee7b7' : '#6b7280' }}>{ph.label}</span>
-                  <span style={{ fontSize: '9px', color: '#4b5563', fontFamily: 'monospace' }}>{fmtMissionTime(ph.t)}</span>
+                <button key={ph.id} onClick={() => { setSimTime(ph.t); setPlaying(false); }}
+                  className={active ? undefined : 'transition-colors hover:bg-white/[0.04]'}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: '10px', width: '100%',
+                    padding: '7px 10px', borderRadius: '10px', border: 'none', textAlign: 'left', cursor: 'pointer',
+                    background: active ? 'rgba(255,255,255,0.07)' : undefined,
+                    boxShadow: active ? 'inset 0 0 0 1px rgba(255,255,255,0.08)' : undefined,
+                  }}>
+                  <span style={{ width: '7px', height: '7px', borderRadius: '9999px', flexShrink: 0,
+                    background: active ? '#f97316' : past ? 'rgba(249,115,22,0.5)' : '#3f3f46',
+                    boxShadow: active ? '0 0 0 3px rgba(249,115,22,0.2)' : undefined }} />
+                  <span style={{ flex: 1, minWidth: 0, fontSize: '12.5px', lineHeight: '18px',
+                    color: active ? '#f4f4f5' : past ? '#a1a1aa' : '#71717a' }}>{ph.label}</span>
+                  <span style={{ fontFamily: MONO, fontSize: '10.5px', lineHeight: '18px', whiteSpace: 'nowrap',
+                    color: active ? '#a1a1aa' : '#52525b', fontVariantNumeric: 'tabular-nums' }}>{fmtMissionTime(ph.t)}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {legendBody && <div style={{ ...panelBox, padding: '14px' }}>{legendBody}</div>}
+        {legendBody && <div style={{ ...panelBox, padding: '18px' }}>{legendBody}</div>}
       </div>
     </div>
   );

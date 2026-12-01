@@ -167,91 +167,102 @@ function TrajectoryViewer() {
   }, [fwdTraj, animFrame, showReversed, drawCanvas]);
 
   return (
-    React.createElement('div', { className: 'mb-10' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Quantum Trajectory Replication & Time Reversal'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Quantum Trajectory Replication & Time Reversal'),
+      React.createElement('p', { className: LAB_UI.lead },
         'Each trajectory shows z\u209c = \u27e8\u03c3\u1d63\u27e9\u209c for a qubit with H = \u03c9\u03c3\u1d67/2 under continuous \u03c3\u1d63 measurement. ',
         'The Rabi oscillations (from the Hamiltonian) are modulated by measurement-induced stochastic noise. ',
         'The time-reversed trajectory runs the same record backward in time — under normal conditions the two look different, ',
         'but when \u03a7 = \u22123, they become statistically identical.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-4 mb-4' },
-        React.createElement('button', {
-          onClick: function() { setAnimFrame(0); setPlaying(true); },
-          className: 'px-4 py-2 bg-indigo-600 text-white rounded text-sm font-medium'
-        }, 'Play'),
-        React.createElement('button', {
-          onClick: function() { setPlaying(false); },
-          className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium'
-        }, 'Pause'),
-        React.createElement('button', {
-          onClick: function() { setTrajSeed(function(s) { return s + 1; }); },
-          className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium'
-        }, 'New Trajectory'),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', {
-            type: 'checkbox', checked: showReversed,
-            onChange: function() { setShowReversed(function(s) { return !s; }); }
-          }),
-          'Show time-reversed'
-        )
-      ),
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
+          React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]' },
+            // Canvases
+            React.createElement('div', { className: LAB_UI.dark },
+              React.createElement('div', { className: 'mx-auto max-w-[680px]' },
+                // Forward
+                React.createElement('div', { className: 'mb-3' },
+                  React.createElement('div', { className: 'text-xs text-indigo-400 mb-1.5 font-medium' },
+                    '\u25b6 Forward trajectory — time runs left to right'
+                  ),
+                  React.createElement('canvas', {
+                    ref: fwdCanvasRef, width: 680, height: 110,
+                    className: 'block w-full rounded',
+                    style: { maxWidth: '680px' }
+                  })
+                ),
+                // Backward
+                showReversed ? React.createElement('div', null,
+                  React.createElement('div', { className: 'text-xs text-orange-400 mb-1.5 font-medium' },
+                    '\u25c4 Time-reversed trajectory — same record, run backward'
+                  ),
+                  React.createElement('canvas', {
+                    ref: bwdCanvasRef, width: 680, height: 110,
+                    className: 'block w-full rounded',
+                    style: { maxWidth: '680px' }
+                  })
+                ) : null,
 
-      // Canvases
-      React.createElement('div', { className: 'bg-gray-900 rounded-lg p-4 mb-4' },
-        // Forward
-        React.createElement('div', { className: 'mb-3' },
-          React.createElement('div', { className: 'text-xs text-indigo-400 mb-1 font-medium' },
-            '\u25b6 Forward trajectory — time runs left to right'
+                // X-axis labels
+                React.createElement('div', { className: 'flex justify-between font-mono text-[11px] text-zinc-500 mt-2 px-2' },
+                  React.createElement('span', null, 't = 0'),
+                  React.createElement('span', null, 't = T/2'),
+                  React.createElement('span', null, 't = T')
+                )
+              )
+            ),
+
+            // Controls
+            React.createElement('aside', { className: 'flex flex-col gap-6' },
+              React.createElement('div', { className: 'grid grid-cols-2 gap-2' },
+                React.createElement('button', {
+                  onClick: function() { setAnimFrame(0); setPlaying(true); },
+                  className: LAB_UI.btn
+                }, 'Play'),
+                React.createElement('button', {
+                  onClick: function() { setPlaying(false); },
+                  className: LAB_UI.btnSecondary
+                }, 'Pause'),
+                React.createElement('button', {
+                  onClick: function() { setTrajSeed(function(s) { return s + 1; }); },
+                  className: LAB_UI.btnSecondary + ' col-span-2'
+                }, 'New Trajectory')
+              ),
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('input', {
+                  type: 'checkbox', checked: showReversed,
+                  onChange: function() { setShowReversed(function(s) { return !s; }); },
+                  className: LAB_UI.check
+                }),
+                'Show time-reversed'
+              ),
+
+              // Y-axis legend
+              React.createElement('div', { className: 'flex flex-col gap-2.5 text-sm' },
+                React.createElement('div', { className: 'flex items-center gap-2' },
+                  React.createElement('div', { className: 'w-4 h-1 bg-indigo-400 rounded' }),
+                  React.createElement('span', { className: 'text-zinc-600' }, '\u27e8\u03c3\u1d63\u27e9 forward')
+                ),
+                showReversed ? React.createElement('div', { className: 'flex items-center gap-2' },
+                  React.createElement('div', { className: 'w-4 h-1 bg-orange-400 rounded' }),
+                  React.createElement('span', { className: 'text-zinc-600' }, '\u27e8\u03c3\u1d63\u27e9 time-reversed')
+                ) : null,
+                React.createElement('div', { className: 'flex items-center gap-2' },
+                  React.createElement('div', { className: 'w-4 h-1 bg-zinc-500 rounded', style: { borderTop: '1px dashed #71717a' } }),
+                  React.createElement('span', { className: 'text-zinc-600' }, '\u27e8\u03c3\u1d63\u27e9 = 0')
+                )
+              )
+            )
           ),
-          React.createElement('canvas', {
-            ref: fwdCanvasRef, width: 680, height: 110,
-            className: 'w-full rounded',
-            style: { maxWidth: '680px' }
-          })
-        ),
-        // Backward
-        showReversed ? React.createElement('div', null,
-          React.createElement('div', { className: 'text-xs text-orange-400 mb-1 font-medium' },
-            '\u25c4 Time-reversed trajectory — same record, run backward'
-          ),
-          React.createElement('canvas', {
-            ref: bwdCanvasRef, width: 680, height: 110,
-            className: 'w-full rounded',
-            style: { maxWidth: '680px' }
-          })
-        ) : null,
 
-        // X-axis labels
-        React.createElement('div', { className: 'flex justify-between text-xs text-gray-500 mt-2 px-2' },
-          React.createElement('span', null, 't = 0'),
-          React.createElement('span', null, 't = T/2'),
-          React.createElement('span', null, 't = T')
+          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-zinc-600' },
+            React.createElement('span', { className: 'font-semibold text-zinc-900' }, 'Paper result: '),
+            'The measurement-replicating Hamiltonian H\u2098\u2091\u2090\u209b exactly reproduces any stochastic trajectory deterministically, given the measurement record r\u209c. ',
+            'The time-reversed version uses \u2212H \u2212 H\u2098\u2091\u2090\u209b, effectively "undoing" decoherence and running dynamics backward in time.'
+          )
         )
-      ),
-
-      // Y-axis legend
-      React.createElement('div', { className: 'flex gap-6 text-sm mb-4' },
-        React.createElement('div', { className: 'flex items-center gap-1' },
-          React.createElement('div', { className: 'w-4 h-1 bg-indigo-400 rounded' }),
-          React.createElement('span', { className: 'text-gray-600' }, '\u27e8\u03c3\u1d63\u27e9 forward')
-        ),
-        showReversed ? React.createElement('div', { className: 'flex items-center gap-1' },
-          React.createElement('div', { className: 'w-4 h-1 bg-orange-400 rounded' }),
-          React.createElement('span', { className: 'text-gray-600' }, '\u27e8\u03c3\u1d63\u27e9 time-reversed')
-        ) : null,
-        React.createElement('div', { className: 'flex items-center gap-1' },
-          React.createElement('div', { className: 'w-4 h-1 bg-gray-500 rounded', style: { borderTop: '1px dashed #6b7280' } }),
-          React.createElement('span', { className: 'text-gray-600' }, '\u27e8\u03c3\u1d63\u27e9 = 0')
-        )
-      ),
-
-      React.createElement('div', { className: 'bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800' },
-        React.createElement('span', { className: 'font-semibold' }, 'Paper result: '),
-        'The measurement-replicating Hamiltonian H\u2098\u2091\u2090\u209b exactly reproduces any stochastic trajectory deterministically, given the measurement record r\u209c. ',
-        'The time-reversed version uses \u2212H \u2212 H\u2098\u2091\u2090\u209b, effectively "undoing" decoherence and running dynamics backward in time.'
       )
     )
   );

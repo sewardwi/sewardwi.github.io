@@ -4,42 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Disc Golf — William Seward</title>
+  <meta name="description" content="Interactive visualizations exploring the aerodynamics and flight mechanics of disc golf discs." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <style>html, body { overscroll-behavior: none; }</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-zinc-50 font-sans text-zinc-900">
   <nav id="navbar"></nav>
-  <script type="text/babel" src="/components/navbar.js"></script>
-
   <div id="root"></div>
+  <footer id="footer" data-flush></footer>
 
+  <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
   <script type="text/babel" src="disc-visualization.js"></script>
   <script type="text/babel" src="flight-trajectory.js"></script>
   <script type="text/babel">
     function DiscGolfPage() {
       return (
-        <div className="max-w-4xl mx-auto px-4 py-8">
-          <h1 className="text-3xl font-bold mb-2">Disc Golf Flight Physics</h1>
-          <p className="text-gray-600 mb-8">
-            Interactive visualizations exploring the aerodynamics and flight mechanics of disc golf discs.
-          </p>
-          <DiscVisualization />
-          <hr className="my-8 border-gray-300" />
-          <FlightTrajectory />
-          <hr className="my-8 border-gray-300" />
-          <StraightThrowChallenge />
-        </div>
+        <LabPage
+          lab="disc-golf"
+          title="Disc Golf Flight Physics"
+          description="Interactive visualizations exploring the aerodynamics and flight mechanics of disc golf discs."
+          meta="3 visualizations"
+        >
+          <VizSection index={1}>
+            <DiscVisualization />
+          </VizSection>
+          <VizSection index={2}>
+            <FlightTrajectory />
+          </VizSection>
+          <VizSection index={3}>
+            <StraightThrowChallenge />
+          </VizSection>
+        </LabPage>
       );
     }
 
     ReactDOM.createRoot(document.getElementById('root')).render(<DiscGolfPage />);
   </script>
-  <footer id="footer"></footer>
   <script type="text/babel" src="/components/footer.js"></script>
+
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

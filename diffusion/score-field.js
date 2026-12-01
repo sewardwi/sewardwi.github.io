@@ -55,6 +55,9 @@ function ScoreField() {
   var [stepSize, setStepSize] = useStateSF(0.003);
   var timerRef = useRefSF(null);
   var particlesRef = useRefSF(null);
+  // Particles live in a ref; bumping this re-renders once they exist, so they
+  // show before the first Play (and right after a Reset at step 0).
+  var [particlesVersion, setParticlesVersion] = useStateSF(0);
 
   // Initialize particles from noise
   var initParticles = useCallbackSF(function() {
@@ -69,12 +72,16 @@ function ScoreField() {
     particlesRef.current = particles;
   }, []);
 
-  useEffectSF(function() { initParticles(); }, [initParticles]);
+  useEffectSF(function() {
+    initParticles();
+    setParticlesVersion(function(v) { return v + 1; });
+  }, [initParticles]);
 
   var reset = useCallbackSF(function() {
     setPlaying(false);
     setAnimStep(0);
     initParticles();
+    setParticlesVersion(function(v) { return v + 1; });
   }, [initParticles]);
 
   useEffectSF(function() {
@@ -213,124 +220,136 @@ function ScoreField() {
     });
   }
 
+  // Labels drawn inside the figure use the site's mono face.
+  var figureFont = "'Geist Mono', ui-monospace, monospace";
+  var strongClass = 'font-medium text-zinc-900';
+
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Score Function & Langevin Dynamics'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Score Function & Langevin Dynamics'),
+      React.createElement('p', { className: LAB_UI.lead },
         'The ',
-        React.createElement('strong', null, 'score function'),
+        React.createElement('strong', { className: strongClass }, 'score function'),
         ' s(x) = ∇ₓ log p(x) points toward higher-density regions of the data distribution. ',
         'By following the score with added noise (',
-        React.createElement('strong', null, 'Langevin dynamics'),
+        React.createElement('strong', { className: strongClass }, 'Langevin dynamics'),
         '), random particles converge to the data distribution — this is the core idea behind score-based diffusion models.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-4 mb-4' },
-        React.createElement('button', {
-          onClick: function() { if (!playing && animStep >= TOTAL_DENOISE_STEPS) reset(); setPlaying(!playing); },
-          className: 'px-4 py-2 rounded text-sm font-medium ' + (playing ? 'bg-yellow-600 text-white' : 'bg-indigo-600 text-white')
-        }, playing ? 'Pause' : 'Play'),
-        React.createElement('button', { onClick: reset, className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium' }, 'Reset'),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-2' },
-          'Step size:',
-          React.createElement('select', {
-            value: stepSize,
-            onChange: function(e) { setStepSize(Number(e.target.value)); },
-            className: 'bg-gray-100 border rounded px-2 py-1 text-sm'
-          },
-            React.createElement('option', { value: 0.001 }, 'Small (0.001)'),
-            React.createElement('option', { value: 0.003 }, 'Medium (0.003)'),
-            React.createElement('option', { value: 0.008 }, 'Large (0.008)')
-          )
-        ),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', { type: 'checkbox', checked: showVectors, onChange: function() { setShowVectors(!showVectors); } }),
-          'Score vectors'
-        ),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', { type: 'checkbox', checked: showDensity, onChange: function() { setShowDensity(!showDensity); } }),
-          'Density'
-        ),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', { type: 'checkbox', checked: showParticles, onChange: function() { setShowParticles(!showParticles); } }),
-          'Particles'
-        )
-      ),
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
+          React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]' },
 
-      React.createElement('div', { className: 'flex flex-col md:flex-row gap-4' },
-        // Main viz
-        React.createElement('div', { className: 'bg-gray-900 rounded-lg p-4' },
-          React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'w-full max-w-[500px]' },
-            React.createElement('defs', null,
-              React.createElement('marker', { id: 'scoreArrow', markerWidth: '4', markerHeight: '4', refX: '4', refY: '2', orient: 'auto' },
-                React.createElement('polygon', { points: '0,0 4,2 0,4', fill: '#94a3b8' })
+            // Main viz + layer toggles
+            React.createElement('div', { className: 'mx-auto w-full max-w-[600px]' },
+              React.createElement('div', { className: LAB_UI.dark },
+                React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'block h-auto w-full' },
+                  React.createElement('defs', null,
+                    React.createElement('marker', { id: 'scoreArrow', markerWidth: '4', markerHeight: '4', refX: '4', refY: '2', orient: 'auto' },
+                      React.createElement('polygon', { points: '0,0 4,2 0,4', fill: '#94a3b8' })
+                    )
+                  ),
+                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#0f172a', rx: 8 }),
+
+                  // Density heatmap
+                  heatmapCells,
+
+                  // Vector field
+                  vectors,
+
+                  // Mode centers (target distribution peaks)
+                  MODES.map(function(m, i) {
+                    return React.createElement('circle', {
+                      key: 'mode-' + i,
+                      cx: toX(m.mx), cy: toY(m.my), r: 5,
+                      fill: 'none', stroke: '#22c55e', strokeWidth: 1.5, strokeDasharray: '3,2'
+                    });
+                  }),
+
+                  // Particles
+                  particleElements,
+
+                  // Labels
+                  React.createElement('text', { x: W / 2, y: 14, fill: '#94a3b8', fontSize: '11', fontFamily: figureFont, textAnchor: 'middle' },
+                    'Step ' + animStep + ' / ' + TOTAL_DENOISE_STEPS
+                  )
+                )
+              ),
+
+              // Layer toggles
+              React.createElement('div', { className: 'mt-5 flex flex-wrap items-center gap-x-6 gap-y-2' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showVectors, onChange: function() { setShowVectors(!showVectors); }, className: LAB_UI.check }),
+                  'Score vectors'
+                ),
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showDensity, onChange: function() { setShowDensity(!showDensity); }, className: LAB_UI.check }),
+                  'Density'
+                ),
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showParticles, onChange: function() { setShowParticles(!showParticles); }, className: LAB_UI.check }),
+                  'Particles'
+                )
               )
             ),
-            React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#0f172a', rx: 8 }),
 
-            // Density heatmap
-            heatmapCells,
-
-            // Vector field
-            vectors,
-
-            // Mode centers (target distribution peaks)
-            MODES.map(function(m, i) {
-              return React.createElement('circle', {
-                key: 'mode-' + i,
-                cx: toX(m.mx), cy: toY(m.my), r: 5,
-                fill: 'none', stroke: '#22c55e', strokeWidth: 1.5, strokeDasharray: '3,2'
-              });
-            }),
-
-            // Particles
-            particleElements,
-
-            // Labels
-            React.createElement('text', { x: W / 2, y: 14, fill: '#94a3b8', fontSize: '11', textAnchor: 'middle' },
-              'Step ' + animStep + ' / ' + TOTAL_DENOISE_STEPS
-            )
-          )
-        ),
-
-        // Info sidebar
-        React.createElement('div', { className: 'w-full md:w-52 space-y-3' },
-          React.createElement('div', { className: 'bg-gray-800 rounded p-3 text-xs text-gray-300' },
-            React.createElement('div', { className: 'text-gray-400 font-medium mb-2' }, 'How It Works'),
-            React.createElement('div', { className: 'space-y-2' },
-              React.createElement('div', null,
-                React.createElement('span', { className: 'text-indigo-400 font-bold' }, '1. '),
-                'Target: mixture of 3 Gaussians (green circles)'
+            // Controls + explanation
+            React.createElement('aside', { className: 'mx-auto flex w-full max-w-[600px] flex-col gap-6 lg:max-w-none' },
+              React.createElement('div', { className: 'flex gap-2' },
+                React.createElement('button', {
+                  onClick: function() { if (!playing && animStep >= TOTAL_DENOISE_STEPS) reset(); setPlaying(!playing); },
+                  className: LAB_UI.btn + ' flex-1'
+                }, playing ? 'Pause' : 'Play'),
+                React.createElement('button', { onClick: reset, className: LAB_UI.btnSecondary }, 'Reset')
               ),
-              React.createElement('div', null,
-                React.createElement('span', { className: 'text-indigo-400 font-bold' }, '2. '),
-                'Arrows show ∇log p(x) — the score function pointing toward high-density regions'
+
+              React.createElement('label', { className: LAB_UI.field },
+                React.createElement('span', { className: LAB_UI.fieldLabel }, 'Step size'),
+                React.createElement('select', {
+                  value: stepSize,
+                  onChange: function(e) { setStepSize(Number(e.target.value)); },
+                  className: LAB_UI.select
+                },
+                  React.createElement('option', { value: 0.001 }, 'Small (0.001)'),
+                  React.createElement('option', { value: 0.003 }, 'Medium (0.003)'),
+                  React.createElement('option', { value: 0.008 }, 'Large (0.008)')
+                )
               ),
-              React.createElement('div', null,
-                React.createElement('span', { className: 'text-indigo-400 font-bold' }, '3. '),
-                'Yellow particles start randomly and follow the score field'
+
+              React.createElement('div', { className: LAB_UI.stat },
+                React.createElement('p', { className: LAB_UI.statLabel }, 'Convergence'),
+                React.createElement('p', { className: LAB_UI.statValue },
+                  animStep === 0 ? 'Not started' :
+                  animStep < 20 ? 'Particles moving toward modes...' :
+                  animStep < 50 ? 'Clustering around high-density regions' :
+                  'Approximately sampling from p(x)'
+                )
               ),
+
               React.createElement('div', null,
-                React.createElement('span', { className: 'text-indigo-400 font-bold' }, '4. '),
-                'With noise, they sample from p(x) via Langevin dynamics'
+                React.createElement('p', { className: LAB_UI.label }, 'How It Works'),
+                React.createElement('ol', { className: 'mt-3 space-y-2 text-sm leading-relaxed text-zinc-600' },
+                  [
+                    'Target: mixture of 3 Gaussians (green circles)',
+                    'Arrows show ∇log p(x) — the score function pointing toward high-density regions',
+                    'Yellow particles start randomly and follow the score field',
+                    'With noise, they sample from p(x) via Langevin dynamics',
+                  ].map(function(item, i) {
+                    return React.createElement('li', { key: i, className: 'flex gap-3' },
+                      React.createElement('span', { className: 'font-mono text-xs leading-6 text-zinc-400' }, i + 1),
+                      React.createElement('span', null, item)
+                    );
+                  })
+                )
+              ),
+
+              React.createElement('div', { className: LAB_UI.inset },
+                React.createElement('p', { className: LAB_UI.statLabel }, 'Langevin Update'),
+                React.createElement('div', { className: 'mt-2 font-mono text-[11px] leading-relaxed text-zinc-800' },
+                  'xₜ₊₁ = xₜ + ε∇log p(xₜ) + √(2ε) z',
+                  React.createElement('div', { className: 'mt-1 text-zinc-500' }, 'where z ~ N(0, I)')
+                )
               )
-            )
-          ),
-          React.createElement('div', { className: 'bg-gray-800 rounded p-3 text-xs text-gray-300' },
-            React.createElement('div', { className: 'text-gray-400 font-medium mb-1' }, 'Langevin Update'),
-            React.createElement('div', { className: 'font-mono text-[10px]' },
-              'xₜ₊₁ = xₜ + ε∇log p(xₜ) + √(2ε) z',
-              React.createElement('div', { className: 'text-gray-500 mt-1' }, 'where z ~ N(0, I)')
-            )
-          ),
-          React.createElement('div', { className: 'bg-gray-100 rounded p-3 text-xs' },
-            React.createElement('div', { className: 'text-gray-500 font-medium mb-1' }, 'Convergence'),
-            React.createElement('div', { className: 'font-mono text-gray-700' },
-              animStep === 0 ? 'Not started' :
-              animStep < 20 ? 'Particles moving toward modes...' :
-              animStep < 50 ? 'Clustering around high-density regions' :
-              'Approximately sampling from p(x)'
             )
           )
         )

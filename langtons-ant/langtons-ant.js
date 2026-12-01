@@ -67,15 +67,16 @@ function LangtonsAnt() {
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
         const isBlack = grid[y * GRID_SIZE + x];
-        const color = isBlack ? 0 : 255;
+        // "Black" cells use the site's ink color (zinc-900).
+        const r = isBlack ? 24 : 255, g = isBlack ? 24 : 255, b = isBlack ? 27 : 255;
         for (let dy = 0; dy < CELL_SIZE; dy++) {
           for (let dx = 0; dx < CELL_SIZE; dx++) {
             const px = x * CELL_SIZE + dx;
             const py = y * CELL_SIZE + dy;
             const i = (py * CANVAS_SIZE + px) * 4;
-            data[i] = color;
-            data[i + 1] = color;
-            data[i + 2] = color;
+            data[i] = r;
+            data[i + 1] = g;
+            data[i + 2] = b;
             data[i + 3] = 255;
           }
         }
@@ -84,8 +85,8 @@ function LangtonsAnt() {
 
     ctx.putImageData(imageData, 0, 0);
 
-    // Draw ant
-    ctx.fillStyle = '#ef4444';
+    // Draw ant (the lab's emerald accent)
+    ctx.fillStyle = '#10b981';
     ctx.fillRect(antX * CELL_SIZE, antY * CELL_SIZE, CELL_SIZE, CELL_SIZE);
   }, []);
 
@@ -128,48 +129,65 @@ function LangtonsAnt() {
     };
   }, [draw]);
 
+  // Title and description live in the page header (langtons-ant/index.html).
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-2">Langton's Ant</h1>
-      <p className="text-gray-600 mb-6">
-        A two-dimensional cellular automaton. The ant follows simple rules — turn right on white, turn left on black, flip the cell, move forward — yet produces complex emergent behavior.
-      </p>
+    <div className={LAB_UI.stage}>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="flex justify-center">
+          <canvas
+            ref={canvasRef}
+            width={CANVAS_SIZE}
+            height={CANVAS_SIZE}
+            className="block h-auto w-full max-w-[606px] rounded-lg ring-1 ring-zinc-900/10"
+            style={{ imageRendering: 'pixelated' }}
+          />
+        </div>
 
-      <div className="flex items-center gap-3 mb-4">
-        <button
-          onClick={running ? handleStop : handleStart}
-          className={`px-4 py-2 rounded font-medium text-white ${running ? 'bg-yellow-500 hover:bg-yellow-600' : 'bg-green-600 hover:bg-green-700'}`}
-        >
-          {running ? 'Stop' : 'Start'}
-        </button>
-        <button
-          onClick={handleReset}
-          className="px-4 py-2 rounded font-medium text-white bg-red-500 hover:bg-red-600"
-        >
-          Reset
-        </button>
-        <span className="text-sm text-gray-500 ml-2">Steps: {steps.toLocaleString()}</span>
+        <aside className="flex flex-col gap-6">
+          <div className="flex gap-2">
+            <button onClick={running ? handleStop : handleStart} className={LAB_UI.btn + ' flex-1'}>
+              {running ? 'Pause' : 'Start'}
+            </button>
+            <button onClick={handleReset} className={LAB_UI.btnSecondary}>Reset</button>
+          </div>
+
+          <label className={LAB_UI.field}>
+            <span className={LAB_UI.fieldLabel}>
+              Speed <span className={LAB_UI.value}>{stepsPerFrame} steps / frame</span>
+            </span>
+            <input
+              type="range"
+              min="1"
+              max="100"
+              value={stepsPerFrame}
+              onChange={(e) => setStepsPerFrame(parseInt(e.target.value))}
+              className={LAB_UI.range}
+            />
+          </label>
+
+          <div className={LAB_UI.stat}>
+            <p className={LAB_UI.statLabel}>Steps</p>
+            <p className="mt-1 font-mono text-lg text-zinc-900">{steps.toLocaleString()}</p>
+          </div>
+
+          <div>
+            <p className={LAB_UI.label}>Rules</p>
+            <ol className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-600">
+              {['On a white cell, turn right.', 'On a black cell, turn left.', 'Flip the color of the cell.', 'Move forward one cell.'].map((rule, i) => (
+                <li key={rule} className="flex gap-3">
+                  <span className="font-mono text-xs leading-6 text-zinc-400">{i + 1}</span>
+                  {rule}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p className={LAB_UI.caption}>
+            After roughly 10,000 steps the chaos settles into a repeating diagonal “highway”. This grid wraps
+            around at the edges, so the highway eventually runs back into its own trail.
+          </p>
+        </aside>
       </div>
-
-      <div className="flex items-center gap-3 mb-6">
-        <label className="text-sm text-gray-600">Speed:</label>
-        <input
-          type="range"
-          min="1"
-          max="100"
-          value={stepsPerFrame}
-          onChange={(e) => setStepsPerFrame(parseInt(e.target.value))}
-          className="w-48"
-        />
-        <span className="text-sm text-gray-500">{stepsPerFrame} steps/frame</span>
-      </div>
-
-      <canvas
-        ref={canvasRef}
-        width={CANVAS_SIZE}
-        height={CANVAS_SIZE}
-        className="border border-gray-300 rounded"
-      />
     </div>
   );
 }

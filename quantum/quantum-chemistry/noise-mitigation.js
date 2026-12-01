@@ -85,122 +85,133 @@ function NoiseMitigation() {
   };
 
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Noise & Error Mitigation'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Noise & Error Mitigation'),
+      React.createElement('p', { className: LAB_UI.lead },
         'Current quantum hardware is noisy (NISQ era). Gate errors shift VQE energies upward, and finite measurement shots add statistical scatter. ',
         'Error mitigation techniques (like zero-noise extrapolation) recover much of the accuracy without full error correction. ',
         'Adjust the noise rate and shot count to see the effect.'
       ),
 
-      // Chart
-      React.createElement('div', { className: 'bg-gray-900 rounded-lg p-4 mb-4' },
-        React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'w-full max-w-[700px]' },
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
 
-          React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+          // Chart
+          React.createElement('div', { className: LAB_UI.dark },
+            React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[700px]' },
 
-          // Grid
-          [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].map(function(d) {
-            return React.createElement('g', { key: 'gx-' + d },
-              React.createElement('line', { x1: toX(d), y1: pad.top, x2: toX(d), y2: pad.top + plotH, stroke: '#1f2937', strokeWidth: 0.5 }),
-              React.createElement('text', { x: toX(d), y: H - pad.bottom + 18, fill: '#9ca3af', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
-            );
-          }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
 
-          // Y grid lines at regular intervals
-          Array.from({ length: 8 }).map(function(_, i) {
-            var e = yMin + (i / 7) * (yMax - yMin);
-            var y = toY(e);
-            return React.createElement('g', { key: 'gy-' + i },
-              React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#1f2937', strokeWidth: 0.5 }),
-              React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, e.toFixed(2))
-            );
-          }),
+              // Grid
+              [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].map(function(d) {
+                return React.createElement('g', { key: 'gx-' + d },
+                  React.createElement('line', { x1: toX(d), y1: pad.top, x2: toX(d), y2: pad.top + plotH, stroke: '#1f2937', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: toX(d), y: H - pad.bottom + 18, fill: '#9ca3af', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
+                );
+              }),
 
-          // Axis labels
-          React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
-          React.createElement('text', {
-            x: 14, y: pad.top + plotH / 2, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle',
-            transform: 'rotate(-90, 14, ' + (pad.top + plotH / 2) + ')'
-          }, 'Energy (Hartree)'),
+              // Y grid lines at regular intervals
+              Array.from({ length: 8 }).map(function(_, i) {
+                var e = yMin + (i / 7) * (yMax - yMin);
+                var y = toY(e);
+                return React.createElement('g', { key: 'gy-' + i },
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#1f2937', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, e.toFixed(2))
+                );
+              }),
 
-          // Exact curve
-          React.createElement('path', { d: makePath(EXACT_ENERGIES), fill: 'none', stroke: '#22c55e', strokeWidth: 2.5 }),
+              // Axis labels
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
+              React.createElement('text', {
+                x: 14, y: pad.top + plotH / 2, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle',
+                transform: 'rotate(-90, 14, ' + (pad.top + plotH / 2) + ')'
+              }, 'Energy (Hartree)'),
 
-          // Noisy curve
-          React.createElement('path', { d: makePath(noisyEnergies), fill: 'none', stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '6,3' }),
+              // Exact curve
+              React.createElement('path', { d: makePath(EXACT_ENERGIES), fill: 'none', stroke: '#22c55e', strokeWidth: 2.5 }),
 
-          // Noisy data points
-          NOISE_DISTANCES.map(function(d, i) {
-            return React.createElement('circle', { key: 'np-' + i, cx: toX(d), cy: toY(noisyEnergies[i]), r: 3, fill: '#ef4444', opacity: 0.7 });
-          }),
+              // Noisy curve
+              React.createElement('path', { d: makePath(noisyEnergies), fill: 'none', stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '6,3' }),
 
-          // Mitigated curve
-          React.createElement('path', { d: makePath(mitigatedEnergies), fill: 'none', stroke: '#3b82f6', strokeWidth: 2 }),
+              // Noisy data points
+              NOISE_DISTANCES.map(function(d, i) {
+                return React.createElement('circle', { key: 'np-' + i, cx: toX(d), cy: toY(noisyEnergies[i]), r: 3, fill: '#ef4444', opacity: 0.7 });
+              }),
 
-          // Mitigated data points
-          NOISE_DISTANCES.map(function(d, i) {
-            return React.createElement('circle', { key: 'mp-' + i, cx: toX(d), cy: toY(mitigatedEnergies[i]), r: 3, fill: '#3b82f6', opacity: 0.7 });
-          }),
+              // Mitigated curve
+              React.createElement('path', { d: makePath(mitigatedEnergies), fill: 'none', stroke: '#3b82f6', strokeWidth: 2 }),
 
-          // Legend
-          React.createElement('rect', { x: pad.left + 10, y: pad.top + 8, width: 16, height: 3, fill: '#22c55e' }),
-          React.createElement('text', { x: pad.left + 30, y: pad.top + 14, fill: '#22c55e', fontSize: '10' }, 'Exact (FCI)'),
+              // Mitigated data points
+              NOISE_DISTANCES.map(function(d, i) {
+                return React.createElement('circle', { key: 'mp-' + i, cx: toX(d), cy: toY(mitigatedEnergies[i]), r: 3, fill: '#3b82f6', opacity: 0.7 });
+              }),
 
-          React.createElement('line', { x1: pad.left + 120, y1: pad.top + 10, x2: pad.left + 136, y2: pad.top + 10, stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '4,2' }),
-          React.createElement('text', { x: pad.left + 140, y: pad.top + 14, fill: '#ef4444', fontSize: '10' }, 'Noisy QPU'),
+              // Legend
+              React.createElement('rect', { x: pad.left + 10, y: pad.top + 8, width: 16, height: 3, fill: '#22c55e' }),
+              React.createElement('text', { x: pad.left + 30, y: pad.top + 14, fill: '#22c55e', fontSize: '10' }, 'Exact (FCI)'),
 
-          React.createElement('rect', { x: pad.left + 230, y: pad.top + 8, width: 16, height: 3, fill: '#3b82f6' }),
-          React.createElement('text', { x: pad.left + 250, y: pad.top + 14, fill: '#3b82f6', fontSize: '10' }, 'Error Mitigated')
-        )
-      ),
+              React.createElement('line', { x1: pad.left + 120, y1: pad.top + 10, x2: pad.left + 136, y2: pad.top + 10, stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '4,2' }),
+              React.createElement('text', { x: pad.left + 140, y: pad.top + 14, fill: '#ef4444', fontSize: '10' }, 'Noisy QPU'),
 
-      // Controls
-      React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4 mb-4' },
-        React.createElement('div', null,
-          React.createElement('label', { className: 'text-sm text-gray-600 block mb-1' },
-            'Gate Error Rate: ' + (noiseRate * 100).toFixed(1) + '%'
+              React.createElement('rect', { x: pad.left + 230, y: pad.top + 8, width: 16, height: 3, fill: '#3b82f6' }),
+              React.createElement('text', { x: pad.left + 250, y: pad.top + 14, fill: '#3b82f6', fontSize: '10' }, 'Error Mitigated')
+            )
           ),
-          React.createElement('input', {
-            type: 'range', min: '0.001', max: '0.05', step: '0.001', value: noiseRate,
-            onChange: function(e) { setNoiseRate(Number(e.target.value)); },
-            className: 'w-full'
-          }),
-          React.createElement('p', { className: 'text-xs text-gray-400 mt-1' }, 'Higher noise pushes energies further from exact')
-        ),
-        React.createElement('div', null,
-          React.createElement('label', { className: 'text-sm text-gray-600 block mb-1' },
-            'Measurement Shots: ' + shots.toLocaleString()
-          ),
-          React.createElement('input', {
-            type: 'range', min: '1000', max: '10000', step: '500', value: shots,
-            onChange: function(e) { setShots(Number(e.target.value)); },
-            className: 'w-full'
-          }),
-          React.createElement('p', { className: 'text-xs text-gray-400 mt-1' }, 'More shots reduce statistical scatter and improve mitigation')
-        )
-      ),
 
-      // Error metrics
-      React.createElement('div', { className: 'grid grid-cols-2 md:grid-cols-4 gap-3 text-sm' },
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Noisy RMS Error'),
-          React.createElement('div', { className: 'font-mono font-bold text-red-500' }, (noisyRMS * 1000).toFixed(1) + ' mHa')
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Mitigated RMS Error'),
-          React.createElement('div', { className: 'font-mono font-bold text-blue-500' }, (mitigatedRMS * 1000).toFixed(1) + ' mHa')
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Error Reduction'),
-          React.createElement('div', { className: 'font-mono font-bold text-green-600' },
-            noisyRMS > 0 ? ((1 - mitigatedRMS / noisyRMS) * 100).toFixed(0) + '%' : '—'
-          )
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Chemical Accuracy'),
-          React.createElement('div', { className: 'font-mono font-bold ' + (mitigatedRMS < 0.0016 ? 'text-green-600' : 'text-yellow-600') },
-            mitigatedRMS < 0.0016 ? 'Achieved (< 1.6 mHa)' : 'Not yet (' + (mitigatedRMS * 1000).toFixed(1) + ' mHa)'
+          // Controls
+          React.createElement('div', { className: 'mt-5 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2' },
+            React.createElement('div', null,
+              React.createElement('label', { className: LAB_UI.field },
+                React.createElement('span', { className: LAB_UI.fieldLabel },
+                  'Gate Error Rate',
+                  React.createElement('span', { className: LAB_UI.value }, (noiseRate * 100).toFixed(1) + '%')
+                ),
+                React.createElement('input', {
+                  type: 'range', min: '0.001', max: '0.05', step: '0.001', value: noiseRate,
+                  onChange: function(e) { setNoiseRate(Number(e.target.value)); },
+                  className: LAB_UI.range
+                })
+              ),
+              React.createElement('p', { className: LAB_UI.caption + ' mt-2' }, 'Higher noise pushes energies further from exact')
+            ),
+            React.createElement('div', null,
+              React.createElement('label', { className: LAB_UI.field },
+                React.createElement('span', { className: LAB_UI.fieldLabel },
+                  'Measurement Shots',
+                  React.createElement('span', { className: LAB_UI.value }, shots.toLocaleString())
+                ),
+                React.createElement('input', {
+                  type: 'range', min: '1000', max: '10000', step: '500', value: shots,
+                  onChange: function(e) { setShots(Number(e.target.value)); },
+                  className: LAB_UI.range
+                })
+              ),
+              React.createElement('p', { className: LAB_UI.caption + ' mt-2' }, 'More shots reduce statistical scatter and improve mitigation')
+            )
+          ),
+
+          // Error metrics
+          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-3 md:grid-cols-4' },
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Noisy RMS Error'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm text-red-500' }, (noisyRMS * 1000).toFixed(1) + ' mHa')
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Mitigated RMS Error'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm text-blue-500' }, (mitigatedRMS * 1000).toFixed(1) + ' mHa')
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Error Reduction'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm text-green-600' },
+                noisyRMS > 0 ? ((1 - mitigatedRMS / noisyRMS) * 100).toFixed(0) + '%' : '—'
+              )
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Chemical Accuracy'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm ' + (mitigatedRMS < 0.0016 ? 'text-green-600' : 'text-yellow-600') },
+                mitigatedRMS < 0.0016 ? 'Achieved (< 1.6 mHa)' : 'Not yet (' + (mitigatedRMS * 1000).toFixed(1) + ' mHa)'
+              )
+            )
           )
         )
       )

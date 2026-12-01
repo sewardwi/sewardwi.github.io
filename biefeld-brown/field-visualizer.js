@@ -250,70 +250,76 @@ function FieldVisualizer() {
   }, [voltage, gapPx, showField, showPotential, showTrajectories, wireX, wireY]);
 
   return (
-    React.createElement('div', { className: 'mb-10' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Electric Field & Ion Trajectories'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Electric Field & Ion Trajectories'),
+      React.createElement('p', { className: LAB_UI.lead },
         'Wire-to-plate geometry solved analytically via method of images. ',
         'Equipotential lines are Apollonius circles; field lines radiate from the wire. ',
         'Ions follow the electric field from the high-voltage emitter wire to the grounded collector. ',
         'Notice how field lines concentrate near the sharp wire — this is what causes corona discharge.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-6 mb-4' },
-        React.createElement('div', null,
-          React.createElement('label', { className: 'text-sm text-gray-600 block mb-1' },
-            'Voltage: ',
-            React.createElement('span', { className: 'font-mono font-bold text-yellow-600' }, voltage + ' kV')
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
+          React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]' },
+            React.createElement('div', { className: 'min-w-0' },
+              React.createElement('canvas', {
+                ref: canvasRef, width: W, height: H,
+                className: 'mx-auto w-full rounded-xl ring-1 ring-zinc-900/10', style: { maxWidth: W + 'px', display: 'block' }
+              })
+            ),
+
+            // Controls
+            React.createElement('aside', { className: 'flex flex-col gap-6' },
+              React.createElement('label', { className: LAB_UI.field },
+                React.createElement('span', { className: LAB_UI.fieldLabel },
+                  'Voltage',
+                  React.createElement('span', { className: 'font-mono text-xs text-yellow-600' }, voltage + ' kV')
+                ),
+                React.createElement('input', {
+                  type: 'range', min: '5', max: '50', step: '1', value: voltage,
+                  onChange: function(e) { setVoltage(Number(e.target.value)); },
+                  className: LAB_UI.range
+                })
+              ),
+              React.createElement('label', { className: LAB_UI.field },
+                React.createElement('span', { className: LAB_UI.fieldLabel },
+                  'Gap',
+                  React.createElement('span', { className: 'font-mono text-xs text-blue-600' }, Math.round(gapPx / 10) + ' mm')
+                ),
+                React.createElement('input', {
+                  type: 'range', min: '80', max: '280', step: '5', value: gapPx,
+                  onChange: function(e) { setGapPx(Number(e.target.value)); },
+                  className: LAB_UI.range
+                })
+              ),
+              React.createElement('div', { className: 'flex flex-col gap-2.5' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showField, onChange: function() { setShowField(!showField); }, className: LAB_UI.check }),
+                  'Field vectors'
+                ),
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showPotential, onChange: function() { setShowPotential(!showPotential); }, className: LAB_UI.check }),
+                  'Equipotentials'
+                ),
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showTrajectories, onChange: function() { setShowTrajectories(!showTrajectories); }, className: LAB_UI.check }),
+                  'Ion paths'
+                )
+              )
+            )
           ),
-          React.createElement('input', {
-            type: 'range', min: '5', max: '50', step: '1', value: voltage,
-            onChange: function(e) { setVoltage(Number(e.target.value)); },
-            className: 'w-48'
-          })
-        ),
-        React.createElement('div', null,
-          React.createElement('label', { className: 'text-sm text-gray-600 block mb-1' },
-            'Gap: ',
-            React.createElement('span', { className: 'font-mono font-bold text-blue-600' }, Math.round(gapPx / 10) + ' mm')
-          ),
-          React.createElement('input', {
-            type: 'range', min: '80', max: '280', step: '5', value: gapPx,
-            onChange: function(e) { setGapPx(Number(e.target.value)); },
-            className: 'w-48'
-          })
-        ),
-        React.createElement('div', { className: 'flex flex-col gap-1' },
-          React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-            React.createElement('input', { type: 'checkbox', checked: showField, onChange: function() { setShowField(!showField); } }),
-            'Field vectors'
-          ),
-          React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-            React.createElement('input', { type: 'checkbox', checked: showPotential, onChange: function() { setShowPotential(!showPotential); } }),
-            'Equipotentials'
-          ),
-          React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-            React.createElement('input', { type: 'checkbox', checked: showTrajectories, onChange: function() { setShowTrajectories(!showTrajectories); } }),
-            'Ion paths'
+
+          // Field strength callout
+          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-zinc-600' },
+            React.createElement('span', { className: 'font-semibold text-zinc-900' }, 'Corona threshold: '),
+            'Air ionizes when the electric field exceeds ~3\u00d710\u2076 V/m. Near a 50\u03bcm wire, the field is amplified by a factor of ~ln(d/r) \u2248 ' +
+            Math.log(gapPx / 0.5).toFixed(1) +
+            ' compared to a parallel-plate capacitor. At ' + voltage + ' kV with ' + Math.round(gapPx/10) + ' mm gap, ',
+            'the average field is ' + (voltage * 100 / gapPx).toFixed(0) + ' kV/cm; ',
+            'near the wire it\u2019s orders of magnitude higher \u2014 well above the ionization threshold.'
           )
         )
-      ),
-
-      React.createElement('div', { className: 'bg-gray-950 rounded-lg overflow-hidden mb-4' },
-        React.createElement('canvas', {
-          ref: canvasRef, width: W, height: H,
-          className: 'w-full', style: { maxWidth: W + 'px', display: 'block' }
-        })
-      ),
-
-      // Field strength callout
-      React.createElement('div', { className: 'bg-indigo-50 border border-indigo-200 rounded-lg p-3 text-sm text-indigo-800' },
-        React.createElement('span', { className: 'font-semibold' }, 'Corona threshold: '),
-        'Air ionizes when the electric field exceeds ~3\u00d710\u2076 V/m. Near a 50\u03bcm wire, the field is amplified by a factor of ~ln(d/r) \u2248 ' +
-        Math.log(gapPx / 0.5).toFixed(1) +
-        ' compared to a parallel-plate capacitor. At ' + voltage + ' kV with ' + Math.round(gapPx/10) + ' mm gap, ',
-        'the average field is ' + (voltage * 100 / gapPx).toFixed(0) + ' kV/cm; ',
-        'near the wire it\u2019s orders of magnitude higher \u2014 well above the ionization threshold.'
       )
     )
   );

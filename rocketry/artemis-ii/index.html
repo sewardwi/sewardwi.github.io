@@ -4,38 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Artemis II Launch Simulation — Rocketry — William Seward</title>
+  <meta name="description" content="An interactive Artemis II mission simulation: SLS Block 1 vehicle profile, stage separations, orbital insertion and the Orion lunar flyby over a ~10-day mission." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
   <style>
     html, body { overscroll-behavior: none; }
     canvas { display: block; }
-    body { background: #0a0a14; color: #e0e0e0; }
-    .panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; }
+    body { background: #0a0a14; color: #f4f4f5; }
+    .panel { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; }
   </style>
 </head>
-<body class="text-gray-100" style="background:#0a0a14;">
+<body class="font-sans text-zinc-100" style="background:#0a0a14;">
   <nav id="navbar" data-theme="dark"></nav>
+  <div id="root"></div>
+  <footer id="footer" data-theme="dark" data-flush></footer>
+
   <script type="text/babel" src="/components/navbar.js"></script>
-
-  <main class="max-w-6xl mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold mb-2">Artemis II Launch Simulation</h1>
-    <p class="text-gray-400 mb-6">SLS Block 1 vehicle profile · Stage separations · Orbital insertion · Orion lunar flyby · ~10-day mission</p>
-    <div id="root"></div>
-  </main>
-
+  <script type="text/babel" src="/components/ui.js"></script>
   <script type="text/babel" src="/rocketry/constants.js"></script>
   <script type="text/babel" src="/rocketry/sim-core.js"></script>
   <script type="text/babel" src="simulation.js"></script>
-
   <script type="text/babel">
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<ArtemisSimulation />);
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <LabPage
+        lab="rocketry"
+        parent
+        dark
+        width="max-w-6xl"
+        title="Artemis II Launch Simulation"
+        description="SLS Block 1 vehicle profile · Stage separations · Orbital insertion · Orion lunar flyby · ~10-day mission"
+      >
+        <VizSection dark>
+          <ArtemisSimulation />
+        </VizSection>
+      </LabPage>
+    );
   </script>
-  <footer id="footer" data-theme="dark"></footer>
   <script type="text/babel" src="/components/footer.js"></script>
+
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

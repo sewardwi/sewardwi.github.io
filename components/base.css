@@ -1,5 +1,5 @@
-/* Shared styles for the base pages (home, section landing pages, project pages).
-   Visualization pages don't load this file. */
+/* Shared styles for every page except the AI turret game: base pages (home,
+   about, section landing pages, project pages) and the lab pages. */
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -19,6 +19,21 @@ html, body { overscroll-behavior: none; }
   background-size: 20px 20px;
   background-position: center;
 }
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+}
+
+/* Sliders on lab pages take the lab's accent (LabPage sets --lab-accent). */
+.lab-range {
+  width: 100%;
+  accent-color: var(--lab-accent, #18181b);
+  cursor: pointer;
+}
+
 .mask-radial {
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
           mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);

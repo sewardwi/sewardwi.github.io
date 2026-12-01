@@ -142,70 +142,74 @@ function HamiltonianZoo() {
   };
 
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Condensed Matter Hamiltonian Zoo'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Condensed Matter Hamiltonian Zoo'),
+      React.createElement('p', { className: LAB_UI.lead },
         'Famous condensed matter Hamiltonians that quantum computers aim to simulate. Each models different physical phenomena. ',
         'Click a lattice site to highlight the Hamiltonian terms involving it and its neighbors.'
       ),
 
-      React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4' },
-        HAMILTONIANS.map(function(ham) {
-          var isExpanded = selectedHam === ham.name;
-          return React.createElement('div', {
-            key: ham.name,
-            className: 'bg-gray-900 rounded-lg p-4 cursor-pointer transition-all ' +
-              (isExpanded ? 'ring-2' : 'hover:ring-1') + ' ring-opacity-50',
-            style: { borderColor: ham.color, '--tw-ring-color': ham.color },
-            onClick: function() { setSelectedHam(isExpanded ? null : ham.name); setHighlightedSite(-1); }
-          },
-            // Header
-            React.createElement('div', { className: 'flex items-center gap-2 mb-2' },
-              React.createElement('div', { className: 'w-3 h-3 rounded-full', style: { backgroundColor: ham.color } }),
-              React.createElement('h3', { className: 'text-lg font-bold text-white' }, ham.name)
-            ),
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
+          React.createElement('div', { className: 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3' },
+            HAMILTONIANS.map(function(ham) {
+              var isExpanded = selectedHam === ham.name;
+              return React.createElement('div', {
+                key: ham.name,
+                className: 'flex cursor-pointer flex-col rounded-xl bg-[#0b1220] p-4 transition-all ' +
+                  (isExpanded ? 'ring-2' : 'hover:ring-1'),
+                style: { borderColor: ham.color, '--tw-ring-color': ham.color },
+                onClick: function() { setSelectedHam(isExpanded ? null : ham.name); setHighlightedSite(-1); }
+              },
+                // Header
+                React.createElement('div', { className: 'flex items-center gap-2' },
+                  React.createElement('div', { className: 'h-2.5 w-2.5 rounded-full', style: { backgroundColor: ham.color } }),
+                  React.createElement('h3', { className: 'text-base font-semibold tracking-tight text-white' }, ham.name)
+                ),
 
-            // Formula
-            React.createElement('div', { className: 'font-mono text-xs text-gray-300 bg-gray-800 rounded p-2 mb-3 overflow-x-auto' }, ham.formula),
+                // Formula
+                React.createElement('div', { className: 'mt-3 overflow-x-auto rounded-lg bg-white/[0.05] p-2 font-mono text-xs text-zinc-300 ring-1 ring-inset ring-white/[0.06]' }, ham.formula),
 
-            // Lattice diagram
-            React.createElement('div', { className: 'mb-3' },
-              renderLattice(ham, 180, ham.latticeRows > 1 ? 100 : 60)
-            ),
+                // Lattice diagram
+                React.createElement('div', { className: 'mt-3 flex' },
+                  renderLattice(ham, 180, ham.latticeRows > 1 ? 100 : 60)
+                ),
 
-            // Description
-            React.createElement('p', { className: 'text-xs text-gray-400 mb-3' }, ham.description),
+                // Description
+                React.createElement('p', { className: 'mt-3 text-xs leading-relaxed text-zinc-400' }, ham.description),
 
-            // Expanded info
-            isExpanded ? React.createElement('div', { className: 'border-t border-gray-700 pt-3 mt-2 space-y-2' },
-              React.createElement('div', { className: 'text-xs' },
-                React.createElement('span', { className: 'text-gray-500' }, 'Physical system: '),
-                React.createElement('span', { className: 'text-gray-300' }, ham.system)
-              ),
-              React.createElement('div', { className: 'text-xs' },
-                React.createElement('span', { className: 'text-gray-500' }, 'Quantum resources: '),
-                React.createElement('span', { className: 'text-gray-300' }, ham.qubits + ' qubits, depth ' + ham.gateDepth)
-              ),
-              React.createElement('div', { className: 'text-xs' },
-                React.createElement('span', { className: 'text-gray-500' }, 'Platform: '),
-                React.createElement('span', { className: 'text-gray-300' }, ham.platform)
-              ),
-              React.createElement('div', { className: 'text-xs' },
-                React.createElement('span', { className: 'text-gray-500' }, 'Parameters: '),
-                React.createElement('span', { className: 'font-mono text-gray-300' },
-                  Object.keys(ham.params).map(function(k) { return k + '=' + ham.params[k]; }).join(', ')
+                // Expanded info
+                isExpanded ? React.createElement('div', { className: 'mt-3 space-y-2 border-t border-white/[0.08] pt-3' },
+                  React.createElement('div', { className: 'text-xs' },
+                    React.createElement('span', { className: 'text-zinc-500' }, 'Physical system: '),
+                    React.createElement('span', { className: 'text-zinc-300' }, ham.system)
+                  ),
+                  React.createElement('div', { className: 'text-xs' },
+                    React.createElement('span', { className: 'text-zinc-500' }, 'Quantum resources: '),
+                    React.createElement('span', { className: 'text-zinc-300' }, ham.qubits + ' qubits, depth ' + ham.gateDepth)
+                  ),
+                  React.createElement('div', { className: 'text-xs' },
+                    React.createElement('span', { className: 'text-zinc-500' }, 'Platform: '),
+                    React.createElement('span', { className: 'text-zinc-300' }, ham.platform)
+                  ),
+                  React.createElement('div', { className: 'text-xs' },
+                    React.createElement('span', { className: 'text-zinc-500' }, 'Parameters: '),
+                    React.createElement('span', { className: 'font-mono text-zinc-300' },
+                      Object.keys(ham.params).map(function(k) { return k + '=' + ham.params[k]; }).join(', ')
+                    )
+                  )
+                ) : null,
+
+                // Quick stats footer
+                React.createElement('div', { className: 'mt-auto flex items-center gap-3 pt-3 text-xs text-zinc-500' },
+                  React.createElement('span', { className: 'font-mono' }, ham.qubits + 'q'),
+                  React.createElement('span', { className: 'font-mono' }, ham.gateDepth + ' depth'),
+                  !isExpanded ? React.createElement('span', { className: 'ml-auto text-indigo-400' }, 'Click for details') : null
                 )
-              )
-            ) : null,
-
-            // Quick stats footer
-            React.createElement('div', { className: 'flex gap-3 text-xs text-gray-500 mt-2' },
-              React.createElement('span', null, ham.qubits + 'q'),
-              React.createElement('span', null, ham.gateDepth + ' depth'),
-              !isExpanded ? React.createElement('span', { className: 'text-indigo-400' }, 'Click for details') : null
-            )
-          );
-        })
+              );
+            })
+          )
+        )
       )
     )
   );

@@ -4,25 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Langton's Ant — William Seward</title>
+  <meta name="description" content="An interactive Langton's Ant: a two-dimensional cellular automaton whose simple rules produce complex emergent behavior." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <style>html, body { overscroll-behavior: none; }</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-zinc-50 font-sans text-zinc-900">
   <nav id="navbar"></nav>
-  <script type="text/babel" src="/components/navbar.js"></script>
-
   <div id="root"></div>
+  <footer id="footer" data-flush></footer>
 
+  <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
   <script type="text/babel" src="langtons-ant.js"></script>
   <script type="text/babel">
-    ReactDOM.createRoot(document.getElementById('root')).render(<LangtonsAnt />);
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <LabPage
+        lab="langtons-ant"
+        title="Langton's Ant"
+        description="A two-dimensional cellular automaton. The ant follows simple rules — turn right on white, turn left on black, flip the cell, move forward — yet produces complex emergent behavior."
+      >
+        <VizSection>
+          <LangtonsAnt />
+        </VizSection>
+      </LabPage>
+    );
   </script>
-  <footer id="footer"></footer>
   <script type="text/babel" src="/components/footer.js"></script>
+
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

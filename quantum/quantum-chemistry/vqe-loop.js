@@ -183,221 +183,233 @@ function VQELoop() {
   }).join(' ');
 
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Quantum-Classical Hybrid VQE Loop'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Quantum-Classical Hybrid VQE Loop'),
+      React.createElement('p', { className: LAB_UI.lead },
         'The VQE algorithm uses a hybrid feedback loop: a quantum computer prepares a parameterized trial state and measures the Hamiltonian expectation value, ',
         'then a classical optimizer updates the circuit parameters to minimize the energy. Watch the circuit evolve and energy converge.'
       ),
 
-      React.createElement('div', { className: 'bg-gray-900 rounded-lg p-4 mb-4' },
-        React.createElement('div', { className: 'flex flex-col md:flex-row gap-4' },
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
 
-          // LEFT: Loop diagram
-          React.createElement('svg', { width: loopW, height: loopH, viewBox: '0 0 ' + loopW + ' ' + loopH, className: 'flex-shrink-0' },
-            React.createElement('defs', null,
-              React.createElement('filter', { id: 'glow' },
-                React.createElement('feGaussianBlur', { stdDeviation: '3', result: 'blur' }),
-                React.createElement('feMerge', null,
-                  React.createElement('feMergeNode', { in: 'blur' }),
-                  React.createElement('feMergeNode', { in: 'SourceGraphic' })
-                )
-              ),
-              React.createElement('marker', { id: 'arrowGray', markerWidth: '8', markerHeight: '6', refX: '8', refY: '3', orient: 'auto' },
-                React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#6b7280' })
-              ),
-              React.createElement('marker', { id: 'arrowActive', markerWidth: '8', markerHeight: '6', refX: '8', refY: '3', orient: 'auto' },
-                React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#fbbf24' })
-              )
-            ),
+          React.createElement('div', { className: LAB_UI.dark },
+            React.createElement('div', { className: 'flex flex-col items-center gap-6 md:flex-row md:justify-center md:gap-8' },
 
-            // Arrows
-            arrows.map(function(a) {
-              return React.createElement('line', {
-                key: 'arrow-' + a.key,
-                x1: a.sx, y1: a.sy, x2: a.ex, y2: a.ey,
-                stroke: a.active ? '#fbbf24' : '#4b5563',
-                strokeWidth: a.active ? 3 : 2,
-                markerEnd: a.active ? 'url(#arrowActive)' : 'url(#arrowGray)',
-                filter: a.active ? 'url(#glow)' : undefined
-              });
-            }),
+              // LEFT: Loop diagram
+              React.createElement('svg', { width: loopW, height: loopH, viewBox: '0 0 ' + loopW + ' ' + loopH, className: 'block h-auto w-full max-w-[340px] flex-shrink-0 overflow-visible' },
+                React.createElement('defs', null,
+                  React.createElement('filter', { id: 'glow' },
+                    React.createElement('feGaussianBlur', { stdDeviation: '3', result: 'blur' }),
+                    React.createElement('feMerge', null,
+                      React.createElement('feMergeNode', { in: 'blur' }),
+                      React.createElement('feMergeNode', { in: 'SourceGraphic' })
+                    )
+                  ),
+                  React.createElement('marker', { id: 'arrowGray', markerWidth: '8', markerHeight: '6', refX: '8', refY: '3', orient: 'auto' },
+                    React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#6b7280' })
+                  ),
+                  React.createElement('marker', { id: 'arrowActive', markerWidth: '8', markerHeight: '6', refX: '8', refY: '3', orient: 'auto' },
+                    React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#fbbf24' })
+                  )
+                ),
 
-            // Stage boxes
-            STAGES.map(function(stage, idx) {
-              var pos = positions[idx];
-              var isActive = activeStage === idx;
-              var lines = stage.label.split('\n');
-              return React.createElement('g', { key: stage.id },
-                React.createElement('rect', {
-                  x: pos.x, y: pos.y, width: boxW, height: boxH, rx: 10,
-                  fill: isActive ? stage.color + '33' : '#1f2937',
-                  stroke: isActive ? stage.color : '#4b5563',
-                  strokeWidth: isActive ? 3 : 1.5,
-                  filter: isActive ? 'url(#glow)' : undefined
-                }),
-                lines.map(function(line, li) {
-                  return React.createElement('text', {
-                    key: li,
-                    x: pos.x + boxW / 2, y: pos.y + boxH / 2 + (li - (lines.length - 1) / 2) * 15,
-                    fill: isActive ? stage.color : '#d1d5db',
-                    fontSize: '11', fontWeight: isActive ? 'bold' : 'normal',
-                    textAnchor: 'middle', dominantBaseline: 'central'
-                  }, line);
-                })
-              );
-            }),
+                // The boxes are positioned by their left edge around loopCX, which pushed the
+                // right-hand pair past the frame. Shift the ring by half a box so it sits
+                // centered under the labels.
+                React.createElement('g', { transform: 'translate(' + (-boxW / 2) + ' 0)' },
+                  // Arrows
+                  arrows.map(function(a) {
+                    return React.createElement('line', {
+                      key: 'arrow-' + a.key,
+                      x1: a.sx, y1: a.sy, x2: a.ex, y2: a.ey,
+                      stroke: a.active ? '#fbbf24' : '#4b5563',
+                      strokeWidth: a.active ? 3 : 2,
+                      markerEnd: a.active ? 'url(#arrowActive)' : 'url(#arrowGray)',
+                      filter: a.active ? 'url(#glow)' : undefined
+                    });
+                  }),
 
-            // Center label
-            React.createElement('text', { x: loopCX, y: loopCY + 5, fill: '#9ca3af', fontSize: '13', fontWeight: 'bold', textAnchor: 'middle' }, 'VQE'),
-            React.createElement('text', { x: loopCX, y: loopCY + 20, fill: '#6b7280', fontSize: '10', textAnchor: 'middle' }, 'Iter ' + iteration + '/' + maxIter),
-
-            // Quantum / Classical labels
-            React.createElement('text', { x: loopCX, y: 10, fill: '#818cf8', fontSize: '9', textAnchor: 'middle', opacity: 0.7 }, '— Quantum Side —'),
-            React.createElement('text', { x: loopCX, y: loopH - 5, fill: '#fbbf24', fontSize: '9', textAnchor: 'middle', opacity: 0.7 }, '— Classical Side —')
-          ),
-
-          // RIGHT: Circuit + Convergence stacked
-          React.createElement('div', { className: 'flex-1 flex flex-col gap-3' },
-
-            // Circuit diagram
-            React.createElement('div', null,
-              React.createElement('div', { className: 'text-xs text-gray-400 mb-1' }, 'Ansatz Circuit (iteration ' + iteration + ')'),
-              React.createElement('svg', { width: circW, height: circH, viewBox: '0 0 ' + circW + ' ' + circH, className: 'w-full' },
-                React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#111827', rx: 6 }),
-
-                // Qubit wires
-                Array.from({ length: nQubits }).map(function(_, qi) {
-                  var y = wireY0 + qi * wireSpacing;
-                  return React.createElement('g', { key: 'wire-' + qi },
-                    React.createElement('text', { x: 8, y: y + 4, fill: '#9ca3af', fontSize: '10' }, '|0⟩'),
-                    React.createElement('line', { x1: 30, y1: y, x2: circW - 20, y2: y, stroke: '#4b5563', strokeWidth: 1 }),
-                    // Measurement symbol at end
-                    React.createElement('rect', { x: circW - 40, y: y - 8, width: 16, height: 16, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
-                    React.createElement('text', { x: circW - 32, y: y + 4, fill: '#60a5fa', fontSize: '9', textAnchor: 'middle' }, 'M')
-                  );
-                }),
-
-                // Gates
-                gatePositions.map(function(gate, gi) {
-                  var y = wireY0 + gate.qubit * wireSpacing;
-                  if (gate.type === 'ry') {
-                    var isHighlight = activeStage === 0;
-                    return React.createElement('g', { key: 'gate-' + gi },
+                  // Stage boxes
+                  STAGES.map(function(stage, idx) {
+                    var pos = positions[idx];
+                    var isActive = activeStage === idx;
+                    var lines = stage.label.split('\n');
+                    return React.createElement('g', { key: stage.id },
                       React.createElement('rect', {
-                        x: gate.x - gateW / 2, y: y - gateH / 2, width: gateW, height: gateH, rx: 3,
-                        fill: isHighlight ? '#818cf833' : '#1e1b4b',
-                        stroke: isHighlight ? '#818cf8' : '#6366f1', strokeWidth: 1
+                        x: pos.x, y: pos.y, width: boxW, height: boxH, rx: 10,
+                        fill: isActive ? stage.color + '33' : '#1f2937',
+                        stroke: isActive ? stage.color : '#4b5563',
+                        strokeWidth: isActive ? 3 : 1.5,
+                        filter: isActive ? 'url(#glow)' : undefined
                       }),
-                      React.createElement('text', {
-                        x: gate.x, y: y + 1, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle', dominantBaseline: 'central'
-                      }, 'Ry(' + gate.value.toFixed(2) + ')')
+                      lines.map(function(line, li) {
+                        return React.createElement('text', {
+                          key: li,
+                          x: pos.x + boxW / 2, y: pos.y + boxH / 2 + (li - (lines.length - 1) / 2) * 15,
+                          fill: isActive ? stage.color : '#d1d5db',
+                          fontSize: '11', fontWeight: isActive ? 'bold' : 'normal',
+                          textAnchor: 'middle', dominantBaseline: 'central'
+                        }, line);
+                      })
                     );
-                  } else {
-                    // CNOT
-                    var cy1 = wireY0 + gate.qubit * wireSpacing;
-                    var cy2 = wireY0 + gate.target * wireSpacing;
-                    return React.createElement('g', { key: 'gate-' + gi },
-                      React.createElement('line', { x1: gate.x, y1: cy1, x2: gate.x, y2: cy2, stroke: '#6366f1', strokeWidth: 1 }),
-                      React.createElement('circle', { cx: gate.x, cy: cy1, r: 3, fill: '#6366f1' }),
-                      React.createElement('circle', { cx: gate.x, cy: cy2, r: 7, fill: 'none', stroke: '#6366f1', strokeWidth: 1.5 }),
-                      React.createElement('line', { x1: gate.x, y1: cy2 - 7, x2: gate.x, y2: cy2 + 7, stroke: '#6366f1', strokeWidth: 1 }),
-                      React.createElement('line', { x1: gate.x - 7, y1: cy2, x2: gate.x + 7, y2: cy2, stroke: '#6366f1', strokeWidth: 1 })
-                    );
-                  }
-                })
-              )
-            ),
+                  })
+                ),
 
-            // Convergence chart
-            React.createElement('div', null,
-              React.createElement('div', { className: 'text-xs text-gray-400 mb-1' }, 'Energy Convergence'),
-              React.createElement('svg', { width: chartW, height: chartH, viewBox: '0 0 ' + chartW + ' ' + chartH, className: 'w-full' },
-                React.createElement('rect', { x: chartPad.left, y: chartPad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+                // Center label
+                React.createElement('text', { x: loopCX, y: loopCY + 5, fill: '#9ca3af', fontSize: '13', fontWeight: 'bold', textAnchor: 'middle' }, 'VQE'),
+                React.createElement('text', { x: loopCX, y: loopCY + 20, fill: '#6b7280', fontSize: '10', textAnchor: 'middle' }, 'Iter ' + iteration + '/' + maxIter),
 
-                // Y grid
-                [0, 0.25, 0.5, 0.75, 1].map(function(f) {
-                  var e = eMin + f * (eMax - eMin);
-                  var y = toChartY(e);
-                  return React.createElement('g', { key: 'yg-' + f },
-                    React.createElement('line', { x1: chartPad.left, y1: y, x2: chartPad.left + plotW, y2: y, stroke: '#374151', strokeWidth: 0.5 }),
-                    React.createElement('text', { x: chartPad.left - 4, y: y + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, e.toFixed(3))
-                  );
-                }),
+                // Quantum / Classical labels
+                React.createElement('text', { x: loopCX, y: 10, fill: '#818cf8', fontSize: '9', textAnchor: 'middle', opacity: 0.7 }, '— Quantum Side —'),
+                React.createElement('text', { x: loopCX, y: loopH - 5, fill: '#fbbf24', fontSize: '9', textAnchor: 'middle', opacity: 0.7 }, '— Classical Side —')
+              ),
 
-                // Exact energy
-                React.createElement('line', {
-                  x1: chartPad.left, y1: toChartY(data.exactEnergy),
-                  x2: chartPad.left + plotW, y2: toChartY(data.exactEnergy),
-                  stroke: '#22c55e', strokeWidth: 1.5, strokeDasharray: '6,3'
-                }),
-                React.createElement('text', { x: chartPad.left + plotW + 2, y: toChartY(data.exactEnergy) + 3, fill: '#22c55e', fontSize: '8' }, 'Exact'),
+              // RIGHT: Circuit + Convergence stacked
+              React.createElement('div', { className: 'flex w-full max-w-[340px] flex-col gap-5' },
 
-                // HF energy
-                React.createElement('line', {
-                  x1: chartPad.left, y1: toChartY(data.hfEnergy),
-                  x2: chartPad.left + plotW, y2: toChartY(data.hfEnergy),
-                  stroke: '#f59e0b', strokeWidth: 1, strokeDasharray: '4,4'
-                }),
-                React.createElement('text', { x: chartPad.left + plotW + 2, y: toChartY(data.hfEnergy) + 3, fill: '#f59e0b', fontSize: '8' }, 'HF'),
+                // Circuit diagram
+                React.createElement('div', null,
+                  React.createElement('div', { className: LAB_UI.label }, 'Ansatz Circuit (iteration ' + iteration + ')'),
+                  React.createElement('svg', { width: circW, height: circH, viewBox: '0 0 ' + circW + ' ' + circH, className: 'mt-2 block h-auto w-full' },
+                    React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#111827', rx: 6 }),
 
-                // Convergence path
-                iteration > 0 ? React.createElement('path', { d: convergencePath, fill: 'none', stroke: '#818cf8', strokeWidth: 2 }) : null,
-                React.createElement('circle', { cx: toChartX(iteration), cy: toChartY(currentStep.energy), r: 4, fill: '#818cf8' }),
+                    // Qubit wires
+                    Array.from({ length: nQubits }).map(function(_, qi) {
+                      var y = wireY0 + qi * wireSpacing;
+                      return React.createElement('g', { key: 'wire-' + qi },
+                        React.createElement('text', { x: 8, y: y + 4, fill: '#9ca3af', fontSize: '10' }, '|0⟩'),
+                        React.createElement('line', { x1: 30, y1: y, x2: circW - 20, y2: y, stroke: '#4b5563', strokeWidth: 1 }),
+                        // Measurement symbol at end
+                        React.createElement('rect', { x: circW - 40, y: y - 8, width: 16, height: 16, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
+                        React.createElement('text', { x: circW - 32, y: y + 4, fill: '#60a5fa', fontSize: '9', textAnchor: 'middle' }, 'M')
+                      );
+                    }),
 
-                // X-axis
-                React.createElement('text', { x: chartPad.left + plotW / 2, y: chartH - 5, fill: '#9ca3af', fontSize: '9', textAnchor: 'middle' }, 'Iteration')
+                    // Gates
+                    gatePositions.map(function(gate, gi) {
+                      var y = wireY0 + gate.qubit * wireSpacing;
+                      if (gate.type === 'ry') {
+                        var isHighlight = activeStage === 0;
+                        return React.createElement('g', { key: 'gate-' + gi },
+                          React.createElement('rect', {
+                            x: gate.x - gateW / 2, y: y - gateH / 2, width: gateW, height: gateH, rx: 3,
+                            fill: isHighlight ? '#818cf833' : '#1e1b4b',
+                            stroke: isHighlight ? '#818cf8' : '#6366f1', strokeWidth: 1
+                          }),
+                          React.createElement('text', {
+                            x: gate.x, y: y + 1, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle', dominantBaseline: 'central'
+                          }, 'Ry(' + gate.value.toFixed(2) + ')')
+                        );
+                      } else {
+                        // CNOT
+                        var cy1 = wireY0 + gate.qubit * wireSpacing;
+                        var cy2 = wireY0 + gate.target * wireSpacing;
+                        return React.createElement('g', { key: 'gate-' + gi },
+                          React.createElement('line', { x1: gate.x, y1: cy1, x2: gate.x, y2: cy2, stroke: '#6366f1', strokeWidth: 1 }),
+                          React.createElement('circle', { cx: gate.x, cy: cy1, r: 3, fill: '#6366f1' }),
+                          React.createElement('circle', { cx: gate.x, cy: cy2, r: 7, fill: 'none', stroke: '#6366f1', strokeWidth: 1.5 }),
+                          React.createElement('line', { x1: gate.x, y1: cy2 - 7, x2: gate.x, y2: cy2 + 7, stroke: '#6366f1', strokeWidth: 1 }),
+                          React.createElement('line', { x1: gate.x - 7, y1: cy2, x2: gate.x + 7, y2: cy2, stroke: '#6366f1', strokeWidth: 1 })
+                        );
+                      }
+                    })
+                  )
+                ),
+
+                // Convergence chart
+                React.createElement('div', null,
+                  React.createElement('div', { className: LAB_UI.label }, 'Energy Convergence'),
+                  React.createElement('svg', { width: chartW, height: chartH, viewBox: '0 0 ' + chartW + ' ' + chartH, className: 'mt-2 block h-auto w-full overflow-visible font-mono' },
+                    React.createElement('rect', { x: chartPad.left, y: chartPad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+
+                    // Y grid
+                    [0, 0.25, 0.5, 0.75, 1].map(function(f) {
+                      var e = eMin + f * (eMax - eMin);
+                      var y = toChartY(e);
+                      return React.createElement('g', { key: 'yg-' + f },
+                        React.createElement('line', { x1: chartPad.left, y1: y, x2: chartPad.left + plotW, y2: y, stroke: '#374151', strokeWidth: 0.5 }),
+                        React.createElement('text', { x: chartPad.left - 4, y: y + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, e.toFixed(3))
+                      );
+                    }),
+
+                    // Exact energy
+                    React.createElement('line', {
+                      x1: chartPad.left, y1: toChartY(data.exactEnergy),
+                      x2: chartPad.left + plotW, y2: toChartY(data.exactEnergy),
+                      stroke: '#22c55e', strokeWidth: 1.5, strokeDasharray: '6,3'
+                    }),
+                    React.createElement('text', { x: chartPad.left + plotW + 2, y: toChartY(data.exactEnergy) + 3, fill: '#22c55e', fontSize: '8' }, 'Exact'),
+
+                    // HF energy
+                    React.createElement('line', {
+                      x1: chartPad.left, y1: toChartY(data.hfEnergy),
+                      x2: chartPad.left + plotW, y2: toChartY(data.hfEnergy),
+                      stroke: '#f59e0b', strokeWidth: 1, strokeDasharray: '4,4'
+                    }),
+                    React.createElement('text', { x: chartPad.left + plotW + 2, y: toChartY(data.hfEnergy) + 3, fill: '#f59e0b', fontSize: '8' }, 'HF'),
+
+                    // Convergence path
+                    iteration > 0 ? React.createElement('path', { d: convergencePath, fill: 'none', stroke: '#818cf8', strokeWidth: 2 }) : null,
+                    React.createElement('circle', { cx: toChartX(iteration), cy: toChartY(currentStep.energy), r: 4, fill: '#818cf8' }),
+
+                    // X-axis
+                    React.createElement('text', { x: chartPad.left + plotW / 2, y: chartH - 5, fill: '#9ca3af', fontSize: '9', textAnchor: 'middle' }, 'Iteration')
+                  )
+                )
               )
             )
-          )
-        )
-      ),
+          ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-4 mb-4' },
-        React.createElement('button', {
-          onClick: function() { setPlaying(!playing); },
-          className: 'px-4 py-2 rounded text-sm font-medium ' + (playing ? 'bg-yellow-600 text-white' : 'bg-indigo-600 text-white')
-        }, playing ? 'Pause' : 'Play'),
-        React.createElement('button', { onClick: reset, className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium' }, 'Reset'),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-2' },
-          'Speed:',
-          React.createElement('select', { value: speed, onChange: function(e) { setSpeed(Number(e.target.value)); }, className: 'bg-gray-100 border rounded px-2 py-1 text-sm' },
-            React.createElement('option', { value: 0.5 }, '0.5×'),
-            React.createElement('option', { value: 1 }, '1×'),
-            React.createElement('option', { value: 2 }, '2×'),
-            React.createElement('option', { value: 4 }, '4×')
-          )
-        ),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-2' },
-          'Molecule:',
-          React.createElement('select', { value: molecule, onChange: function(e) { setMolecule(e.target.value); }, className: 'bg-gray-100 border rounded px-2 py-1 text-sm' },
-            React.createElement('option', { value: 'H2' }, 'H₂'),
-            React.createElement('option', { value: 'LiH' }, 'LiH')
-          )
-        )
-      ),
+          // Controls
+          React.createElement('div', { className: 'mt-5 flex flex-wrap items-center gap-x-6 gap-y-3' },
+            React.createElement('div', { className: 'flex gap-2' },
+              React.createElement('button', {
+                onClick: function() { setPlaying(!playing); },
+                className: LAB_UI.btn + ' min-w-[5.5rem]'
+              }, playing ? 'Pause' : 'Play'),
+              React.createElement('button', { onClick: reset, className: LAB_UI.btnSecondary }, 'Reset')
+            ),
+            React.createElement('label', { className: LAB_UI.fieldLabel },
+              'Speed',
+              React.createElement('select', { value: speed, onChange: function(e) { setSpeed(Number(e.target.value)); }, className: LAB_UI.select },
+                React.createElement('option', { value: 0.5 }, '0.5×'),
+                React.createElement('option', { value: 1 }, '1×'),
+                React.createElement('option', { value: 2 }, '2×'),
+                React.createElement('option', { value: 4 }, '4×')
+              )
+            ),
+            React.createElement('label', { className: LAB_UI.fieldLabel },
+              'Molecule',
+              React.createElement('select', { value: molecule, onChange: function(e) { setMolecule(e.target.value); }, className: LAB_UI.select },
+                React.createElement('option', { value: 'H2' }, 'H₂'),
+                React.createElement('option', { value: 'LiH' }, 'LiH')
+              )
+            )
+          ),
 
-      // Info panel
-      React.createElement('div', { className: 'grid grid-cols-2 md:grid-cols-4 gap-3 text-sm' },
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Current Energy'),
-          React.createElement('div', { className: 'font-mono font-bold text-indigo-600' }, currentStep.energy.toFixed(4) + ' Ha')
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Exact Ground State'),
-          React.createElement('div', { className: 'font-mono font-bold text-green-600' }, data.exactEnergy.toFixed(4) + ' Ha')
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Error'),
-          React.createElement('div', { className: 'font-mono font-bold text-red-500' },
-            (Math.abs(currentStep.energy - data.exactEnergy) * 1000).toFixed(2) + ' mHa'
-          )
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Parameters (θ)'),
-          React.createElement('div', { className: 'font-mono text-xs text-gray-700' },
-            '[' + currentStep.theta.map(function(t) { return t.toFixed(2); }).join(', ') + ']'
+          // Info panel
+          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-3 md:grid-cols-4' },
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Current Energy'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm text-indigo-600' }, currentStep.energy.toFixed(4) + ' Ha')
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Exact Ground State'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm text-green-600' }, data.exactEnergy.toFixed(4) + ' Ha')
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Error'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm text-red-500' },
+                (Math.abs(currentStep.energy - data.exactEnergy) * 1000).toFixed(2) + ' mHa'
+              )
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Parameters (', React.createElement('span', { className: 'normal-case' }, 'θ'), ')'),
+              React.createElement('div', { className: 'mt-1 font-mono text-xs leading-5 text-zinc-700' },
+                '[' + currentStep.theta.map(function(t) { return t.toFixed(2); }).join(', ') + ']'
+              )
+            )
           )
         )
       )

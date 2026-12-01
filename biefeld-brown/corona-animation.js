@@ -336,69 +336,77 @@ function CoronaAnimation() {
   var T_mN = (C * dV * dV * d / mu_b) * 1000; // in mN
 
   return (
-    React.createElement('div', { className: 'mb-10' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Corona Discharge & Ionic Wind'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Corona Discharge & Ionic Wind'),
+      React.createElement('p', { className: LAB_UI.lead },
         'High voltage on the sharp emitter wire ionizes surrounding air. Positive ions accelerate toward the grounded collector, ',
         'colliding with neutral air molecules and dragging them along — the "ionic wind." ',
         'By Newton\'s 3rd law, the device experiences thrust in the opposite direction. No moving parts.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-6 mb-4' },
-        React.createElement('div', null,
-          React.createElement('label', { className: 'text-sm text-gray-600 block mb-1' },
-            'Voltage: ',
-            React.createElement('span', { className: 'font-mono font-bold text-yellow-600' }, voltage + ' kV'),
-            voltage < V_onset ? React.createElement('span', { className: 'text-red-500 text-xs ml-2' }, '(below onset ~7 kV)') : null
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
+          React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]' },
+            React.createElement('div', { className: 'min-w-0' },
+              React.createElement('canvas', {
+                ref: canvasRef, width: CANVAS_W, height: CANVAS_H,
+                className: 'mx-auto w-full rounded-xl ring-1 ring-zinc-900/10', style: { maxWidth: CANVAS_W + 'px', display: 'block' }
+              })
+            ),
+
+            // Controls
+            React.createElement('aside', { className: 'flex flex-col gap-6' },
+              React.createElement('label', { className: LAB_UI.field },
+                React.createElement('span', { className: LAB_UI.fieldLabel },
+                  'Voltage',
+                  React.createElement('span', { className: 'font-mono text-xs text-yellow-600' }, voltage + ' kV')
+                ),
+                React.createElement('input', {
+                  type: 'range', min: '0', max: '40', step: '1', value: voltage,
+                  onChange: function(e) { setVoltage(Number(e.target.value)); },
+                  className: LAB_UI.range
+                }),
+                voltage < V_onset ? React.createElement('span', { className: 'text-red-500 text-xs' }, '(below onset ~7 kV)') : null
+              ),
+              React.createElement('div', { className: 'flex items-center gap-4' },
+                React.createElement('button', {
+                  onClick: function() { setRunning(!running); },
+                  className: LAB_UI.btn + ' flex-1'
+                }, running ? 'Pause' : 'Resume'),
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                  React.createElement('input', { type: 'checkbox', checked: showLabels, onChange: function() { setShowLabels(!showLabels); }, className: LAB_UI.check }),
+                  'Labels'
+                )
+              )
+            )
           ),
-          React.createElement('input', {
-            type: 'range', min: '0', max: '40', step: '1', value: voltage,
-            onChange: function(e) { setVoltage(Number(e.target.value)); },
-            className: 'w-64'
-          })
-        ),
-        React.createElement('button', {
-          onClick: function() { setRunning(!running); },
-          className: 'px-4 py-2 rounded text-sm font-medium ' + (running ? 'bg-yellow-600 text-white' : 'bg-indigo-600 text-white')
-        }, running ? 'Pause' : 'Resume'),
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-1' },
-          React.createElement('input', { type: 'checkbox', checked: showLabels, onChange: function() { setShowLabels(!showLabels); } }),
-          'Labels'
-        )
-      ),
 
-      React.createElement('div', { className: 'bg-gray-950 rounded-lg overflow-hidden mb-4' },
-        React.createElement('canvas', {
-          ref: canvasRef, width: CANVAS_W, height: CANVAS_H,
-          className: 'w-full', style: { maxWidth: CANVAS_W + 'px', display: 'block' }
-        })
-      ),
-
-      // Live physics readout
-      React.createElement('div', { className: 'grid grid-cols-2 md:grid-cols-4 gap-3 text-sm' },
-        React.createElement('div', { className: 'bg-yellow-50 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Applied Voltage'),
-          React.createElement('div', { className: 'font-mono font-bold text-yellow-600' }, voltage + ' kV')
-        ),
-        React.createElement('div', { className: 'bg-gray-100 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Corona Current'),
-          React.createElement('div', { className: 'font-mono font-bold text-purple-600' },
-            voltage < V_onset ? '0 mA' : I_mA.toFixed(2) + ' mA'
-          )
-        ),
-        React.createElement('div', { className: 'bg-green-50 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'EHD Thrust'),
-          React.createElement('div', { className: 'font-mono font-bold text-green-600' },
-            voltage < V_onset ? '0 mN' : T_mN.toFixed(1) + ' mN'
-          )
-        ),
-        React.createElement('div', { className: 'bg-blue-50 rounded p-2' },
-          React.createElement('div', { className: 'text-gray-500 text-xs' }, 'Status'),
-          React.createElement('div', { className: 'font-bold text-xs ' + (voltage < V_onset ? 'text-red-500' : 'text-green-600') },
-            voltage < V_onset ? 'Below corona onset' :
-            voltage < 15 ? 'Weak corona' :
-            voltage < 25 ? 'Active corona' : 'Strong corona'
+          // Live physics readout
+          React.createElement('div', { className: 'mt-6 grid grid-cols-2 gap-3 md:grid-cols-4' },
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Applied Voltage'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-yellow-600' }, voltage + ' kV')
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Corona Current'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-purple-600' },
+                voltage < V_onset ? '0 mA' : I_mA.toFixed(2) + ' mA'
+              )
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'EHD Thrust'),
+              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-green-600' },
+                voltage < V_onset ? '0 mN' : T_mN.toFixed(1) + ' mN'
+              )
+            ),
+            React.createElement('div', { className: LAB_UI.stat },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Status'),
+              React.createElement('div', { className: 'mt-1 text-sm font-semibold ' + (voltage < V_onset ? 'text-red-500' : 'text-green-600') },
+                voltage < V_onset ? 'Below corona onset' :
+                voltage < 15 ? 'Weak corona' :
+                voltage < 25 ? 'Active corona' : 'Strong corona'
+              )
+            )
           )
         )
       )

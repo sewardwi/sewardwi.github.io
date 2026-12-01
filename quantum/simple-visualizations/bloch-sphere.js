@@ -110,157 +110,170 @@ function BlochSphere() {
   const xyProj = project(x, y, 0);
 
   return (
-    <div className="py-6">
-      <h2 className="text-2xl font-bold mb-1 text-center">Bloch Sphere Representation</h2>
-      <p className="text-gray-600 text-center text-sm mb-4">
+    <div>
+      <h2 className={LAB_UI.title}>Bloch Sphere Representation</h2>
+      <p className={LAB_UI.lead}>
         |ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup>sin(θ/2)|1⟩
       </p>
 
-      <div className="flex flex-col lg:flex-row gap-4 items-center justify-center">
-        {/* Bloch Sphere */}
-        <div className="bg-white border border-gray-200 rounded-lg p-4">
-          <svg width={size} height={size} className="bg-gray-50 rounded">
-            {/* Back meridians (behind sphere) */}
-            <polyline points={meridianXZ} fill="none" stroke="#d1d5db" strokeWidth="1" opacity="0.8"/>
-            <polyline points={meridianYZ} fill="none" stroke="#d1d5db" strokeWidth="1" opacity="0.8"/>
+      <div className="mt-6">
+        <div className={LAB_UI.stage}>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+            {/* Bloch Sphere */}
+            <div className="flex items-start justify-center">
+              <svg width={size} height={size} className="block rounded-lg bg-zinc-50 ring-1 ring-zinc-900/[0.08]"
+                style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>
+                {/* Back meridians (behind sphere) */}
+                <polyline points={meridianXZ} fill="none" stroke="#d4d4d8" strokeWidth="1" opacity="0.8"/>
+                <polyline points={meridianYZ} fill="none" stroke="#d4d4d8" strokeWidth="1" opacity="0.8"/>
 
-            {/* Equator */}
-            <polyline points={equator} fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4,3"/>
+                {/* Equator */}
+                <polyline points={equator} fill="none" stroke="#a1a1aa" strokeWidth="1.5" strokeDasharray="4,3"/>
 
-            {/* Axes */}
-            <line x1={xAxis.neg.x} y1={xAxis.neg.y} x2={xAxis.pos.x} y2={xAxis.pos.y} stroke="#dc2626" strokeWidth="1.5" opacity="0.8"/>
-            <line x1={yAxis.neg.x} y1={yAxis.neg.y} x2={yAxis.pos.x} y2={yAxis.pos.y} stroke="#16a34a" strokeWidth="1.5" opacity="0.8"/>
-            <line x1={zAxis.neg.x} y1={zAxis.neg.y} x2={zAxis.pos.x} y2={zAxis.pos.y} stroke="#2563eb" strokeWidth="1.5" opacity="0.8"/>
+                {/* Axes */}
+                <line x1={xAxis.neg.x} y1={xAxis.neg.y} x2={xAxis.pos.x} y2={xAxis.pos.y} stroke="#dc2626" strokeWidth="1.5" opacity="0.8"/>
+                <line x1={yAxis.neg.x} y1={yAxis.neg.y} x2={yAxis.pos.x} y2={yAxis.pos.y} stroke="#16a34a" strokeWidth="1.5" opacity="0.8"/>
+                <line x1={zAxis.neg.x} y1={zAxis.neg.y} x2={zAxis.pos.x} y2={zAxis.pos.y} stroke="#2563eb" strokeWidth="1.5" opacity="0.8"/>
 
-            {/* Axis labels */}
-            <text x={xAxis.pos.x + 5} y={xAxis.pos.y} fill="#dc2626" fontSize="12" fontWeight="bold">X</text>
-            <text x={yAxis.pos.x + 5} y={yAxis.pos.y} fill="#16a34a" fontSize="12" fontWeight="bold">Y</text>
-            <text x={zAxis.pos.x + 5} y={zAxis.pos.y - 5} fill="#2563eb" fontSize="12" fontWeight="bold">Z</text>
+                {/* Axis labels */}
+                <text x={xAxis.pos.x + 5} y={xAxis.pos.y} fill="#dc2626" fontSize="12" fontWeight="bold">X</text>
+                <text x={yAxis.pos.x + 5} y={yAxis.pos.y} fill="#16a34a" fontSize="12" fontWeight="bold">Y</text>
+                <text x={zAxis.pos.x + 5} y={zAxis.pos.y - 5} fill="#2563eb" fontSize="12" fontWeight="bold">Z</text>
 
-            {/* Key states */}
-            <circle cx={state0.x} cy={state0.y} r="5" fill="#2563eb"/>
-            <text x={state0.x + 10} y={state0.y + 4} fill="#2563eb" fontSize="11">|0⟩</text>
+                {/* Key states */}
+                <circle cx={state0.x} cy={state0.y} r="5" fill="#2563eb"/>
+                <text x={state0.x + 10} y={state0.y + 4} fill="#2563eb" fontSize="11">|0⟩</text>
 
-            <circle cx={state1.x} cy={state1.y} r="5" fill="#2563eb"/>
-            <text x={state1.x + 10} y={state1.y + 4} fill="#2563eb" fontSize="11">|1⟩</text>
+                <circle cx={state1.x} cy={state1.y} r="5" fill="#2563eb"/>
+                <text x={state1.x + 10} y={state1.y + 4} fill="#2563eb" fontSize="11">|1⟩</text>
 
-            <circle cx={statePlus.x} cy={statePlus.y} r="4" fill="#dc2626" opacity="0.8"/>
-            <text x={statePlus.x + 8} y={statePlus.y + 4} fill="#dc2626" fontSize="10">|+⟩</text>
+                <circle cx={statePlus.x} cy={statePlus.y} r="4" fill="#dc2626" opacity="0.8"/>
+                <text x={statePlus.x + 8} y={statePlus.y + 4} fill="#dc2626" fontSize="10">|+⟩</text>
 
-            <circle cx={stateMinus.x} cy={stateMinus.y} r="4" fill="#dc2626" opacity="0.8"/>
-            <text x={stateMinus.x - 20} y={stateMinus.y + 4} fill="#dc2626" fontSize="10">|-⟩</text>
+                <circle cx={stateMinus.x} cy={stateMinus.y} r="4" fill="#dc2626" opacity="0.8"/>
+                <text x={stateMinus.x - 20} y={stateMinus.y + 4} fill="#dc2626" fontSize="10">|-⟩</text>
 
-            <circle cx={statePlusI.x} cy={statePlusI.y} r="4" fill="#16a34a" opacity="0.8"/>
-            <text x={statePlusI.x + 8} y={statePlusI.y + 4} fill="#16a34a" fontSize="10">|+i⟩</text>
+                <circle cx={statePlusI.x} cy={statePlusI.y} r="4" fill="#16a34a" opacity="0.8"/>
+                <text x={statePlusI.x + 8} y={statePlusI.y + 4} fill="#16a34a" fontSize="10">|+i⟩</text>
 
-            <circle cx={stateMinusI.x} cy={stateMinusI.y} r="4" fill="#16a34a" opacity="0.8"/>
-            <text x={stateMinusI.x - 22} y={stateMinusI.y + 4} fill="#16a34a" fontSize="10">|-i⟩</text>
+                <circle cx={stateMinusI.x} cy={stateMinusI.y} r="4" fill="#16a34a" opacity="0.8"/>
+                <text x={stateMinusI.x - 22} y={stateMinusI.y + 4} fill="#16a34a" fontSize="10">|-i⟩</text>
 
-            {/* Theta arc */}
-            <polyline points={thetaArc} fill="none" stroke="#d97706" strokeWidth="2"/>
+                {/* Theta arc */}
+                <polyline points={thetaArc} fill="none" stroke="#d97706" strokeWidth="2"/>
 
-            {/* Phi arc */}
-            <polyline points={phiArc} fill="none" stroke="#9333ea" strokeWidth="2"/>
+                {/* Phi arc */}
+                <polyline points={phiArc} fill="none" stroke="#9333ea" strokeWidth="2"/>
 
-            {/* Projection line to XY plane */}
-            <line x1={statePoint.x} y1={statePoint.y} x2={xyProj.x} y2={xyProj.y} stroke="#6b7280" strokeWidth="1" strokeDasharray="3,3"/>
-            <circle cx={xyProj.x} cy={xyProj.y} r="3" fill="#6b7280"/>
+                {/* Projection line to XY plane */}
+                <line x1={statePoint.x} y1={statePoint.y} x2={xyProj.x} y2={xyProj.y} stroke="#71717a" strokeWidth="1" strokeDasharray="3,3"/>
+                <circle cx={xyProj.x} cy={xyProj.y} r="3" fill="#71717a"/>
 
+                {/* State vector */}
+                <line x1={origin.x} y1={origin.y} x2={statePoint.x} y2={statePoint.y} stroke="#db2777" strokeWidth="3"/>
+                <circle cx={statePoint.x} cy={statePoint.y} r="8" fill="#db2777" stroke="#27272a" strokeWidth="2"/>
+
+                {/* Angle labels */}
+                <text x={origin.x + 15} y={origin.y - 30} fill="#d97706" fontSize="11" fontWeight="bold">θ</text>
+                <text x={origin.x + 35} y={origin.y + 10} fill="#9333ea" fontSize="11" fontWeight="bold">φ</text>
+              </svg>
+            </div>
+
+            <aside className="flex flex-col gap-6">
+              {/* Controls */}
+              <div>
+                <h3 className={LAB_UI.heading}>Angles</h3>
+                <div className="mt-4 space-y-5">
+                  <label className={LAB_UI.field}>
+                    <span className={LAB_UI.fieldLabel}>
+                      <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-amber-600" />θ (polar)</span>
+                      <span className="font-mono text-xs text-yellow-700">{format(theta)} rad = {format(theta * 180 / Math.PI)}°</span>
+                    </span>
+                    <input
+                      type="range" min="0" max={Math.PI} step="0.01" value={theta}
+                      onChange={(e) => setTheta(parseFloat(e.target.value))}
+                      className={LAB_UI.range}
+                    />
+                    <span className={LAB_UI.caption}>θ = 0 → |0⟩, θ = π → |1⟩</span>
+                  </label>
+                  <label className={LAB_UI.field}>
+                    <span className={LAB_UI.fieldLabel}>
+                      <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-purple-600" />φ (azimuthal)</span>
+                      <span className="font-mono text-xs text-purple-700">{format(phi)} rad = {format(phi * 180 / Math.PI)}°</span>
+                    </span>
+                    <input
+                      type="range" min="0" max={2 * Math.PI} step="0.01" value={phi}
+                      onChange={(e) => setPhi(parseFloat(e.target.value))}
+                      className={LAB_UI.range}
+                    />
+                    <span className={LAB_UI.caption}>φ = 0 → |+⟩, φ = π → |-⟩</span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Special states */}
+              <div>
+                <h3 className={LAB_UI.heading}>Special States</h3>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <button onClick={() => {setTheta(0); setPhi(0);}} className={LAB_UI.btnSecondary + ' font-mono'}>|0⟩</button>
+                  <button onClick={() => {setTheta(Math.PI); setPhi(0);}} className={LAB_UI.btnSecondary + ' font-mono'}>|1⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(0);}} className={LAB_UI.btnSecondary + ' font-mono'}>|+⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI);}} className={LAB_UI.btnSecondary + ' font-mono'}>|-⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI/2);}} className={LAB_UI.btnSecondary + ' font-mono'}>|+i⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(3*Math.PI/2);}} className={LAB_UI.btnSecondary + ' font-mono'}>|-i⟩</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          {/* Info panels */}
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {/* State vector */}
-            <line x1={origin.x} y1={origin.y} x2={statePoint.x} y2={statePoint.y} stroke="#db2777" strokeWidth="3"/>
-            <circle cx={statePoint.x} cy={statePoint.y} r="8" fill="#db2777" stroke="#1f2937" strokeWidth="2"/>
-
-            {/* Angle labels */}
-            <text x={origin.x + 15} y={origin.y - 30} fill="#d97706" fontSize="11" fontWeight="bold">θ</text>
-            <text x={origin.x + 35} y={origin.y + 10} fill="#9333ea" fontSize="11" fontWeight="bold">φ</text>
-          </svg>
-        </div>
-
-        {/* Info panels */}
-        <div className="flex flex-col gap-3">
-          {/* State vector */}
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <h3 className="text-sm font-semibold mb-2 text-gray-700">Bloch Parametrization</h3>
-            <div className="font-mono text-sm bg-gray-50 border border-gray-200 p-3 rounded mb-3 space-y-1">
-              <div><span className="text-gray-600">|ψ⟩ = </span><span className="text-blue-600">cos(θ/2)</span><span className="text-gray-900">|0⟩ + </span><span className="text-pink-600">e<sup>iφ</sup>sin(θ/2)</span><span className="text-gray-900">|1⟩</span></div>
-              <div className="border-t border-gray-200 pt-2 mt-2">
-                <span className="text-gray-600">α = </span><span className="text-blue-600">{format(alpha)}</span>
+            <div className={LAB_UI.panel}>
+              <h3 className={LAB_UI.heading}>Bloch Parametrization</h3>
+              <div className={LAB_UI.code + ' mt-3 space-y-1'}>
+                <div><span className="text-zinc-600">|ψ⟩ = </span><span className="text-blue-600">cos(θ/2)</span><span className="text-zinc-900">|0⟩ + </span><span className="text-pink-600">e<sup>iφ</sup>sin(θ/2)</span><span className="text-zinc-900">|1⟩</span></div>
+                <div className="border-t border-zinc-900/[0.07] pt-2 mt-2">
+                  <span className="text-zinc-600">α = </span><span className="text-blue-600">{format(alpha)}</span>
+                </div>
+                <div>
+                  <span className="text-zinc-600">β = </span><span className="text-pink-600">{formatComplex(betaReal, betaImag)}</span>
+                </div>
               </div>
-              <div>
-                <span className="text-gray-600">β = </span><span className="text-pink-600">{formatComplex(betaReal, betaImag)}</span>
+
+              <div className="mt-3 text-sm space-y-1.5">
+                <div className="flex justify-between">
+                  <span className="text-zinc-600">|α|² = cos²(θ/2) =</span>
+                  <span className="text-blue-600 font-mono">{format(alpha * alpha)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-600">|β|² = sin²(θ/2) =</span>
+                  <span className="text-pink-600 font-mono">{format(betaMag * betaMag)}</span>
+                </div>
               </div>
             </div>
 
-            <div className="text-sm space-y-1">
-              <div className="flex justify-between">
-                <span className="text-gray-600">|α|² = cos²(θ/2) =</span>
-                <span className="text-blue-600 font-mono">{format(alpha * alpha)}</span>
+            {/* Bloch vector */}
+            <div className={LAB_UI.panel}>
+              <h3 className={LAB_UI.heading}>Bloch Vector (x, y, z)</h3>
+              <div className="mt-3 font-mono text-[13px] space-y-1.5">
+                <div className="flex justify-between">
+                  <span className="text-red-600">x = sin(θ)cos(φ) =</span>
+                  <span className="text-red-600">{format(x)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-green-600">y = sin(θ)sin(φ) =</span>
+                  <span className="text-green-600">{format(y)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-blue-600">z = cos(θ) =</span>
+                  <span className="text-blue-600">{format(z)}</span>
+                </div>
+                <div className="flex justify-between border-t border-zinc-900/[0.07] pt-1.5">
+                  <span className="text-zinc-600">|r|² = x² + y² + z² =</span>
+                  <span className="text-green-600">{format(x*x + y*y + z*z)} ✓</span>
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">|β|² = sin²(θ/2) =</span>
-                <span className="text-pink-600 font-mono">{format(betaMag * betaMag)}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bloch vector */}
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <h3 className="text-sm font-semibold mb-2 text-gray-700">Bloch Vector (x, y, z)</h3>
-            <div className="font-mono text-sm space-y-1">
-              <div className="flex justify-between">
-                <span className="text-red-600">x = sin(θ)cos(φ) =</span>
-                <span className="text-red-600">{format(x)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-green-600">y = sin(θ)sin(φ) =</span>
-                <span className="text-green-600">{format(y)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-blue-600">z = cos(θ) =</span>
-                <span className="text-blue-600">{format(z)}</span>
-              </div>
-              <div className="flex justify-between border-t border-gray-200 pt-1">
-                <span className="text-gray-600">|r|² = x² + y² + z² =</span>
-                <span className="text-green-600">{format(x*x + y*y + z*z)} ✓</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Controls */}
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <h3 className="text-sm font-semibold mb-3 text-gray-700">Angles</h3>
-            <div className="space-y-3">
-              <div>
-                <label className="text-sm text-yellow-700">θ (polar) = {format(theta)} rad = {format(theta * 180 / Math.PI)}°</label>
-                <input
-                  type="range" min="0" max={Math.PI} step="0.01" value={theta}
-                  onChange={(e) => setTheta(parseFloat(e.target.value))}
-                  className="w-full accent-yellow-500"
-                />
-                <p className="text-xs text-gray-500">θ = 0 → |0⟩, θ = π → |1⟩</p>
-              </div>
-              <div>
-                <label className="text-sm text-purple-700">φ (azimuthal) = {format(phi)} rad = {format(phi * 180 / Math.PI)}°</label>
-                <input
-                  type="range" min="0" max={2 * Math.PI} step="0.01" value={phi}
-                  onChange={(e) => setPhi(parseFloat(e.target.value))}
-                  className="w-full accent-purple-500"
-                />
-                <p className="text-xs text-gray-500">φ = 0 → |+⟩, φ = π → |-⟩</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Special states */}
-          <div className="bg-white border border-gray-200 rounded-lg p-3">
-            <h3 className="text-sm font-semibold mb-2 text-gray-700">Special States</h3>
-            <div className="grid grid-cols-3 gap-2 text-xs font-mono">
-              <button onClick={() => {setTheta(0); setPhi(0);}} className="bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-800 rounded p-1.5">|0⟩</button>
-              <button onClick={() => {setTheta(Math.PI); setPhi(0);}} className="bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-800 rounded p-1.5">|1⟩</button>
-              <button onClick={() => {setTheta(Math.PI/2); setPhi(0);}} className="bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-800 rounded p-1.5">|+⟩</button>
-              <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI);}} className="bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-800 rounded p-1.5">|-⟩</button>
-              <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI/2);}} className="bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-800 rounded p-1.5">|+i⟩</button>
-              <button onClick={() => {setTheta(Math.PI/2); setPhi(3*Math.PI/2);}} className="bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-800 rounded p-1.5">|-i⟩</button>
             </div>
           </div>
         </div>

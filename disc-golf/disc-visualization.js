@@ -173,134 +173,157 @@ function DiscVisualization() {
   const weightScale = 35;
 
   return (
-    <div className="mb-8">
-      <h2 className="text-2xl font-bold mb-2">Disc Aerodynamics</h2>
-      <p className="text-gray-600 mb-4 text-sm">
+    <div>
+      <h2 className={LAB_UI.title}>Disc Aerodynamics</h2>
+      <p className={LAB_UI.lead}>
         Cross-section view of a spinning disc in flight. The domed top forces air to travel faster above (blue),
         creating lower pressure and lift. Adjust the angle of attack to see how forces change.
       </p>
 
-      <div className="bg-gray-900 rounded-lg p-4 mb-4">
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[600px]">
-          <defs>
-            <marker id="arrowBlue" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
-              <polygon points="0,0 6,2 0,4" fill="#60a5fa" />
-            </marker>
-            <marker id="arrowRed" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
-              <polygon points="0,0 6,2 0,4" fill="#f87171" />
-            </marker>
-          </defs>
+      <div className="mt-6">
+        <div className={LAB_UI.stage}>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
+            <div className="mx-auto w-full max-w-[580px]">
+              <div className={LAB_UI.dark}>
+                <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full">
+                  <defs>
+                    <marker id="arrowBlue" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
+                      <polygon points="0,0 6,2 0,4" fill="#60a5fa" />
+                    </marker>
+                    <marker id="arrowRed" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
+                      <polygon points="0,0 6,2 0,4" fill="#f87171" />
+                    </marker>
+                  </defs>
 
-          {/* Airflow direction label */}
-          <text x={30} y={25} fill="#9ca3af" fontSize="12">Airflow →</text>
+                  {/* Airflow direction label */}
+                  <text x={30} y={25} fill="#9ca3af" fontSize="12">Airflow →</text>
 
-          {/* Streamlines */}
-          {streamlines.map((line, i) => {
-            const pathD = line.pts
-              .map((p, j) => `${j === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-              .join(' ');
-            const color = line.isAbove ? '#60a5fa' : '#f87171';
-            const opacity = line.isAbove ? 0.6 : 0.4;
-            return (
-              <path key={i} d={pathD} fill="none" stroke={color}
-                strokeWidth="1.5" opacity={opacity}
-                markerEnd={line.isAbove ? 'url(#arrowBlue)' : 'url(#arrowRed)'} />
-            );
-          })}
+                  {/* Streamlines */}
+                  {streamlines.map((line, i) => {
+                    const pathD = line.pts
+                      .map((p, j) => `${j === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+                      .join(' ');
+                    const color = line.isAbove ? '#60a5fa' : '#f87171';
+                    const opacity = line.isAbove ? 0.6 : 0.4;
+                    return (
+                      <path key={i} d={pathD} fill="none" stroke={color}
+                        strokeWidth="1.5" opacity={opacity}
+                        markerEnd={line.isAbove ? 'url(#arrowBlue)' : 'url(#arrowRed)'} />
+                    );
+                  })}
 
-          {/* Disc body */}
-          <path d={discPath} fill="#6b7280" stroke="#d1d5db" strokeWidth="2" />
+                  {/* Disc body */}
+                  <path d={discPath} fill="#6b7280" stroke="#d1d5db" strokeWidth="2" />
 
-          {/* Spin indicator */}
-          <g transform={`rotate(${spinPhase}, ${cx}, ${cy})`}>
-            <circle cx={cx} cy={cy} r="3" fill="#fbbf24" />
-            <line x1={cx} y1={cy} x2={cx + 12} y2={cy}
-              stroke="#fbbf24" strokeWidth="2" />
-          </g>
+                  {/* Spin indicator */}
+                  <g transform={`rotate(${spinPhase}, ${cx}, ${cy})`}>
+                    <circle cx={cx} cy={cy} r="3" fill="#fbbf24" />
+                    <line x1={cx} y1={cy} x2={cx + 12} y2={cy}
+                      stroke="#fbbf24" strokeWidth="2" />
+                  </g>
 
-          {/* Pressure labels */}
-          {(() => {
-            const abovePos = rotatePoint(0, -45);
-            const belowPos = rotatePoint(0, 45);
-            return (
-              <>
-                <text x={abovePos.x} y={abovePos.y} fill="#60a5fa"
-                  fontSize="11" textAnchor="middle" opacity="0.8">
-                  Low pressure (fast)
-                </text>
-                <text x={belowPos.x} y={belowPos.y} fill="#f87171"
-                  fontSize="11" textAnchor="middle" opacity="0.8">
-                  High pressure (slow)
-                </text>
-              </>
-            );
-          })()}
+                  {/* Pressure labels */}
+                  {(() => {
+                    const abovePos = rotatePoint(0, -45);
+                    const belowPos = rotatePoint(0, 45);
+                    return (
+                      <>
+                        <text x={abovePos.x} y={abovePos.y} fill="#60a5fa"
+                          fontSize="11" textAnchor="middle" opacity="0.8">
+                          Low pressure (fast)
+                        </text>
+                        <text x={belowPos.x} y={belowPos.y} fill="#f87171"
+                          fontSize="11" textAnchor="middle" opacity="0.8">
+                          High pressure (slow)
+                        </text>
+                      </>
+                    );
+                  })()}
 
-          {/* Force arrows */}
-          {forceArrow(cx, cy, liftDx, liftDy, '#22c55e', 'Lift')}
-          {forceArrow(cx, cy, dragDx, dragDy, '#f59e0b', 'Drag')}
-          {forceArrow(cx, cy, 0, weightScale, '#ef4444', 'Weight')}
+                  {/* Force arrows */}
+                  {forceArrow(cx, cy, liftDx, liftDy, '#22c55e', 'Lift')}
+                  {forceArrow(cx, cy, dragDx, dragDy, '#f59e0b', 'Drag')}
+                  {forceArrow(cx, cy, 0, weightScale, '#ef4444', 'Weight')}
 
-          {/* AoA arc indicator */}
-          {(() => {
-            const arcR = 50;
-            const startAngle = 0;
-            const endAngle = -aoaRad;
-            const x1 = cx + arcR;
-            const y1 = cy;
-            const x2 = cx + arcR * Math.cos(endAngle);
-            const y2 = cy + arcR * Math.sin(endAngle);
-            const sweep = angleOfAttack >= 0 ? 0 : 1;
-            if (Math.abs(angleOfAttack) < 0.5) return null;
-            return (
-              <g>
-                <path d={`M ${x1} ${y1} A ${arcR} ${arcR} 0 0 ${sweep} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
-                  fill="none" stroke="#a78bfa" strokeWidth="2" strokeDasharray="4,2" />
-                <text x={cx + arcR + 8} y={cy - 8} fill="#a78bfa" fontSize="11">
-                  AoA: {angleOfAttack}°
-                </text>
-              </g>
-            );
-          })()}
-        </svg>
-      </div>
+                  {/* AoA arc indicator */}
+                  {(() => {
+                    const arcR = 50;
+                    const startAngle = 0;
+                    const endAngle = -aoaRad;
+                    const x1 = cx + arcR;
+                    const y1 = cy;
+                    const x2 = cx + arcR * Math.cos(endAngle);
+                    const y2 = cy + arcR * Math.sin(endAngle);
+                    const sweep = angleOfAttack >= 0 ? 0 : 1;
+                    if (Math.abs(angleOfAttack) < 0.5) return null;
+                    return (
+                      <g>
+                        <path d={`M ${x1} ${y1} A ${arcR} ${arcR} 0 0 ${sweep} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+                          fill="none" stroke="#a78bfa" strokeWidth="2" strokeDasharray="4,2" />
+                        <text x={cx + arcR + 8} y={cy - 8} fill="#a78bfa" fontSize="11">
+                          AoA: {angleOfAttack}°
+                        </text>
+                      </g>
+                    );
+                  })()}
+                </svg>
+              </div>
+            </div>
 
-      {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Angle of Attack: {angleOfAttack}°
-          </label>
-          <input type="range" min="-15" max="15" step="1" value={angleOfAttack}
-            onChange={e => setAngleOfAttack(Number(e.target.value))}
-            className="w-full" />
-          <p className="text-xs text-gray-400 mt-1">Nose up (+) increases lift and drag</p>
+            <aside className="mx-auto flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
+              {/* Controls */}
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Angle of Attack <span className={LAB_UI.value}>{angleOfAttack}°</span>
+                </span>
+                <input type="range" min="-15" max="15" step="1" value={angleOfAttack}
+                  onChange={e => setAngleOfAttack(Number(e.target.value))}
+                  className={LAB_UI.range} />
+                <span className={LAB_UI.caption}>Nose up (+) increases lift and drag</span>
+              </label>
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Spin Rate <span className={LAB_UI.value}>{spinRate} RPM</span>
+                </span>
+                <input type="range" min="200" max="1200" step="50" value={spinRate}
+                  onChange={e => setSpinRate(Number(e.target.value))}
+                  className={LAB_UI.range} />
+                <span className={LAB_UI.caption}>More spin = more gyroscopic stability</span>
+              </label>
+              <label className={LAB_UI.field}>
+                <span className={LAB_UI.fieldLabel}>
+                  Airspeed <span className={LAB_UI.value}>{speed} m/s ({(speed * 2.237).toFixed(0)} mph)</span>
+                </span>
+                <input type="range" min="15" max="30" step="1" value={speed}
+                  onChange={e => setSpeed(Number(e.target.value))}
+                  className={LAB_UI.range} />
+                <span className={LAB_UI.caption}>Faster = more lift and drag</span>
+              </label>
+
+              {/* Force readout */}
+              <dl className={LAB_UI.inset + ' space-y-2'}>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="flex items-center gap-2 text-sm text-zinc-600">
+                    <span className="h-2 w-2 rounded-full bg-green-500" />Lift
+                  </dt>
+                  <dd className="font-mono text-sm text-zinc-900">{liftMag.toFixed(1)} N</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="flex items-center gap-2 text-sm text-zinc-600">
+                    <span className="h-2 w-2 rounded-full bg-yellow-500" />Drag
+                  </dt>
+                  <dd className="font-mono text-sm text-zinc-900">{(dynamicPressure * CD).toFixed(1)} N</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="flex items-center gap-2 text-sm text-zinc-600">
+                    <span className="h-2 w-2 rounded-full bg-purple-400" />L/D Ratio
+                  </dt>
+                  <dd className="font-mono text-sm text-zinc-900">{(CL / CD).toFixed(1)}</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
         </div>
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Spin Rate: {spinRate} RPM
-          </label>
-          <input type="range" min="200" max="1200" step="50" value={spinRate}
-            onChange={e => setSpinRate(Number(e.target.value))}
-            className="w-full" />
-          <p className="text-xs text-gray-400 mt-1">More spin = more gyroscopic stability</p>
-        </div>
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">
-            Airspeed: {speed} m/s ({(speed * 2.237).toFixed(0)} mph)
-          </label>
-          <input type="range" min="15" max="30" step="1" value={speed}
-            onChange={e => setSpeed(Number(e.target.value))}
-            className="w-full" />
-          <p className="text-xs text-gray-400 mt-1">Faster = more lift and drag</p>
-        </div>
-      </div>
-
-      {/* Force readout */}
-      <div className="mt-4 flex gap-6 text-sm">
-        <span className="text-green-500">Lift: {liftMag.toFixed(1)} N</span>
-        <span className="text-yellow-500">Drag: {(dynamicPressure * CD).toFixed(1)} N</span>
-        <span className="text-purple-400">L/D Ratio: {(CL / CD).toFixed(1)}</span>
       </div>
     </div>
   );

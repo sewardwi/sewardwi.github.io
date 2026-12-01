@@ -156,134 +156,143 @@ function HamiltonianDecomposition() {
   };
 
   return (
-    React.createElement('div', { className: 'mb-8' },
-      React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Hamiltonian Decomposition'),
-      React.createElement('p', { className: 'text-gray-600 mb-4 text-sm' },
+    React.createElement('div', null,
+      React.createElement('h2', { className: LAB_UI.title }, 'Hamiltonian Decomposition'),
+      React.createElement('p', { className: LAB_UI.lead },
         'A molecular Hamiltonian is decomposed into a sum of Pauli strings (tensor products of I, X, Y, Z) for measurement on a quantum computer. ',
         'Terms that commute (qubitwise commuting / QWC) can be measured simultaneously, reducing total measurement circuits needed.'
       ),
 
-      // Controls
-      React.createElement('div', { className: 'flex flex-wrap items-center gap-4 mb-4' },
-        React.createElement('label', { className: 'text-sm text-gray-600 flex items-center gap-2' },
-          'Molecule:',
-          React.createElement('select', {
-            value: molecule,
-            onChange: function(e) { setMolecule(e.target.value); },
-            className: 'bg-gray-100 border rounded px-2 py-1 text-sm'
-          },
-            React.createElement('option', { value: 'H2' }, 'H₂ (4×4, 5 terms)'),
-            React.createElement('option', { value: 'LiH' }, 'LiH (16×16, 8 shown)')
-          )
-        ),
-        React.createElement('button', {
-          onClick: startAnim,
-          className: 'px-4 py-2 bg-indigo-600 text-white rounded text-sm font-medium'
-        }, 'Animate Decomposition'),
-        React.createElement('button', {
-          onClick: function() { setActiveTermIdx(-1); setAnimStep(-1); setAnimPlaying(false); },
-          className: 'px-4 py-2 bg-gray-700 text-white rounded text-sm font-medium'
-        }, 'Show Full H')
-      ),
+      React.createElement('div', { className: 'mt-6' },
+        React.createElement('div', { className: LAB_UI.stage },
 
-      React.createElement('div', { className: 'bg-gray-900 rounded-lg p-4 mb-4' },
-        React.createElement('div', { className: 'flex flex-col md:flex-row gap-6 items-start' },
-
-          // LEFT: Matrix heatmap
-          React.createElement('div', null,
-            React.createElement('div', { className: 'text-xs text-gray-400 mb-2' },
-              activeTermIdx >= 0 ? ('Term: ' + data.terms[activeTermIdx].coeff.toFixed(4) + ' × ' + data.terms[activeTermIdx].label) : 'Full Hamiltonian Matrix'
+          // Controls
+          React.createElement('div', { className: 'flex flex-wrap items-center gap-x-6 gap-y-3' },
+            React.createElement('label', { className: LAB_UI.fieldLabel },
+              'Molecule',
+              React.createElement('select', {
+                value: molecule,
+                onChange: function(e) { setMolecule(e.target.value); },
+                className: LAB_UI.select
+              },
+                React.createElement('option', { value: 'H2' }, 'H₂ (4×4, 5 terms)'),
+                React.createElement('option', { value: 'LiH' }, 'LiH (16×16, 8 shown)')
+              )
             ),
-            React.createElement('svg', {
-              width: matW + 20, height: matW + 20,
-              viewBox: '0 0 ' + (matW + 20) + ' ' + (matW + 20),
-              className: 'max-w-full'
-            },
-              // Matrix cells
-              (activeMatrix || fullMatrix).map(function(row, r) {
-                var maxRef = activeMatrix ? Math.max.apply(null, data.terms.map(function(t) { return Math.abs(t.coeff); })) : maxVal;
-                return row.map(function(val, c) {
-                  return React.createElement('rect', {
-                    key: r + '-' + c,
-                    x: 10 + c * cellSize, y: 10 + r * cellSize,
-                    width: cellSize - 1, height: cellSize - 1,
-                    fill: valToColor(val, maxRef),
-                    rx: 2
-                  });
-                });
-              }),
-              // Value labels for small matrices
-              molecule === 'H2' ? (activeMatrix || fullMatrix).map(function(row, r) {
-                return row.map(function(val, c) {
-                  if (Math.abs(val) < 0.001) return null;
-                  return React.createElement('text', {
-                    key: 'v-' + r + '-' + c,
-                    x: 10 + c * cellSize + cellSize / 2, y: 10 + r * cellSize + cellSize / 2 + 3,
-                    fill: '#e5e7eb', fontSize: '8', textAnchor: 'middle'
-                  }, val.toFixed(2));
-                });
-              }) : null
-            ),
-            // Color legend
-            React.createElement('div', { className: 'flex items-center gap-3 mt-2 text-xs text-gray-500' },
-              React.createElement('span', { style: { color: 'rgb(185, 30, 60)' } }, '■ Negative'),
-              React.createElement('span', { style: { color: '#374151' } }, '■ Zero'),
-              React.createElement('span', { style: { color: 'rgb(30, 200, 80)' } }, '■ Positive')
+            React.createElement('div', { className: 'flex flex-wrap gap-2' },
+              React.createElement('button', {
+                onClick: startAnim,
+                className: LAB_UI.btn
+              }, 'Animate Decomposition'),
+              React.createElement('button', {
+                onClick: function() { setActiveTermIdx(-1); setAnimStep(-1); setAnimPlaying(false); },
+                className: LAB_UI.btnSecondary
+              }, 'Show Full H')
             )
           ),
 
-          // RIGHT: Term list + commuting groups
-          React.createElement('div', { className: 'flex-1' },
-            React.createElement('div', { className: 'text-xs text-gray-400 mb-2' }, 'Pauli Term Decomposition'),
-            React.createElement('div', { className: 'space-y-1 mb-4' },
-              data.terms.map(function(term, i) {
-                var group = data.groups[term.group];
-                var isActive = activeTermIdx === i;
-                var isRevealed = animStep >= i || animStep === -1;
-                return React.createElement('div', {
-                  key: 'term-' + i,
-                  className: 'flex items-center gap-2 px-2 py-1 rounded cursor-pointer transition-all ' +
-                    (isActive ? 'bg-gray-800 ring-1 ring-indigo-400' : 'hover:bg-gray-800') +
-                    (isRevealed ? '' : ' opacity-20'),
-                  onMouseEnter: function() { if (!animPlaying) setActiveTermIdx(i); },
-                  onMouseLeave: function() { if (!animPlaying) setActiveTermIdx(-1); },
+          React.createElement('div', { className: LAB_UI.dark + ' mt-5' },
+            React.createElement('div', { className: 'flex flex-col gap-6 md:flex-row md:items-start md:gap-8' },
+
+              // LEFT: Matrix heatmap
+              React.createElement('div', null,
+                React.createElement('div', { className: LAB_UI.label },
+                  activeTermIdx >= 0 ? ('Term: ' + data.terms[activeTermIdx].coeff.toFixed(4) + ' × ' + data.terms[activeTermIdx].label) : 'Full Hamiltonian Matrix'
+                ),
+                React.createElement('svg', {
+                  width: matW + 20, height: matW + 20,
+                  viewBox: '0 0 ' + (matW + 20) + ' ' + (matW + 20),
+                  className: 'mt-2 block h-auto max-w-full font-mono'
                 },
-                  React.createElement('div', {
-                    className: 'w-3 h-3 rounded-sm flex-shrink-0',
-                    style: { backgroundColor: group.color }
+                  // Matrix cells
+                  (activeMatrix || fullMatrix).map(function(row, r) {
+                    var maxRef = activeMatrix ? Math.max.apply(null, data.terms.map(function(t) { return Math.abs(t.coeff); })) : maxVal;
+                    return row.map(function(val, c) {
+                      return React.createElement('rect', {
+                        key: r + '-' + c,
+                        x: 10 + c * cellSize, y: 10 + r * cellSize,
+                        width: cellSize - 1, height: cellSize - 1,
+                        fill: valToColor(val, maxRef),
+                        rx: 2
+                      });
+                    });
                   }),
-                  React.createElement('span', { className: 'font-mono text-xs text-gray-300 w-16' }, term.label),
-                  React.createElement('span', { className: 'font-mono text-xs text-gray-500' }, term.coeff.toFixed(4)),
-                  isActive ? React.createElement('span', { className: 'text-xs text-indigo-400 ml-2' }, '←') : null
-                );
-              })
-            ),
-
-            // Commuting groups
-            React.createElement('div', { className: 'text-xs text-gray-400 mb-2 mt-4' }, 'Commuting Groups (QWC)'),
-            data.groups.map(function(group, gi) {
-              return React.createElement('div', {
-                key: 'group-' + gi,
-                className: 'flex items-start gap-2 mb-2'
-              },
-                React.createElement('div', {
-                  className: 'w-3 h-3 rounded-sm flex-shrink-0 mt-0.5',
-                  style: { backgroundColor: group.color }
-                }),
-                React.createElement('div', null,
-                  React.createElement('div', { className: 'text-xs text-gray-300 font-medium' },
-                    group.label + ' (' + group.indices.length + ' terms)'
-                  ),
-                  React.createElement('div', { className: 'text-xs text-gray-500' }, group.desc)
+                  // Value labels for small matrices
+                  molecule === 'H2' ? (activeMatrix || fullMatrix).map(function(row, r) {
+                    return row.map(function(val, c) {
+                      if (Math.abs(val) < 0.001) return null;
+                      return React.createElement('text', {
+                        key: 'v-' + r + '-' + c,
+                        x: 10 + c * cellSize + cellSize / 2, y: 10 + r * cellSize + cellSize / 2 + 3,
+                        fill: '#e5e7eb', fontSize: '8', textAnchor: 'middle'
+                      }, val.toFixed(2));
+                    });
+                  }) : null
+                ),
+                // Color legend
+                React.createElement('div', { className: 'flex items-center gap-3 mt-2 text-xs text-zinc-500' },
+                  React.createElement('span', { style: { color: 'rgb(185, 30, 60)' } }, '■ Negative'),
+                  React.createElement('span', { style: { color: '#374151' } }, '■ Zero'),
+                  React.createElement('span', { style: { color: 'rgb(30, 200, 80)' } }, '■ Positive')
                 )
-              );
-            }),
+              ),
 
-            React.createElement('div', { className: 'bg-gray-800 rounded p-2 mt-3' },
-              React.createElement('div', { className: 'text-xs text-gray-400' },
-                'Total measurement circuits needed: ',
-                React.createElement('span', { className: 'text-indigo-400 font-bold' }, data.groups.length),
-                ' (vs. ', data.terms.length, ' without grouping)'
+              // RIGHT: Term list + commuting groups
+              React.createElement('div', { className: 'min-w-0 flex-1' },
+                React.createElement('div', { className: LAB_UI.label }, 'Pauli Term Decomposition'),
+                React.createElement('div', { className: 'mt-2 space-y-1' },
+                  data.terms.map(function(term, i) {
+                    var group = data.groups[term.group];
+                    var isActive = activeTermIdx === i;
+                    var isRevealed = animStep >= i || animStep === -1;
+                    return React.createElement('div', {
+                      key: 'term-' + i,
+                      className: 'flex items-center gap-2 px-2 py-1 rounded-md cursor-pointer transition-all ' +
+                        (isActive ? 'bg-white/[0.06] ring-1 ring-indigo-400' : 'hover:bg-white/[0.04]') +
+                        (isRevealed ? '' : ' opacity-20'),
+                      onMouseEnter: function() { if (!animPlaying) setActiveTermIdx(i); },
+                      onMouseLeave: function() { if (!animPlaying) setActiveTermIdx(-1); },
+                    },
+                      React.createElement('div', {
+                        className: 'w-3 h-3 rounded-sm flex-shrink-0',
+                        style: { backgroundColor: group.color }
+                      }),
+                      React.createElement('span', { className: 'font-mono text-xs text-zinc-300 w-16' }, term.label),
+                      React.createElement('span', { className: 'font-mono text-xs text-zinc-500' }, term.coeff.toFixed(4)),
+                      isActive ? React.createElement('span', { className: 'text-xs text-indigo-400 ml-2' }, '←') : null
+                    );
+                  })
+                ),
+
+                // Commuting groups
+                React.createElement('div', { className: LAB_UI.label + ' mt-5' }, 'Commuting Groups (QWC)'),
+                React.createElement('div', { className: 'mt-2 space-y-2' },
+                  data.groups.map(function(group, gi) {
+                    return React.createElement('div', {
+                      key: 'group-' + gi,
+                      className: 'flex items-start gap-2'
+                    },
+                      React.createElement('div', {
+                        className: 'w-3 h-3 rounded-sm flex-shrink-0 mt-0.5',
+                        style: { backgroundColor: group.color }
+                      }),
+                      React.createElement('div', null,
+                        React.createElement('div', { className: 'text-xs text-zinc-300 font-medium' },
+                          group.label + ' (' + group.indices.length + ' terms)'
+                        ),
+                        React.createElement('div', { className: 'text-xs text-zinc-500' }, group.desc)
+                      )
+                    );
+                  })
+                ),
+
+                React.createElement('div', { className: 'mt-4 rounded-lg bg-white/[0.05] px-3 py-2 ring-1 ring-inset ring-white/[0.06]' },
+                  React.createElement('div', { className: 'text-xs text-zinc-400' },
+                    'Total measurement circuits needed: ',
+                    React.createElement('span', { className: 'text-indigo-400 font-bold' }, data.groups.length),
+                    ' (vs. ', data.terms.length, ' without grouping)'
+                  )
+                )
               )
             )
           )

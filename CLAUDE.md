@@ -11,7 +11,7 @@ This is William Seward's personal website hosted on GitHub Pages. It serves as a
 
 ## Two kinds of pages
 - **Base pages**: home, about, section landing pages (`quantum/`, `rocketry/`), and project pages (`qec-rl-comparison/`). They share the design system: Geist font, `components/base.css`, and building blocks from `components/ui.js` (`SectionPage`, `SectionHeading`, `Tag`, the lab illustrations, and icons).
-- **Visualization pages**: the interactive pages themselves. They have their own content styling; they only include the shared nav and footer. Don't restyle their content when changing the site's design.
+- **Lab (visualization) pages**: the interactive pages. They use the same shell as base pages (Geist, `base.css`, `ui.js`) and render `<LabPage lab=… title=… description=…>` with one `<VizSection index={n}>` per visualization (`langtons-ant/` is the simplest example). Inside visualizations, style with the `LAB_UI` class vocabulary at the bottom of `components/ui.js` (stage, panel, inset, btn, segment, range, stat…) instead of ad-hoc classes, so every lab stays consistent. Sliders pick up the lab's accent through `--lab-accent`. The rocketry sims stay dark (`LabPage dark`, inline-styled). The AI turret game (`anti-aircraft/`) keeps its own styling.
 
 ## Current Sections
 - `quantum/` — Quantum computing (simple visualizations, quantum chemistry, arrow of time)
@@ -35,6 +35,6 @@ This is William Seward's personal website hosted on GitHub Pages. It serves as a
 - Don't put the `rise` entrance animation on an element whose `display` changes at a breakpoint (e.g. `hidden md:block`); Chrome can leave it unpainted
 
 ## Adding a New Interest/Section
-1. Create a new top-level folder (e.g., `baseball/`) with an `index.html`. Copy a base page's `<head>` for a landing page, or an existing visualization page for a single-page lab.
+1. Create a new top-level folder (e.g., `baseball/`) with an `index.html`. Copy a base page's `<head>` for a landing page, or `langtons-ant/index.html` for a single-page lab, and add the lab to `LAB_THEMES` in `components/ui.js`.
 2. Add it to `LABS` (or `PROJECTS`) in `components/navbar.js`. The nav dropdowns and the footer on every page update automatically.
 3. Add a card for it to `HOME_LABS` (or `HOME_PROJECTS`) in `components/home.js`
