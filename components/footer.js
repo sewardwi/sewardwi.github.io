@@ -69,7 +69,11 @@
             </div>
             <Column title="Labs" items={S.labs} />
             <Column title="Projects" items={S.projects} />
-            <Column title="Elsewhere" items={[{ href: S.github, label: 'GitHub', external: true }]} />
+            <Column title="More" items={[
+              { href: S.about, label: 'About' },
+              { href: S.github, label: 'GitHub', external: true },
+              { href: S.linkedin, label: 'LinkedIn', external: true },
+            ]} />
           </div>
           <div className={`flex flex-col gap-2 border-t py-6 text-[12.5px] sm:flex-row sm:items-center sm:justify-between ${T.rule} ${T.muted}`}>
             <p>© {new Date().getFullYear()} {S.name}</p>

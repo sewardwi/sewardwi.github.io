@@ -5,11 +5,12 @@ This is William Seward's personal website hosted on GitHub Pages. It serves as a
 
 ## Site Architecture
 - **Home page**: `index.html` at the project root, rendered by `components/home.js` (hero, projects, labs)
+- **About page**: `about/index.html`, rendered by `about/about.js`. Its content (experience, education, coursework, skills, leadership) is data at the top of that file, taken from the résumé and transcript. Never publish the email address, phone number, or per-course grades; contact goes through LinkedIn and GitHub. There is deliberately no research-highlights section.
 - **Interest sections ("labs")**: Each major interest gets its own top-level folder (e.g., `quantum/`, `rocketry/`) with its own `index.html` and sub-pages
-- **Navigation**: Every page includes the shared nav bar (`components/navbar.js`) and footer (`components/footer.js`). Both are generated from the `LABS` and `PROJECTS` lists in `navbar.js`, so a page only needs the mount points and script tags.
+- **Navigation**: Every page includes the shared nav bar (`components/navbar.js`) and footer (`components/footer.js`). The nav puts About, then the Projects and Labs dropdowns, right next to the name. The dropdowns and the footer are generated from the `LABS` and `PROJECTS` lists in `navbar.js`, so a page only needs the mount points and script tags.
 
 ## Two kinds of pages
-- **Base pages**: home, section landing pages (`quantum/`, `rocketry/`), and project pages (`qec-rl-comparison/`). They share the design system: Geist font, `components/base.css`, and building blocks from `components/ui.js` (`SectionPage`, `SectionHeading`, `Tag`, the lab illustrations, and icons).
+- **Base pages**: home, about, section landing pages (`quantum/`, `rocketry/`), and project pages (`qec-rl-comparison/`). They share the design system: Geist font, `components/base.css`, and building blocks from `components/ui.js` (`SectionPage`, `SectionHeading`, `Tag`, the lab illustrations, and icons).
 - **Visualization pages**: the interactive pages themselves. They have their own content styling; they only include the shared nav and footer. Don't restyle their content when changing the site's design.
 
 ## Current Sections

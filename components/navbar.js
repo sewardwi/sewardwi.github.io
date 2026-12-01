@@ -15,19 +15,21 @@
   const { useState, useEffect, useRef } = React;
 
   const GITHUB_URL = 'https://github.com/sewardwi';
+  const LINKEDIN_URL = 'https://www.linkedin.com/in/sewardwilliam/';
+  const ABOUT_HREF = '/about/';
 
   const LABS = [
-    { href: '/quantum/',       label: 'Quantum Computing',    short: 'Quantum',       blurb: 'Qubits, VQE and the arrow of time',   dot: 'bg-indigo-500' },
-    { href: '/rocketry/',      label: 'Rocketry',             short: 'Rocketry',      blurb: 'Artemis II and Starship to the Moon', dot: 'bg-orange-500' },
-    { href: '/diffusion/',     label: 'Diffusion Models',     short: 'Diffusion',     blurb: 'Noise, scores and schedules',         dot: 'bg-fuchsia-500' },
-    { href: '/disc-golf/',     label: 'Disc Golf Physics',    short: 'Disc Golf',     blurb: 'Flight of a spinning wing',           dot: 'bg-sky-500' },
-    { href: '/biefeld-brown/', label: 'Biefeld-Brown Effect', short: 'Biefeld-Brown', blurb: 'Thrust from ionic wind',              dot: 'bg-amber-500' },
-    { href: '/langtons-ant/',  label: "Langton's Ant",        short: "Langton's Ant", blurb: 'Emergence from two simple rules',     dot: 'bg-emerald-500' },
+    { href: '/quantum/',       label: 'Quantum Computing',    blurb: 'Qubits, VQE and the arrow of time',   dot: 'bg-indigo-500' },
+    { href: '/rocketry/',      label: 'Rocketry',             blurb: 'Artemis II and Starship to the Moon', dot: 'bg-orange-500' },
+    { href: '/diffusion/',     label: 'Diffusion Models',     blurb: 'Noise, scores and schedules',         dot: 'bg-fuchsia-500' },
+    { href: '/disc-golf/',     label: 'Disc Golf Physics',    blurb: 'Flight of a spinning wing',           dot: 'bg-sky-500' },
+    { href: '/biefeld-brown/', label: 'Biefeld-Brown Effect', blurb: 'Thrust from ionic wind',              dot: 'bg-amber-500' },
+    { href: '/langtons-ant/',  label: "Langton's Ant",        blurb: 'Emergence from two simple rules',     dot: 'bg-emerald-500' },
   ];
 
   const PROJECTS = [
-    { href: '/anti-aircraft/',     label: 'AI Anti-Aircraft Turret', short: 'AI Turret', blurb: 'An ML turret that leads its shots', dot: 'bg-rose-500' },
-    { href: '/qec-rl-comparison/', label: 'QEC RL Comparison',       short: 'QEC RL',    blurb: 'RL for quantum error correction',   dot: 'bg-violet-500' },
+    { href: '/anti-aircraft/',     label: 'AI Anti-Aircraft Turret', blurb: 'An ML turret that leads its shots', dot: 'bg-rose-500' },
+    { href: '/qec-rl-comparison/', label: 'QEC RL Comparison',       blurb: 'RL for quantum error correction',   dot: 'bg-violet-500' },
     { href: 'https://github.com/sewardwi/bb-neural-decoder',                     label: 'BB Neural Decoder',           blurb: 'Decoding bivariate bicycle codes',     dot: 'bg-cyan-500',  external: true },
     { href: 'https://github.com/sewardwi/wave-field-diffusion',                  label: 'Wave Field Diffusion',        blurb: 'A wave-field-based diffusion model',   dot: 'bg-pink-500',  external: true },
     { href: 'https://github.com/sewardwi/hardwired-qec-decoder',                 label: 'Hardwired QEC Decoder',       blurb: 'Neural decoding in FPGA logic',          dot: 'bg-teal-500',  external: true },
@@ -72,8 +74,6 @@
       bar: 'bg-white/70 border-zinc-900/[0.07]',
       barSolid: 'bg-white/95 border-zinc-900/[0.07]',
       brand: 'text-zinc-900',
-      sep: 'text-zinc-300',
-      crumb: 'text-zinc-500 hover:text-zinc-900',
       link: 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-900/[0.04]',
       linkActive: 'text-zinc-900 bg-zinc-900/[0.06]',
       divider: 'bg-zinc-900/10',
@@ -91,8 +91,6 @@
       bar: 'bg-[#0a0a14]/70 border-white/[0.08]',
       barSolid: 'bg-[#0a0a14]/95 border-white/[0.08]',
       brand: 'text-white',
-      sep: 'text-zinc-700',
-      crumb: 'text-zinc-400 hover:text-white',
       link: 'text-zinc-400 hover:text-white hover:bg-white/[0.06]',
       linkActive: 'text-white bg-white/[0.08]',
       divider: 'bg-white/10',
@@ -205,7 +203,7 @@
           {label}
           <Chevron className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
         </button>
-        <div className={`absolute right-0 top-full pt-2.5 transition-[opacity,transform,visibility] duration-150 ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}>
+        <div className={`absolute left-0 top-full pt-2.5 transition-[opacity,transform,visibility] duration-150 ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}>
           <div className={`rounded-2xl border p-2 ${t.panel} ${wide ? 'w-[540px]' : 'w-[330px]'}`}>
             <GroupLabel t={t}>{label}</GroupLabel>
             <ul className={`grid gap-0.5 ${wide ? 'grid-cols-2' : ''}`}>
@@ -222,7 +220,7 @@
 
   function Navbar({ theme }) {
     const t = THEMES[theme];
-    const current = [...LABS, ...PROJECTS].find(isActive);
+    const aboutActive = path.startsWith(ABOUT_HREF);
     const [openId, setOpenId] = useState(null);
     const [sheetOpen, setSheetOpen] = useState(false);
     const desktopRef = useRef(null);
@@ -232,7 +230,7 @@
       const onDown = (e) => {
         if (desktopRef.current && !desktopRef.current.contains(e.target)) setOpenId(null);
       };
-      const mq = window.matchMedia('(min-width: 768px)');
+      const mq = window.matchMedia('(min-width: 1024px)');
       const onBreakpoint = () => { if (mq.matches) setSheetOpen(false); };
       document.addEventListener('keydown', onKey);
       document.addEventListener('pointerdown', onDown);
@@ -248,42 +246,41 @@
       <div className={`relative border-b backdrop-blur-xl backdrop-saturate-150 ${sheetOpen ? t.barSolid : t.bar}`}
         style={{ fontFamily: FONT_STACK }}>
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2.5">
+          {/* Nav items sit right next to the name: About always, the dropdowns from lg up. */}
+          <div className="flex min-w-0 items-center">
             <a href="/" className={`flex shrink-0 items-center gap-2.5 ${t.brand}`}>
               <BrandMark theme={theme} />
               <span className="text-[15px] font-semibold tracking-tight">William Seward</span>
             </a>
-            {current && (
-              <>
-                <span className={`select-none text-lg font-light ${t.sep}`} aria-hidden="true">/</span>
-                <a href={current.href} className={`truncate text-sm font-medium transition-colors ${t.crumb}`}>
-                  {current.short || current.label}
-                </a>
-              </>
-            )}
+            <span className={`mx-2.5 h-5 w-px shrink-0 sm:mx-4 ${t.divider}`} aria-hidden="true" />
+            <div ref={desktopRef} className="flex items-center gap-1">
+              <a href={ABOUT_HREF} aria-current={aboutActive ? 'page' : undefined}
+                className={`rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors ${aboutActive ? t.linkActive : t.link}`}>
+                About
+              </a>
+              <div className="hidden items-center gap-1 lg:flex">
+                <Dropdown id="projects" label="Projects" items={PROJECTS} wide more={{ href: '/#projects', label: 'All projects' }}
+                  openId={openId} setOpenId={setOpenId} t={t} />
+                <Dropdown id="labs" label="Labs" items={LABS} wide more={{ href: '/#labs', label: 'All labs' }}
+                  openId={openId} setOpenId={setOpenId} t={t} />
+              </div>
+            </div>
           </div>
 
-          <div ref={desktopRef} className="hidden items-center gap-1 md:flex">
-            <Dropdown id="projects" label="Projects" items={PROJECTS} wide more={{ href: '/#projects', label: 'All projects' }}
-              openId={openId} setOpenId={setOpenId} t={t} />
-            <Dropdown id="labs" label="Labs" items={LABS} wide more={{ href: '/#labs', label: 'All labs' }}
-              openId={openId} setOpenId={setOpenId} t={t} />
-            <span className={`mx-2 h-5 w-px ${t.divider}`} aria-hidden="true" />
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-              className={`rounded-full p-2 transition-colors ${t.link}`}>
-              <GitHubIcon className="h-[18px] w-[18px]" />
-            </a>
-          </div>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            className={`hidden rounded-full p-2 transition-colors lg:inline-flex ${t.link}`}>
+            <GitHubIcon className="h-[18px] w-[18px]" />
+          </a>
 
           <button type="button" onClick={() => setSheetOpen(o => !o)} aria-expanded={sheetOpen}
             aria-label={sheetOpen ? 'Close menu' : 'Open menu'}
-            className={`-mr-1.5 rounded-full p-2 transition-colors md:hidden ${t.link}`}>
+            className={`-mr-1.5 shrink-0 rounded-full p-2 transition-colors lg:hidden ${t.link}`}>
             <MenuIcon open={sheetOpen} />
           </button>
         </div>
 
         {sheetOpen && (
-          <div className={`max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t md:hidden ${t.rule}`}>
+          <div className={`max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t lg:hidden ${t.rule}`}>
             <div className="mx-auto max-w-6xl px-2.5 pb-5 pt-3 sm:px-4">
               <GroupLabel t={t}>Labs</GroupLabel>
               <ul className="grid gap-0.5 sm:grid-cols-2">
@@ -293,10 +290,16 @@
               <ul className="grid gap-0.5 sm:grid-cols-2">
                 {PROJECTS.map(item => <li key={item.href}><MenuItem item={item} t={t} /></li>)}
               </ul>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"
-                className={`mt-4 flex items-center gap-2 rounded-xl px-2.5 py-2 text-[13.5px] font-medium transition-colors ${t.link}`}>
-                <GitHubIcon className="h-4 w-4" /> GitHub
-              </a>
+              <div className="mt-4 flex flex-wrap gap-1">
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"
+                  className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-[13.5px] font-medium transition-colors ${t.link}`}>
+                  <GitHubIcon className="h-4 w-4" /> GitHub
+                </a>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"
+                  className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-[13.5px] font-medium transition-colors ${t.link}`}>
+                  LinkedIn <ArrowUpRight className="h-3 w-3 opacity-50" />
+                </a>
+              </div>
             </div>
           </div>
         )}
@@ -306,7 +309,9 @@
 
   window.SITE = {
     name: 'William Seward',
+    about: ABOUT_HREF,
     github: GITHUB_URL,
+    linkedin: LINKEDIN_URL,
     labs: LABS,
     projects: PROJECTS,
     fontStack: FONT_STACK,
