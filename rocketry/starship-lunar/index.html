@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Starship Lunar Mission — Rocketry — William Seward</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
@@ -15,7 +16,7 @@
   </style>
 </head>
 <body class="text-gray-100" style="background:#0a0a14;">
-  <nav id="navbar"></nav>
+  <nav id="navbar" data-theme="dark"></nav>
   <script type="text/babel" src="/components/navbar.js"></script>
 
   <main class="max-w-6xl mx-auto px-4 py-8">
@@ -34,6 +35,8 @@
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<StarshipLunarPage />);
   </script>
+  <footer id="footer" data-theme="dark"></footer>
+  <script type="text/babel" src="/components/footer.js"></script>
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

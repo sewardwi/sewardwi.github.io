@@ -4,44 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>William Seward</title>
+  <meta name="description" content="William Seward: interactive simulations and research across quantum computing, machine learning, and aerospace." />
+  <meta property="og:title" content="William Seward" />
+  <meta property="og:description" content="Interactive simulations and research across quantum computing, machine learning, and aerospace." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <style>html, body { overscroll-behavior: none; }</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-zinc-50 font-sans text-zinc-900">
   <nav id="navbar"></nav>
+  <div id="root"></div>
+  <footer id="footer" data-flush></footer>
+
   <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
+  <script type="text/babel" src="/components/home.js"></script>
+  <script type="text/babel" src="/components/footer.js"></script>
 
-  <main class="max-w-4xl mx-auto px-4 py-12">
-    <h1 class="text-4xl font-bold mb-6">William Seward</h1>
-    <p class="text-lg text-gray-600 mb-8">Welcome to my personal site.</p>
-
-    <h2 class="text-2xl font-semibold mb-4">Projects</h2>
-    <ul class="space-y-2 mb-10">
-      <li><a href="/anti-aircraft/" class="text-blue-600 hover:underline">AI Anti-Aircraft Turret</a> - Browser game + ML turret that predicts a plane's trajectory and shoots it down</li>
-      <li><a href="/qec-rl-comparison/" class="text-blue-600 hover:underline">QEC RL Comparison</a> - Reinforcement learning approaches to quantum error correction</li>
-      <li><a href="https://github.com/sewardwi/wave-field-diffusion" target="_blank" class="text-blue-600 hover:underline">Wave Field Diffusion</a> - Wave field based diffusion AI model</li>
-      <li><a href="https://github.com/sewardwi/bb-neural-decoder" target="_blank" class="text-blue-600 hover:underline">BB Neural Decoder</a> - Neural net decoder for bivariate bicycle codes</li>
-      <li><a href="https://github.com/sewardwi/simulated-launch-vehicle-flight-stack" target="_blank" class="text-blue-600 hover:underline">Simulated Launch Vehicle Flight Stack</a> - Includes launch simulator, FSM, telemetry protocol, ground station</li>
-    </ul>
-
-    <!-- <h2 class="text-2xl font-semibold mb-4">Deployments</h2>
-    <ul class="space-y-2 mb-10">
-      <li><a href="https://www.edvantia.io/" target="_blank" class="text-blue-600 hover:underline">Edvantia</a> - Financial asset analysis powered by RAG agent</li>
-    </ul> -->
-
-    <h2 class="text-2xl font-semibold mb-4">Interests</h2>
-    <ul class="space-y-2">
-      <li><a href="/quantum/" class="text-blue-600 hover:underline">Quantum Computing/Mechanics</a></li>
-      <li><a href="/rocketry/" class="text-blue-600 hover:underline">Rocketry</a></li>
-      <li><a href="/langtons-ant/" class="text-blue-600 hover:underline">Langton's Ant</a></li>
-      <li><a href="/disc-golf/" class="text-blue-600 hover:underline">Disc Golf Flight Physics</a></li>
-      <li><a href="/diffusion/" class="text-blue-600 hover:underline">Diffusion Models</a></li>
-      <li><a href="/biefeld-brown/" class="text-blue-600 hover:underline">Biefeld-Brown Effect</a></li>
-    </ul>
-  </main>
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

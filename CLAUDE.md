@@ -4,13 +4,19 @@
 This is William Seward's personal website hosted on GitHub Pages. It serves as a portfolio and a place to explore and share personal interests.
 
 ## Site Architecture
-- **Home page**: `index.html` at the project root — links to all interest/topic sections
-- **Interest sections**: Each major interest gets its own top-level folder (e.g., `quantum/`, `baseball/`, etc.) with its own `index.html` and sub-pages
-- **Navigation**: Every page must include a shared nav bar linking to all main pages (Home, Quantum, Baseball, and any future sections)
+- **Home page**: `index.html` at the project root, rendered by `components/home.js` (hero, projects, labs)
+- **Interest sections ("labs")**: Each major interest gets its own top-level folder (e.g., `quantum/`, `rocketry/`) with its own `index.html` and sub-pages
+- **Navigation**: Every page includes the shared nav bar (`components/navbar.js`) and footer (`components/footer.js`). Both are generated from the `LABS` and `PROJECTS` lists in `navbar.js`, so a page only needs the mount points and script tags.
+
+## Two kinds of pages
+- **Base pages**: home, section landing pages (`quantum/`, `rocketry/`), and project pages (`qec-rl-comparison/`). They share the design system: Geist font, `components/base.css`, and building blocks from `components/ui.js` (`SectionPage`, `SectionHeading`, `Tag`, the lab illustrations, and icons).
+- **Visualization pages**: the interactive pages themselves. They have their own content styling; they only include the shared nav and footer. Don't restyle their content when changing the site's design.
 
 ## Current Sections
-- `quantum/` — Quantum computing visualizations and content
-  - `quantum/simple-visualizations/` — Interactive React-based quantum visualizations (Bloch sphere, qubit complex plane)
+- `quantum/` — Quantum computing (simple visualizations, quantum chemistry, arrow of time)
+- `rocketry/` — Artemis II and Starship lunar mission simulations (dark-themed pages)
+- `diffusion/`, `disc-golf/`, `biefeld-brown/`, `langtons-ant/` — single-page labs
+- Project pages: `anti-aircraft/` (game + ML pipeline in `training/`), `qec-rl-comparison/`
 
 ## Tech Stack
 - Plain HTML, CSS, JavaScript (no build tools)
@@ -22,11 +28,12 @@ This is William Seward's personal website hosted on GitHub Pages. It serves as a
 ## Conventions
 - Keep it simple: CDN-based dependencies, no npm/bundler setup
 - Each section folder should have its own `index.html` as the entry point
-- New sections should follow the same pattern as `quantum/`: a folder at the root with an `index.html`
-- When adding a new section, also add it to the nav bar on **all** existing pages
+- Every page has `<nav id="navbar"></nav>` near the top of `<body>` and, at the end, `<footer id="footer"></footer>` followed by `<script type="text/babel" src="/components/footer.js"></script>`. Load `navbar.js` before `footer.js`.
+- Nav and footer pick a light or dark theme from the page background; force one with `data-theme="dark"` on the mount (the rocketry sims do this)
+- `navbar.js` and `footer.js` are wrapped in IIFEs so they never collide with globals from visualization scripts; they export only `window.SITE`
+- Don't put the `rise` entrance animation on an element whose `display` changes at a breakpoint (e.g. `hidden md:block`); Chrome can leave it unpainted
 
 ## Adding a New Interest/Section
-1. Create a new top-level folder (e.g., `baseball/`)
-2. Add an `index.html` inside it
-3. Update the nav bar component/snippet on every page to include the new section
-4. Add a link to the new section from the home page (`index.html`)
+1. Create a new top-level folder (e.g., `baseball/`) with an `index.html`. Copy a base page's `<head>` for a landing page, or an existing visualization page for a single-page lab.
+2. Add it to `LABS` (or `PROJECTS`) in `components/navbar.js`. The nav dropdowns and the footer on every page update automatically.
+3. Add a card for it to `HOME_LABS` (or `HOME_PROJECTS`) in `components/home.js`

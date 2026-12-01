@@ -4,25 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantum — William Seward</title>
+  <meta name="description" content="Interactive visualizations of quantum mechanics and quantum computing." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <style>html, body { overscroll-behavior: none; }</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-zinc-50 font-sans text-zinc-900">
   <nav id="navbar"></nav>
+  <div id="root"></div>
+  <footer id="footer" data-flush></footer>
+
   <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <SectionPage
+        eyebrow="Interactive lab"
+        title="Quantum Computing"
+        description="Explorations of quantum mechanics and quantum computing, from the geometry of a single qubit to variational chemistry and the thermodynamics of measurement."
+        art={BlochArt}
+        accent="indigo"
+        items={[
+          {
+            href: '/quantum/simple-visualizations/',
+            title: 'Simple Visualizations',
+            meta: '2 visualizations',
+            description: 'Interactive qubit and Bloch sphere demos: complex amplitudes on the plane and the same state as a point on the sphere.',
+            tags: ['Qubits', 'Complex amplitudes', 'Bloch sphere'],
+          },
+          {
+            href: '/quantum/quantum-chemistry/',
+            title: 'Quantum Chemistry',
+            meta: '8 visualizations',
+            description: 'How quantum computers tackle chemistry: the VQE loop and its energy landscape, H₂ dissociation, mapping molecular Hamiltonians onto qubits, barren plateaus, and noise mitigation.',
+            tags: ['VQE', 'Hamiltonian mapping', 'Barren plateaus', 'Error mitigation'],
+          },
+          {
+            href: '/quantum/arrow-of-time/',
+            title: 'Quantum Arrow of Time',
+            meta: '3 visualizations',
+            description: "Reshaping time's direction with feedback Hamiltonians, including measurement trajectories and a quantum engine that extracts work from measurement itself.",
+            tags: ['Quantum measurement', 'Feedback control', 'arXiv:2503.13615'],
+          },
+        ]}
+      />
+    );
+  </script>
+  <script type="text/babel" src="/components/footer.js"></script>
 
-  <main class="max-w-4xl mx-auto px-4 py-12">
-    <h1 class="text-4xl font-bold mb-6">Quantum</h1>
-
-    <ul class="space-y-2">
-      <li><a href="/quantum/simple-visualizations/" class="text-blue-600 hover:underline">Simple Visualizations</a> — Interactive qubit and Bloch sphere demos</li>
-      <li><a href="/quantum/quantum-chemistry/" class="text-blue-600 hover:underline">Quantum Chemistry</a> — VQE, H₂ dissociation, and Hamiltonian mapping</li>
-      <li><a href="/quantum/arrow-of-time/" class="text-blue-600 hover:underline">Quantum Arrow of Time</a> — Reshaping time's direction via feedback Hamiltonians (arXiv:2503.13615)</li>
-    </ul>
-  </main>
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

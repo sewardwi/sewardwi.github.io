@@ -1,0 +1,51 @@
+/* Shared styles for the base pages (home, section landing pages, project pages).
+   Visualization pages don't load this file. */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+html, body { overscroll-behavior: none; }
+
+::selection { background: rgba(99, 102, 241, 0.18); }
+
+/* Hairline grid used behind illustrations and page headers. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+}
+.mask-radial {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.mask-fade-l {
+  -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 70%);
+          mask-image: linear-gradient(to left, #000 10%, transparent 70%);
+}
+
+/* Entrance animation for content rendered by React after load. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Marching dashes for "live" paths in illustrations. */
+@keyframes march { to { stroke-dashoffset: -20; } }
+.march { animation: march 1.4s linear infinite; }
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.9; }
+  50%      { opacity: 0.35; }
+}
+.soft-pulse { animation: soft-pulse 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .march, .soft-pulse { animation: none; }
+}

@@ -4,31 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEC RL Comparison — William Seward</title>
+  <meta name="description" content="Reinforcement learning approaches to quantum error correction, comparing agent architectures and decoding strategies." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+    } } } };
+  </script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <style>html, body { overscroll-behavior: none; }</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-zinc-50 font-sans text-zinc-900">
   <nav id="navbar"></nav>
+  <div id="root"></div>
+  <footer id="footer" data-flush></footer>
+
   <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
+  <script type="text/babel">
+    function QecPage() {
+      return (
+        <>
+          <header className="relative overflow-hidden border-b border-zinc-900/[0.06] bg-white">
+            <div className="bg-grid mask-fade-l absolute inset-0" />
+            <div className="rise relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+              <Eyebrow dot="bg-violet-500">Project · Quantum × RL</Eyebrow>
+              <h1 className="mt-5 text-4xl font-semibold tracking-[-0.035em] text-zinc-900 sm:text-6xl">QEC RL Comparison</h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600">
+                Reinforcement learning approaches to quantum error correction, comparing agent
+                architectures and decoding strategies.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-1.5">
+                {['Reinforcement learning', 'Quantum error correction', 'Decoding'].map(t => <Tag key={t}>{t}</Tag>)}
+              </ul>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a href="https://github.com/sewardwi/qec-rl-comparison" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-700">
+                  <SITE.GitHubIcon className="h-4 w-4" /> View on GitHub
+                </a>
+                <a href="paper.pdf" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/10 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:border-zinc-900/25">
+                  Open PDF <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-12">
-    <h1 class="text-4xl font-bold mb-3">QEC RL Comparison</h1>
-    <p class="text-gray-600 mb-4 text-base leading-relaxed max-w-2xl">
-      Reinforcement learning approaches to quantum error correction — comparing agent architectures and decoding strategies.
-    </p>
+          <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">Paper</p>
+            <div className="rise overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-white p-1.5 shadow-[0_16px_40px_-20px_rgba(24,24,27,0.2)]" style={{ animationDelay: '120ms' }}>
+              <embed src="paper.pdf" type="application/pdf" width="100%" height="800px" className="block rounded-xl" />
+            </div>
+          </main>
+        </>
+      );
+    }
 
-    <a href="https://github.com/sewardwi/qec-rl-comparison" target="_blank"
-       class="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition mb-8">
-      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-      View on GitHub
-    </a>
+    ReactDOM.createRoot(document.getElementById('root')).render(<QecPage />);
+  </script>
+  <script type="text/babel" src="/components/footer.js"></script>
 
-    <h2 class="text-2xl font-semibold mb-4">Paper</h2>
-    <embed src="paper.pdf" type="application/pdf" width="100%" height="800px" class="rounded-lg border border-gray-200 shadow-sm" />
-  </main>
 <script data-goatcounter="https://wsewy4.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
