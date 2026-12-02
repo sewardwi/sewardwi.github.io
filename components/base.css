@@ -43,9 +43,9 @@ html, body { overscroll-behavior: none; }
           mask-image: linear-gradient(to left, #000 10%, transparent 70%);
 }
 
-/* Home hero: one screen tall below the nav (56px + 1px hairline), so the focus
-   areas sit flush with the bottom of the viewport on load (svh ignores mobile
-   toolbars). */
+/* Home hero: one screen tall less the nav bar (56px + 1px hairline) that sits
+   right below it, so on load the bar rests on the bottom edge of the viewport
+   (svh ignores mobile toolbars). */
 .hero-screen {
   min-height: calc(100vh - 3.5rem - 1px);
   min-height: calc(100svh - 3.5rem - 1px);

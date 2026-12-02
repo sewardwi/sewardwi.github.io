@@ -4,10 +4,10 @@
 This is William Seward's personal website hosted on GitHub Pages. It serves as a portfolio and a place to explore and share personal interests.
 
 ## Site Architecture
-- **Home page**: `index.html` at the project root, rendered by `components/home.js` (hero, projects, labs)
+- **Home page**: `index.html` at the project root, rendered by `components/home.js`. The hero mounts in `#hero` above the nav and the projects and labs in `#root` below it, so the bar starts on the bottom edge of the first screen and docks at the top as you scroll (plain `position: sticky`). The hero is one screen minus the bar's 57px (`.hero-screen` in `base.css`).
 - **About page**: `about/index.html`, rendered by `about/about.js`. Its content (experience, education, coursework, skills, leadership) is data at the top of that file, taken from the résumé and transcript. Never publish the email address, phone number, or per-course grades; contact goes through LinkedIn and GitHub. There is deliberately no research-highlights section.
 - **Interest sections ("labs")**: Each major interest gets its own top-level folder (e.g., `quantum/`, `rocketry/`) with its own `index.html` and sub-pages
-- **Navigation**: Every page includes the shared nav bar (`components/navbar.js`) and footer (`components/footer.js`). The nav puts About, then the Projects and Labs dropdowns, right next to the name. The dropdowns and the footer are generated from the `LABS` and `PROJECTS` lists in `navbar.js`, so a page only needs the mount points and script tags.
+- **Navigation**: Every page includes the shared nav bar (`components/navbar.js`) and footer (`components/footer.js`). The nav puts About, then the Projects and Labs dropdowns, right next to the name. The dropdowns and the footer are generated from the `LABS` and `PROJECTS` lists in `navbar.js`, so a page only needs the mount points and script tags. Menus open toward the side of the bar with more room, so on the home page they open upward until the bar docks.
 
 ## Two kinds of pages
 - **Base pages**: home, about, section landing pages (`quantum/`, `rocketry/`), and project pages (`qec-rl-comparison/`). They share the design system: Geist font, `components/base.css`, and building blocks from `components/ui.js` (`SectionPage`, `SectionHeading`, `Tag`, the lab illustrations, and icons).
@@ -29,7 +29,7 @@ This is William Seward's personal website hosted on GitHub Pages. It serves as a
 ## Conventions
 - Keep it simple: CDN-based dependencies, no npm/bundler setup
 - Each section folder should have its own `index.html` as the entry point
-- Every page has `<nav id="navbar"></nav>` near the top of `<body>` and, at the end, `<footer id="footer"></footer>` followed by `<script type="text/babel" src="/components/footer.js"></script>`. Load `navbar.js` before `footer.js`.
+- Every page has `<nav id="navbar"></nav>` near the top of `<body>` (the home page puts it right after `#hero`) and, at the end, `<footer id="footer"></footer>` followed by `<script type="text/babel" src="/components/footer.js"></script>`. Load `navbar.js` before `footer.js`.
 - Nav and footer pick a light or dark theme from the page background; force one with `data-theme="dark"` on the mount (the rocketry sims do this)
 - `navbar.js` and `footer.js` are wrapped in IIFEs so they never collide with globals from visualization scripts; they export only `window.SITE`
 - Don't put the `rise` entrance animation on an element whose `display` changes at a breakpoint (e.g. `hidden md:block`); Chrome can leave it unpainted

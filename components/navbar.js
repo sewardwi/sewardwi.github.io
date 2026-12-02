@@ -8,6 +8,10 @@
  * Theme: the bar picks a light or dark style from the page background.
  * Force one with <nav id="navbar" data-theme="dark">.
  *
+ * The mount is sticky. On the home page it comes after the hero, so the bar
+ * starts on the bottom edge of the first screen and docks at the top once
+ * scrolled to; its menus open upward while it sits low.
+ *
  * Everything is wrapped in an IIFE so nothing here collides with globals
  * defined by the visualization scripts. Only window.SITE is exported.
  */
@@ -86,6 +90,7 @@
       blurb: 'text-zinc-500',
       tile: 'bg-white border-zinc-900/[0.08] shadow-sm',
       more: 'text-zinc-500 hover:text-zinc-900',
+      sheetUp: 'bg-white shadow-[0_-24px_48px_-16px_rgba(24,24,27,0.18)]',
     },
     dark: {
       bar: 'bg-[#0a0a14]/70 border-white/[0.08]',
@@ -103,6 +108,7 @@
       blurb: 'text-zinc-500',
       tile: 'bg-white/[0.04] border-white/[0.08]',
       more: 'text-zinc-400 hover:text-white',
+      sheetUp: 'bg-[#0a0a14] shadow-[0_-24px_48px_-16px_rgba(0,0,0,0.6)]',
     },
   };
 
@@ -180,7 +186,7 @@
     );
   }
 
-  function Dropdown({ id, label, items, wide, more, openId, setOpenId, t }) {
+  function Dropdown({ id, label, items, wide, more, up, openId, setOpenId, t }) {
     const open = openId === id;
     const active = items.some(isActive);
     const timer = useRef(null);
@@ -195,15 +201,20 @@
     };
     useEffect(() => () => clearTimeout(timer.current), []);
 
+    // The panel drops down, or opens upward while the bar sits low on the
+    // screen (see Navbar); the chevron points the way it will open.
+    const side = up ? 'bottom-full pb-2.5' : 'top-full pt-2.5';
+    const shut = up ? 'translate-y-1' : '-translate-y-1';
+
     return (
       <div className="relative" onPointerEnter={enter} onPointerLeave={leave}>
         <button type="button" aria-expanded={open} aria-haspopup="true"
           onClick={() => setOpenId(open ? null : id)}
           className={`inline-flex items-center gap-1 rounded-full py-1.5 pl-3 pr-2.5 text-[13.5px] font-medium transition-colors ${open || active ? t.linkActive : t.link}`}>
           {label}
-          <Chevron className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+          <Chevron className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${open !== up ? 'rotate-180' : ''}`} />
         </button>
-        <div className={`absolute left-0 top-full pt-2.5 transition-[opacity,transform,visibility] duration-150 ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}>
+        <div className={`absolute left-0 ${side} transition-[opacity,transform,visibility] duration-150 ${open ? 'visible translate-y-0 opacity-100' : `invisible opacity-0 ${shut}`}`}>
           <div className={`rounded-2xl border p-2 ${t.panel} ${wide ? 'w-[540px]' : 'w-[330px]'}`}>
             <GroupLabel t={t}>{label}</GroupLabel>
             <ul className={`grid gap-0.5 ${wide ? 'grid-cols-2' : ''}`}>
@@ -218,12 +229,53 @@
     );
   }
 
-  function Navbar({ theme }) {
+  function Navbar({ theme, startsLow }) {
     const t = THEMES[theme];
     const aboutActive = path.startsWith(ABOUT_HREF);
     const [openId, setOpenId] = useState(null);
     const [sheetOpen, setSheetOpen] = useState(false);
     const desktopRef = useRef(null);
+    const rowRef = useRef(null);
+    // Menus open toward whichever side of the bar has more room. That's always
+    // down, except on the home page: there the bar starts on the bottom edge of
+    // the first screen and docks at the top once scrolled to. An upward menu
+    // can't ride along while the bar moves (it would slide off the top), so
+    // scrolling closes it, as does the bar crossing the middle of the screen.
+    const [up, setUp] = useState(startsLow);
+    const [room, setRoom] = useState(0); // height above the bar, for the upward sheet
+
+    useEffect(() => {
+      let raf = 0, last = null;
+      const measure = () => {
+        raf = 0;
+        // Only the top edge: the first measure can run before Tailwind has
+        // styled the bar, when its height is still meaningless.
+        const top = rowRef.current.getBoundingClientRect().top;
+        const low = top > window.innerHeight / 2;
+        if (last && (low !== last.low || (low && Math.abs(top - last.top) > 1))) {
+          setOpenId(null);
+          setSheetOpen(false);
+        }
+        last = { top, low };
+        setUp(low);
+      };
+      const onChange = () => { if (!raf) raf = requestAnimationFrame(measure); };
+      const ro = new ResizeObserver(onChange); // content above the bar can change height
+      ro.observe(document.body);
+      window.addEventListener('scroll', onChange, { passive: true });
+      window.addEventListener('resize', onChange);
+      return () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        window.removeEventListener('scroll', onChange);
+        window.removeEventListener('resize', onChange);
+      };
+    }, []);
+
+    const toggleSheet = () => {
+      if (!sheetOpen) setRoom(Math.floor(rowRef.current.getBoundingClientRect().top));
+      setSheetOpen(!sheetOpen);
+    };
 
     useEffect(() => {
       const onKey = (e) => { if (e.key === 'Escape') { setOpenId(null); setSheetOpen(false); } };
@@ -245,7 +297,7 @@
     return (
       <div className={`relative border-b backdrop-blur-xl backdrop-saturate-150 ${sheetOpen ? t.barSolid : t.bar}`}
         style={{ fontFamily: FONT_STACK }}>
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div ref={rowRef} className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           {/* Nav items sit right next to the name: About always, the dropdowns from lg up. */}
           <div className="flex min-w-0 items-center">
             <a href="/" className={`flex shrink-0 items-center gap-2.5 ${t.brand}`}>
@@ -260,9 +312,9 @@
               </a>
               <div className="hidden items-center gap-1 lg:flex">
                 <Dropdown id="projects" label="Projects" items={PROJECTS} wide more={{ href: '/#projects', label: 'All projects' }}
-                  openId={openId} setOpenId={setOpenId} t={t} />
+                  up={up} openId={openId} setOpenId={setOpenId} t={t} />
                 <Dropdown id="labs" label="Labs" items={LABS} wide more={{ href: '/#labs', label: 'All labs' }}
-                  openId={openId} setOpenId={setOpenId} t={t} />
+                  up={up} openId={openId} setOpenId={setOpenId} t={t} />
               </div>
             </div>
           </div>
@@ -272,15 +324,20 @@
             <GitHubIcon className="h-[18px] w-[18px]" />
           </a>
 
-          <button type="button" onClick={() => setSheetOpen(o => !o)} aria-expanded={sheetOpen}
+          <button type="button" onClick={toggleSheet} aria-expanded={sheetOpen}
             aria-label={sheetOpen ? 'Close menu' : 'Open menu'}
             className={`-mr-1.5 shrink-0 rounded-full p-2 transition-colors lg:hidden ${t.link}`}>
             <MenuIcon open={sheetOpen} />
           </button>
         </div>
 
+        {/* The sheet unfolds below the bar, or rises over the page above it
+            while the bar sits low (capped to the room up there). */}
         {sheetOpen && (
-          <div className={`max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t lg:hidden ${t.rule}`}>
+          <div style={up ? { maxHeight: room } : undefined}
+            className={`overflow-y-auto lg:hidden ${t.rule} ${up
+              ? `absolute inset-x-0 bottom-full overscroll-contain border-y ${t.sheetUp}`
+              : 'max-h-[calc(100dvh-3.5rem)] border-t'}`}>
             <div className="mx-auto max-w-6xl px-2.5 pb-5 pt-3 sm:px-4">
               <GroupLabel t={t}>Labs</GroupLabel>
               <ul className="grid gap-0.5 sm:grid-cols-2">
@@ -325,5 +382,8 @@
   const mount = document.getElementById('navbar');
   // Sticky has to live on the mount node: it's the direct child of <body>.
   Object.assign(mount.style, { position: 'sticky', top: '0', zIndex: '50', display: 'block' });
-  ReactDOM.createRoot(mount).render(<Navbar theme={themeFor(mount)} />);
+  // Read where the bar starts before rendering, so the menus (and chevrons)
+  // face the right way from the first frame. Only the home page starts it low.
+  const startsLow = mount.getBoundingClientRect().top > window.innerHeight / 2;
+  ReactDOM.createRoot(mount).render(<Navbar theme={themeFor(mount)} startsLow={startsLow} />);
 })();

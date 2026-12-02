@@ -107,12 +107,6 @@ const HOME_LABS = [
   },
 ];
 
-const FOCUS_AREAS = [
-  { title: 'Quantum computing', dot: 'bg-indigo-500', text: 'Error-correcting codes, variational algorithms, and open quantum systems.' },
-  { title: 'Machine learning', dot: 'bg-fuchsia-500', text: 'Diffusion models, reinforcement learning, and learned perception.' },
-  { title: 'Aerospace', dot: 'bg-orange-500', text: 'Launch simulation, flight software, and orbital mechanics.' },
-];
-
 const smoothstep = (e0, e1, x) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
   return t * t * (3 - 2 * t);
@@ -270,7 +264,7 @@ function Hero() {
   }, []);
 
   // As the page scrolls, the name and buttons fade out and drift up at half
-  // speed, so the focus areas (and everything below) slide up past them.
+  // speed, so the nav bar (and everything below) slides up past them.
   React.useEffect(() => {
     const el = contentRef.current;
     if (!el || REDUCED_MOTION) return undefined;
@@ -296,7 +290,8 @@ function Hero() {
   }, []);
 
   return (
-    // One screen tall (see .hero-screen): the focus areas sit on the bottom edge on load.
+    // One screen tall less the nav bar, which comes right after it (see
+    // index.html): on load the bar sits on the bottom edge of the screen.
     <section className="hero-screen relative flex flex-col overflow-hidden border-b border-zinc-900/[0.06] bg-white">
       <WaveField getHole={getHole} />
       <div ref={contentRef}
@@ -329,20 +324,6 @@ function Hero() {
             </>
           )}
         </p>
-      </div>
-
-      <div className="relative border-t border-zinc-900/[0.06] bg-white/70 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-6xl divide-y divide-zinc-900/[0.06] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
-          {FOCUS_AREAS.map((f, i) => (
-            <div key={f.title} className={`rise py-4 sm:py-7 ${['sm:pr-8', 'sm:px-8', 'sm:pl-8'][i]}`} style={delay(240 + i * 60)}>
-              <p className="flex items-center gap-2 text-sm font-medium text-zinc-900">
-                <span className={`h-1.5 w-1.5 rounded-full ${f.dot}`} />
-                {f.title}
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-500">{f.text}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -485,12 +466,11 @@ function LabCard({ lab }) {
 
 /* ---------- page ---------- */
 
+// Everything below the nav bar.
 function HomePage() {
   const [featured, ...rest] = HOME_PROJECTS;
   return (
     <>
-      <Hero />
-
       <section id="projects" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-20 sm:px-6 sm:py-28">
         <SectionHeading index="01" label="Selected work" title="Projects"
           description="Research and engineering, from neural decoders for quantum codes to developer tools and sports analytics." />
@@ -513,4 +493,8 @@ function HomePage() {
   );
 }
 
+// The hero and the rest of the page mount on either side of the nav bar (see
+// index.html), so the bar starts at the bottom of the first screen and docks
+// at the top once you scroll to it.
+ReactDOM.createRoot(document.getElementById('hero')).render(<Hero />);
 ReactDOM.createRoot(document.getElementById('root')).render(<HomePage />);

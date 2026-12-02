@@ -28,6 +28,11 @@
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
 </head>
 <body class="bg-zinc-50 font-sans text-zinc-900">
+  <!-- Home only: the nav comes after the hero, so the bar starts on the bottom
+       edge of the first screen and docks at the top once scrolled to (it's
+       sticky). The hero mount reserves its height so the bar never paints at
+       the top first. -->
+  <div id="hero" class="hero-screen bg-white"></div>
   <nav id="navbar"></nav>
   <div id="root"></div>
   <footer id="footer" data-flush></footer>
