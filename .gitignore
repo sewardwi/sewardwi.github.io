@@ -1,5 +1,6 @@
-# Claude Code local files (memory, settings)
-.claude/
+# Claude Code local files (memory, settings); project skills are tracked
+.claude/*
+!.claude/skills/
 
 # Local scratch / work-in-progress
 __pycache__
