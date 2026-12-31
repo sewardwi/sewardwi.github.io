@@ -11,7 +11,7 @@ This is William Seward's personal website hosted on GitHub Pages. It serves as a
 
 ## Design
 Every page shares the look of the home page:
-- **Type and color**: Archivo everywhere (the `wide` class is its expanded cut, for headings). The colors are the Tailwind names in `components/theme.js`: `pad` (green header and footer bands, secondary buttons), `mist` (panels), `ghost` (borders, underlines), `ink` (text, primary buttons), `moss` (secondary text), `deep` (dark figures), and `ant` red, which is only for Langton's ant and the cells it has touched. The few things Tailwind can't do are in `components/base.css`.
+- **Type and color**: Archivo everywhere (the `wide` class is its expanded cut, for headings). The colors are the Tailwind names in `components/theme.js`: `pad` (green header and footer bands, secondary buttons), `mist` (panels), `ghost` (borders, underlines), `ink` (text, primary buttons), `moss` (secondary text), `deep` (dark figures), and `ant` red, which is only for the ant on the home page and the cells it has touched. The few things Tailwind can't do are in `components/base.css`.
 - **Keep it free of** cards, tag chips, all-caps or mono labels, labels above headings, section numbers, middots between facts, decorative arrows, gradients, per-lab accent colors, and entrance animations. Corners are `rounded` (4px).
 - **Figures** sit on white, `mist` or `deep`. Color inside a figure carries meaning (a series, an axis, a sign); numbers and labels wear text colors unless the color is what identifies them (α blue, β pink).
 - **Pictures** are real frames from the labs, never drawn icons.
@@ -19,14 +19,14 @@ Every page shares the look of the home page:
 ## Kinds of pages
 Building blocks are in `components/ui.js`, and each page ends with `renderPage(<... />)`, which waits for the font so canvases draw their labels in it.
 - **Section landing pages** (`quantum/`, `rocketry/`): `<SectionPage title description items>`; each item has a frame of its page, 1.83:1, in `images/labs/` (or `images/home/`).
-- **Lab (visualization) pages**: `<LabPage title description [parent]>` with one `<VizSection>` per visualization (`langtons-ant/` is the simplest example). `parent` is the lab's href (`'/quantum/'`) on a sub-page and shows a link back to it. Inside visualizations, style with the `LAB_UI` class vocabulary at the bottom of `components/ui.js` (stage, panel, inset, dark, btn, segment, range, stat…) instead of ad-hoc classes, so every lab stays consistent.
+- **Lab (visualization) pages**: `<LabPage title description [parent]>` with one `<VizSection>` per visualization (`diffusion/` is a good example). `parent` is the lab's href (`'/quantum/'`) on a sub-page and shows a link back to it. Inside visualizations, style with the `LAB_UI` class vocabulary at the bottom of `components/ui.js` (stage, panel, inset, dark, btn, segment, range, stat…) instead of ad-hoc classes, so every lab stays consistent.
 - **Rocketry sims**: the canvas is dark (it's space); the controls and page around it are light like the rest, from `rocketry/sim-core.js`.
 - **Project pages**: `qec-rl-comparison/` uses `<PageHeader>`. `anti-aircraft/` is static HTML with the same classes, because its game code looks elements up by id; only its header is React.
 
 ## Current Sections
 - `quantum/` — Quantum computing (simple visualizations, quantum chemistry, arrow of time)
 - `rocketry/` — Artemis II and Starship lunar mission simulations (shared code in `rocketry/sim-core.js`)
-- `diffusion/`, `disc-golf/`, `biefeld-brown/`, `langtons-ant/` — single-page labs
+- `diffusion/`, `disc-golf/`, `biefeld-brown/` — single-page labs
 - Project pages: `anti-aircraft/` (game + ML pipeline in `training/`), `qec-rl-comparison/`
 
 ## Tech Stack
@@ -44,6 +44,6 @@ Building blocks are in `components/ui.js`, and each page ends with `renderPage(<
 - `navbar.js` and `footer.js` are wrapped in IIFEs so they never collide with globals from visualization scripts; they export only `window.SITE`
 
 ## Adding a New Interest/Section
-1. Create a new top-level folder (e.g., `baseball/`) with an `index.html`. Copy `quantum/index.html` for a landing page, or `langtons-ant/index.html` for a single-page lab.
+1. Create a new top-level folder (e.g., `baseball/`) with an `index.html`. Copy `quantum/index.html` for a landing page, or `diffusion/index.html` for a single-page lab.
 2. Add it to `LABS` (or `PROJECTS`) in `components/navbar.js`. The nav dropdowns and the footer on every page update automatically.
 3. Add it to `HOME_LABS` in `components/home.js` with a real frame from the lab in `images/home/`. Projects go in `REPOS` or `EARLY_REPOS` there.

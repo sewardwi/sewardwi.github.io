@@ -25,7 +25,6 @@
     { href: '/diffusion/',     label: 'Diffusion Models',     blurb: 'Noise, scores and schedules' },
     { href: '/disc-golf/',     label: 'Disc Golf Physics',    blurb: 'Flight of a spinning wing' },
     { href: '/biefeld-brown/', label: 'Biefeld-Brown Effect', blurb: 'Thrust from ionic wind' },
-    { href: '/langtons-ant/',  label: "Langton's Ant",        blurb: 'Emergence from two simple rules' },
   ];
 
   const PROJECTS = [

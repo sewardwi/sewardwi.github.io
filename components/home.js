@@ -62,7 +62,8 @@ const EARLY_REPOS = [
   //   description: 'Financial asset analysis powered by a RAG agent.' },
 ];
 
-// Shown in rows of two, alternating wide–narrow and narrow–wide.
+// Shown in rows of two, alternating wide–narrow and narrow–wide. With an odd
+// number, the last one gets a row to itself.
 const HOME_LABS = [
   {
     title: 'Rocketry', href: '/rocketry/', image: 'rocketry',
@@ -88,11 +89,6 @@ const HOME_LABS = [
     title: 'Biefeld-Brown Effect', href: '/biefeld-brown/', image: 'biefeld-brown',
     alt: 'Field lines and ion paths spreading from a charged wire above a grounded plate.',
     description: 'Thrust with no moving parts, from ions dragging the air along with them.',
-  },
-  {
-    title: 'Langton’s Ant', href: '/langtons-ant/', image: 'langtons-ant',
-    alt: 'A chaotic patch of filled cells with regular diagonal tracks leaving it, and the red ant at the end of one.',
-    description: 'The same ant as above, on an empty grid. After about 10,000 steps of chaos it starts building a road.',
   },
 ];
 
@@ -289,8 +285,7 @@ function Hero() {
 
         <div className="mx-auto grid w-full max-w-6xl items-end gap-x-12 gap-y-5 px-4 pb-7 sm:px-6 md:grid-cols-[1fr_24rem]">
           <p className="max-w-[34rem] text-pretty text-[15px] leading-relaxed">
-            An ant is walking over my name, flipping every square it lands on. Its rules work backwards
-            too, so it can undo the whole mess. Pick any spot to start it somewhere else.
+            Langton's Ant walks along my name. Pick any spot to start it somewhere else.
           </p>
           <div className="flex items-center gap-4">
             <button type="button" onClick={() => (playing ? sim.current.pause() : sim.current.play())}
@@ -319,21 +314,25 @@ function Hero() {
 const FRAME_HEIGHT = 'md:h-[clamp(222px,27vw,345px)]';
 
 // A real frame with its title and one or two sentences under it. `sheet` is for
-// a figure from a paper: shown whole, like a page lying on the pad.
-function Work({ item, wide, sheet }) {
+// a figure from a paper: shown whole, like a page lying on the pad. `alone` is
+// for an item with a row to itself: a wide frame with the text beside it.
+function Work({ item, wide, sheet, alone }) {
   const src = `/images/home/${item.image}.webp`;
+  const span = wide ? 'md:col-span-7' : 'md:col-span-5';
   return (
-    <a href={item.href} className={`group block ${wide ? 'md:col-span-7' : 'md:col-span-5'}`}>
+    <a href={item.href} className={`group ${alone ? 'grid gap-x-8 md:col-span-12 md:grid-cols-12' : `block ${span}`}`}>
       {sheet ? (
         <div className={`flex items-center rounded bg-pad p-4 ${FRAME_HEIGHT}`}>
           <img src={src} alt={item.alt} loading="lazy" className="w-full bg-white" />
         </div>
       ) : (
         <img src={src} alt={item.alt} loading="lazy"
-          className={`w-full rounded object-cover ${wide ? 'aspect-[1.83]' : 'aspect-[1.28]'} md:aspect-auto ${FRAME_HEIGHT}`} />
+          className={`w-full rounded object-cover ${wide ? 'aspect-[1.83]' : 'aspect-[1.28]'} md:aspect-auto ${FRAME_HEIGHT} ${alone ? span : ''}`} />
       )}
-      <h3 className="wide mt-4 text-xl font-semibold decoration-2 underline-offset-4 group-hover:underline">{item.title}</h3>
-      <p className="mt-1.5 max-w-[34rem] text-pretty leading-relaxed text-moss">{item.description}</p>
+      <div className={`mt-4 ${alone ? 'md:col-span-5 md:mt-0' : ''}`}>
+        <h3 className="wide text-xl font-semibold decoration-2 underline-offset-4 group-hover:underline">{item.title}</h3>
+        <p className="mt-1.5 max-w-[34rem] text-pretty leading-relaxed text-moss">{item.description}</p>
+      </div>
     </a>
   );
 }
@@ -376,7 +375,10 @@ function HomePage() {
           Simulations of things I wanted to understand. They all run in your browser.
         </p>
         <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-12">
-          {HOME_LABS.map((lab, i) => <Work key={lab.href} item={lab} wide={i % 4 === 0 || i % 4 === 3} />)}
+          {HOME_LABS.map((lab, i) => {
+            const alone = i % 2 === 0 && i === HOME_LABS.length - 1;
+            return <Work key={lab.href} item={lab} alone={alone} wide={alone || i % 4 === 0 || i % 4 === 3} />;
+          })}
         </div>
       </section>
     </div>
