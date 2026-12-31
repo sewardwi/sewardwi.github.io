@@ -8,7 +8,7 @@
   <meta property="og:title" content="William Seward" />
   <meta property="og:description" content="Interactive simulations and research across quantum computing, machine learning, and aerospace." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#D3E4CB" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,16 +18,73 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/components/theme.js"></script>
+  <!-- The home page has its own look: white, gray and one blue. These replace the
+       site's greens under the same names, so the shared nav and footer follow. -->
+  <script>
+    Object.assign(tailwind.config.theme.extend, {
+      colors: {
+        pad: '#F3F4F6',     // footer, open and hovered menu items
+        mist: '#F3F4F6',    // hover states
+        ghost: '#D1D5DB',   // borders, link underlines, letters the ant erased
+        ink: '#111827',     // text and the main button
+        moss: '#4B5563',    // secondary text
+        ant: '#2563EB',     // Langton's ant and what it has drawn, and focus rings
+      },
+      maxWidth: { '6xl': '78rem' },
+      borderRadius: { DEFAULT: '8px' },
+    });
+  </script>
+  <style>
+    ::selection { background: #DBEAFE; }
+    .bg-pad ::selection { background: #BFDBFE; }
+    :focus-visible { outline-color: #2563EB; }
+    .wide { font-stretch: 100%; }
+
+    /* The bar has a line above it as well here, so it's 2px of border, not 1. */
+    .hero-screen {
+      min-height: calc(100vh - 3.5rem - 2px);
+      min-height: calc(100svh - 3.5rem - 2px);
+    }
+    /* On short laptop screens, tighten the hero so the projects' names still
+       clear the bar. */
+    @media (min-width: 1024px) and (max-height: 800px) {
+      #hero header { padding-top: 28px; }
+      #hero .ant-name { max-width: 26.25rem; margin-left: auto; } /* 140 squares of 3px */
+      #hero #projects { margin-top: 28px; }
+    }
+    /* navbar.js makes the bar stick to the top. Sticking to the bottom as well
+       keeps it on the bottom edge of the first screen even when the hero is
+       taller than that; it rides up and docks once the hero has gone by. */
+    #navbar { bottom: 0; }
+    #navbar > div { border-top: 1px solid #E5E7EB; border-bottom-color: #E5E7EB; }
+
+    /* The ant's step slider. --done is how far along it is, set in home.js. */
+    .ant-range {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 24px; margin: 0; background: none; cursor: pointer;
+      --track: linear-gradient(to right, #2563EB var(--done, 0%), #D1D5DB var(--done, 0%));
+    }
+    .ant-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
+    .ant-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+    .ant-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px; margin-top: -6px;
+      border: 2px solid #2563EB; border-radius: 50%; background: #fff;
+    }
+    .ant-range::-moz-range-thumb {
+      box-sizing: border-box; width: 16px; height: 16px;
+      border: 2px solid #2563EB; border-radius: 50%; background: #fff;
+    }
+  </style>
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
 </head>
 <body class="bg-white font-sans text-ink">
   <!-- Home only: the nav comes after the hero, so the bar starts on the bottom
-       edge of the first screen and docks at the top once scrolled to (it's
-       sticky). The hero mount reserves its height so the bar never paints at
-       the top first. -->
-  <div id="hero" class="hero-screen bg-pad"></div>
+       edge of the first screen and docks at the top once scrolled to. The hero
+       mount reserves its height so nothing below it shows first. -->
+  <div id="hero" class="hero-screen"></div>
   <nav id="navbar"></nav>
   <div id="root"></div>
   <footer id="footer"></footer>

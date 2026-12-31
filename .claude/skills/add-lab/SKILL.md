@@ -36,7 +36,7 @@ Put one component per file in `<slug>/`.
 
 - Style with the `LAB_UI` classes from `components/ui.js` (stage, panel, inset, dark, btn, segment, field, range, stat…), not ad-hoc ones. `disc-golf/disc-visualization.js` shows the usual layout.
 - Dark figures go on `deep` (`#06231A`) with plot areas in `#0A2E22` and grid lines in `#174434`. Canvas and SVG text is Archivo. Use color only where it means something, and keep numbers in text colors.
-- `ant` red is only for the ant on the home page. Don't use it in a lab.
+- Don't use `ant` red in a lab. The home page has its own colors, set in `index.html`; labs use the ones in `components/theme.js`.
 - All scripts on a page share one global scope. Give top-level names something unique, never reuse a name from `ui.js` (`TEXT_LINK`, `PageHeader`, `REDUCED_MOTION`…), and when a page has several scripts, declare with `var` and alias the hooks: `var { useState: useStateSF } = React;`.
 - Cancel animation frames and timers in the effect's cleanup.
 - Make the physics or math correct, and state any simplification on the page.
@@ -45,8 +45,8 @@ Put one component per file in `<slug>/`.
 
 1. **`components/navbar.js`**: add `href`, `label` and `blurb` to `LABS`. Keep the blurb to about 40 characters.
 2. **`components/home.js`**: add the lab to `HOME_LABS` with `title`, `href`, `image`, `alt` and `description` (one plain sentence saying what you find out there).
-   - `image` is the name of a WebP in `images/home/`. It must be a real frame of the lab's most striking visualization, captured at 2x while it is running, not a drawn icon.
-   - Labs are laid out in rows of two, wide–narrow then narrow–wide; with an odd number, the last one is wide with a row to itself, so adding a lab can change the previous one's slot. Crop the frame to its slot (wide 1.83:1, about 1400px across; narrow 1.28:1, about 960px) without cutting off labels, and crop out the canvas's rounded corners.
+   - `image` is the path of a WebP in `images/home/` (`/images/home/<slug>.webp`). It must be a real frame of the lab's most striking visualization, captured at 2x while it is running, not a drawn icon.
+   - The first two labs are shown large and the rest in rows of three. Crop every frame to 1.83:1, about 1280px across, without cutting off labels, and crop out the canvas's rounded corners.
 3. **`CLAUDE.md`**: add the lab to "Current Sections".
 
 The `href` (`/<slug>/`, with both slashes) and the name must match in every file.

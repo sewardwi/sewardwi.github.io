@@ -1,36 +1,29 @@
 /*
- * Home page. Edit PLAYABLE, PAPER, EDVANTIA, REPOS, EARLY_REPOS and
- * HOME_LABS below to change what's shown.
- * The pictures are real frames from the labs and projects and a figure from
- * the paper, in /images/home/. Colors and type are set in components/theme.js.
+ * Home page. Edit FEATURED, REPOS, EARLY_REPOS and HOME_LABS below to change
+ * what's shown. The pictures are real frames from the labs and projects and a
+ * figure from the paper, all 1.83:1 except the figure. The home page's colors
+ * are set in index.html; every other page takes them from components/theme.js.
  */
 
-const PLAYABLE = {
-  title: 'AI Anti-Aircraft Turret',
-  href: '/anti-aircraft/',
-  image: 'turret', alt: 'The turret aiming at a marked point ahead of the plane, its earlier shots strung out in a curve.',
-  description:
-    'You fly the plane, and the turret has to lead its shots to hit you. A model trained on flight paths ' +
-    'predicts where you’ll be, and a CNN can track you from the rendered pixels alone.',
-};
-
-const PAPER = {
-  title: 'QEC RL Comparison',
-  href: '/qec-rl-comparison/',
-  image: 'qec-paper', alt: 'Heatmaps from the paper: DQN and PPO logical error rates when trained on one kind of noise and tested on another.',
-  description:
-    'A paper on decoding the surface code with reinforcement learning. Standard matching beats the DQN and PPO agents ' +
-    'by one to two orders of magnitude on depolarizing noise, but the gap all but closes when the noise is correlated.',
-};
-
-const EDVANTIA = {
-  title: 'Edvantia',
-  href: '/edvantia/',
-  image: 'edvantia', alt: 'An Edvantia report on Amazon: its price, a paragraph on the week’s news, and links to five sources.',
-  description:
-    'Pick the stocks, sectors, commodities and currencies you follow, and it writes a short report on the latest ' +
-    'news about each, with sources. I built it with one other developer and wrote most of the backend.',
-};
+// The three on the first screen. `figure` is for a figure from a paper: shown
+// whole on white instead of filling the frame.
+const FEATURED = [
+  {
+    title: 'Edvantia', href: '/edvantia/', image: '/images/home/edvantia.webp',
+    alt: 'Part of an Edvantia report on Amazon: a paragraph on the week’s news and links to five sources.',
+    description: 'Sourced news reports on the assets you follow. Built by two; I wrote most of the backend.',
+  },
+  {
+    title: 'QEC RL Comparison', href: '/qec-rl-comparison/', image: '/images/home/qec-paper.webp', figure: true,
+    alt: 'A heatmap from the paper: DQN logical error rates when trained on one kind of noise and tested on another.',
+    description: 'A paper on RL decoders for the surface code. Matching still wins, but barely on correlated noise.',
+  },
+  {
+    title: 'AI Anti-Aircraft Turret', href: '/anti-aircraft/', image: '/images/home/turret.webp',
+    alt: 'The turret aiming at a marked point on the curved path it predicts for the plane, its earlier shots strung out behind.',
+    description: 'Fly the plane while the turret leads its shots. Switch on a trained model to predict your path.',
+  },
+];
 
 const REPOS = [
   {
@@ -68,60 +61,58 @@ const EARLY_REPOS = [
   },
 ];
 
-// Shown in rows of two, alternating wide–narrow and narrow–wide. With an odd
-// number, the last one gets a row to itself.
+// The first two are shown large and the rest in rows of three.
 const HOME_LABS = [
   {
-    title: 'Rocketry', href: '/rocketry/', image: 'rocketry',
+    title: 'Rocketry', href: '/rocketry/', image: '/images/home/rocketry.webp',
     alt: 'Starship standing on the Moon after landing, with Earth in the sky.',
     description: 'Artemis II around the Moon and Starship down to its surface, simulated from liftoff.',
   },
   {
-    title: 'Quantum Computing', href: '/quantum/', image: 'quantum',
+    title: 'Quantum Computing', href: '/quantum/', image: '/images/home/quantum.webp',
     alt: 'A curved energy surface over two circuit parameters, with a marker near its top.',
     description: 'Qubits on the Bloch sphere, variational chemistry, and reshaping the arrow of time with feedback.',
   },
   {
-    title: 'Diffusion Models', href: '/diffusion/', image: 'diffusion',
-    alt: 'A field of arrows pointing toward three bright clusters.',
+    title: 'Diffusion Models', href: '/diffusion/', image: '/images/home/diffusion.webp',
+    alt: 'A field of arrows pointing toward two bright clusters, with the paths of the particles that followed them.',
     description: 'How a model learns to turn noise back into data, one small step at a time.',
   },
   {
-    title: 'Disc Golf Physics', href: '/disc-golf/', image: 'disc-golf',
+    title: 'Disc Golf Physics', href: '/disc-golf/', image: '/images/home/disc-golf.webp',
     alt: 'Nine disc flight paths leaving together and landing apart.',
     description: 'Why a disc turns and then fades, and how a few degrees at release ruin a straight throw.',
   },
   {
-    title: 'Biefeld-Brown Effect', href: '/biefeld-brown/', image: 'biefeld-brown',
+    title: 'Biefeld-Brown Effect', href: '/biefeld-brown/', image: '/images/home/biefeld-brown.webp',
     alt: 'Field lines and ion paths spreading from a charged wire above a grounded plate.',
     description: 'Thrust with no moving parts, from ions dragging the air along with them.',
   },
 ];
 
-/* ---------- hero: Langton's ant, walking over the name ---------- */
+/* ---------- Langton's ant, walking over the name ---------- */
 
-const ANT_STEPS = 12000;
-const ANT_COLORS = { ink: '#0B3B2A', ghost: '#9DBF98', ant: '#F0431E' };
+const ANT_STEPS = 6000;
+const ANT_COLS = 140, ANT_ROWS = 62; // the grid; its squares grow with the page
+const ANT_COLORS = { ink: '#111827', ghost: '#D1D5DB', ant: '#2563EB' }; // as in index.html
 const DIR_X = [0, 1, 0, -1], DIR_Y = [-1, 0, 1, 0]; // up, right, down, left
 
-// The name drawn as cells: 1 where a letter covers at least half the cell.
-function rasterizeName(cols, rows, left, width) {
+// The name drawn as squares: 1 where a letter covers at least half the square.
+function rasterizeName(cols, rows) {
   const c = document.createElement('canvas');
   c.width = cols;
   c.height = rows;
   const g = c.getContext('2d', { willReadFrequently: true });
   const lines = ['William', 'Seward'];
-  const font = (px) => `800 expanded ${px}px Archivo, sans-serif`;
+  const font = (px) => `800 ${px}px Archivo, sans-serif`;
   g.font = font(100);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width));
-  // As large as fits the width, or the height (two lines take about 1.62em).
-  const size = Math.min((width / widest) * 100, (rows * 0.9) / 1.62);
+  const widest = Math.max(...lines.map(l => { const m = g.measureText(l); return m.actualBoundingBoxLeft + m.actualBoundingBoxRight; }));
+  const size = Math.min((cols / widest) * 100, rows / 1.6);
   g.font = font(size);
-  const top = (rows - size * 1.55) / 2;
-  lines.forEach((l, i) => {
-    const inset = g.measureText(l).actualBoundingBoxLeft; // line up the ink, not the side bearing
-    g.fillText(l, left + inset, top + size * (0.74 + i * 0.8));
-  });
+  const lead = Math.round(size * 0.86), ascent = g.measureText('d').actualBoundingBoxAscent;
+  const base = Math.round((rows - lead - ascent) / 2 + ascent);
+  // Line up the ink with the left edge, not the side bearing.
+  lines.forEach((l, i) => g.fillText(l, g.measureText(l).actualBoundingBoxLeft, base + i * lead));
   const { data } = g.getImageData(0, 0, cols, rows);
   return Uint8Array.from({ length: cols * rows }, (_, i) => (data[i * 4 + 3] > 127 ? 1 : 0));
 }
@@ -152,20 +143,28 @@ function createAntWorld(name, cols, rows, start) {
   return w;
 }
 
-function Hero() {
+function PlayIcon({ playing }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+      {playing
+        ? <path d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z" />
+        : <path d="M4.5 2.3v11.4a.5.5 0 0 0 .77.42l8.6-5.7a.5.5 0 0 0 0-.84l-8.6-5.7a.5.5 0 0 0-.77.42z" />}
+    </svg>
+  );
+}
+
+function AntName() {
   const [playing, setPlaying] = React.useState(false);
-  const contentRef = React.useRef(null);
   const canvasRef = React.useRef(null);
-  const measureRef = React.useRef(null); // the page column: the name lines up with it
   const markerRef = React.useRef(null);
   const sliderRef = React.useRef(null);
   const countRef = React.useRef(null);
-  const sim = React.useRef(null);        // imperative handle used by the controls below
+  const sim = React.useRef(null); // imperative handle used by the controls below
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    let world = null, cell = 5, dpr = 1, raf = 0, last = 0, carry = 0, dir = 1, visible = true, on = false, startAt = null, timer = 0;
+    let world = null, cell = 4, scale = 1, raf = 0, last = 0, carry = 0, dir = 1, visible = true, on = false, startAt = null, timer = 0;
 
     const paint = (i) => {
       const filled = world.grid[i], letter = world.name[i];
@@ -175,10 +174,13 @@ function Hero() {
       ctx.fillRect(px, py, cell, cell);
     };
     const sync = () => {
-      const u = cell / dpr;
+      const u = cell * scale;
       markerRef.current.style.transform = `translate(${(world.x + 0.5) * u}px, ${(world.y + 0.5) * u}px) translate(-50%, -50%)`;
+      const steps = `${world.step.toLocaleString('en-US')} ${world.step === 1 ? 'step' : 'steps'}`;
       sliderRef.current.value = world.step;
-      countRef.current.textContent = world.step.toLocaleString('en-US');
+      sliderRef.current.style.setProperty('--done', `${(world.step / ANT_STEPS) * 100}%`);
+      sliderRef.current.setAttribute('aria-valuetext', steps);
+      countRef.current.textContent = steps;
     };
     const goTo = (n) => {
       while (world.step < n) paint(world.forward());
@@ -186,21 +188,21 @@ function Hero() {
       sync();
     };
 
+    // The grid is always the same size, so a resize only changes how big its
+    // squares are and the walk carries on from where it was.
     const build = (keepStep) => {
-      const box = canvas.getBoundingClientRect();
-      const width = canvas.offsetWidth, height = canvas.offsetHeight;
-      if (!width || !height) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cell = Math.round(Math.max(3, Math.min(6, width / 230)) * dpr); // whole device pixels, so edges stay crisp
-      const cols = Math.ceil((width * dpr) / cell), rows = Math.floor((height * dpr) / cell);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      const col = measureRef.current.getBoundingClientRect();
-      const toCells = (px) => (px * dpr) / cell;
-      const name = rasterizeName(cols, rows, Math.round(toCells(col.left - box.left)), toCells(col.width));
+      const width = canvas.offsetWidth;
+      if (!width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      cell = Math.max(1, Math.round((width * dpr) / ANT_COLS)); // whole pixels, so edges stay crisp
+      const cols = ANT_COLS, rows = ANT_ROWS;
+      canvas.width = cols * cell;
+      canvas.height = rows * cell;
+      scale = width / canvas.width;
       const start = startAt
         ? { x: Math.min(cols - 1, Math.floor(startAt.x * cols)), y: Math.min(rows - 1, Math.floor(startAt.y * rows)) }
-        : { x: Math.floor(toCells(col.left - box.left + col.width * 0.5)), y: Math.floor(rows * 0.5) };
+        : { x: Math.floor(cols * 0.5), y: Math.floor(rows * 0.5) };
+      const name = rasterizeName(cols, rows);
       world = createAntWorld(name, cols, rows, start);
       for (let i = 0; i < name.length; i++) if (name[i]) paint(i);
       goTo(keepStep);
@@ -210,7 +212,7 @@ function Hero() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       // Slow enough at first to see single steps, then faster. Quicker going back.
-      const rate = dir > 0 ? 40 + Math.min(560, world.step * 0.55) : 1100;
+      const rate = dir > 0 ? 40 + Math.min(360, world.step * 0.4) : 900;
       carry += rate * dt;
       const n = Math.floor(carry);
       carry -= n;
@@ -225,6 +227,7 @@ function Hero() {
     };
     const api = {
       play: () => {
+        if (!world) return;
         clearTimeout(timer);
         if (world.step <= 0) dir = 1;
         else if (world.step >= ANT_STEPS) dir = -1;
@@ -233,8 +236,9 @@ function Hero() {
         run();
       },
       pause: () => { on = false; setPlaying(false); clearTimeout(timer); cancelAnimationFrame(raf); },
-      seek: (n) => { api.pause(); dir = n >= world.step ? 1 : -1; goTo(n); },
+      seek: (n) => { if (!world) return; api.pause(); dir = n >= world.step ? 1 : -1; goTo(n); },
       drop: (e) => {
+        if (!world) return;
         const r = canvas.getBoundingClientRect();
         startAt = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
         dir = 1;
@@ -248,7 +252,7 @@ function Hero() {
     const ro = new ResizeObserver(() => world && build(world.step));
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
     // The letters are drawn from the web font, so wait for it (a fallback is fine if it never comes).
-    document.fonts.load('800 expanded 100px Archivo', 'William Seward').catch(() => {}).then(() => {
+    document.fonts.load('800 100px Archivo', 'William Seward').catch(() => {}).then(() => {
       if (gone) return;
       build(0);
       ro.observe(canvas);
@@ -258,100 +262,58 @@ function Hero() {
     return () => { gone = true; clearTimeout(timer); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, []);
 
-  // On scroll the hero fades and drifts at half speed, so the page slides over it.
-  React.useEffect(() => {
-    const el = contentRef.current;
-    if (REDUCED_MOTION) return undefined;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const y = Math.max(0, window.scrollY);
-      const p = Math.min(1, y / (el.offsetHeight * 0.75));
-      el.style.opacity = String(1 - p * p * (3 - 2 * p));
-      el.style.transform = y > 0 ? `translate3d(0, ${(y * 0.5).toFixed(1)}px, 0)` : '';
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
-  }, []);
-
   return (
-    // One screen tall less the nav bar, which comes right after it (see index.html).
-    <section className="hero-screen flex flex-col overflow-hidden bg-pad">
-      <div ref={contentRef} className="flex flex-1 flex-col">
-        <h1 className="sr-only">William Seward</h1>
-        <div className="relative min-h-[300px] flex-1">
-          <div className="mx-auto h-0 max-w-6xl px-4 sm:px-6"><div ref={measureRef} /></div>
-          <canvas ref={canvasRef} onClick={(e) => sim.current.drop(e)} aria-hidden="true"
-            className="absolute inset-0 h-full w-full cursor-crosshair" />
-          <span ref={markerRef} aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 rounded-full border-[3px] border-ink bg-white" />
-        </div>
-
-        <div className="mx-auto grid w-full max-w-6xl items-end gap-x-12 gap-y-5 px-4 pb-7 sm:px-6 md:grid-cols-[1fr_24rem]">
-          <p className="max-w-[34rem] text-pretty text-[15px] leading-relaxed">
-            Langton's Ant walks along my name. Pick any spot to start it somewhere else.
-          </p>
-          <div className="flex items-center gap-4">
-            <button type="button" onClick={() => (playing ? sim.current.pause() : sim.current.play())}
-              className="w-[4.75rem] shrink-0 rounded bg-ink py-2 text-sm font-semibold text-white hover:bg-black">
-              {playing ? 'Pause' : 'Play'}
-            </button>
-            <label className="min-w-0 flex-1 text-sm">
-              <span className="flex justify-between tabular-nums">
-                <span>Steps</span><span ref={countRef}>0</span>
-              </span>
-              <input ref={sliderRef} type="range" min="0" max={ANT_STEPS} defaultValue="0"
-                onInput={(e) => sim.current.seek(Number(e.target.value))}
-                className="mt-1 block w-full cursor-pointer accent-ink" />
-            </label>
-          </div>
-        </div>
+    <div>
+      <div className="relative" style={{ aspectRatio: `${ANT_COLS} / ${ANT_ROWS}` }}>
+        <canvas ref={canvasRef} onClick={(e) => sim.current.drop(e)} aria-hidden="true"
+          className="block h-full w-full cursor-crosshair" />
+        <span ref={markerRef} aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 h-3 w-3 rounded-full border-[3px] border-ink bg-white" />
       </div>
-    </section>
+      <div className="mt-3 flex items-center gap-3">
+        <button type="button" onClick={() => (playing ? sim.current.pause() : sim.current.play())}
+          aria-label={playing ? 'Pause the ant' : 'Play the ant'}
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-ghost hover:bg-mist">
+          <PlayIcon playing={playing} />
+        </button>
+        <input ref={sliderRef} type="range" min="0" max={ANT_STEPS} defaultValue="0" aria-label="Steps the ant has taken"
+          onInput={(e) => sim.current.seek(Number(e.target.value))} className="ant-range min-w-0 flex-1" />
+        <span ref={countRef} className="w-[5.5rem] shrink-0 text-right text-[15px] tabular-nums text-moss">0 steps</span>
+      </div>
+      <p className="mt-3 text-pretty text-[15px] leading-normal text-moss">
+        Langton’s ant turns left on a filled square and right on an empty one, and flips each square as it leaves.
+        Pick any square to start it there.
+      </p>
+    </div>
   );
 }
 
-/* ---------- projects and labs ---------- */
+/* ---------- pieces ---------- */
 
-// Neighbors in a row share this height, which keeps wide frames at the 1.83:1
-// (and narrow ones at the 1.28:1) their images are cropped to.
-const FRAME_HEIGHT = 'md:h-[clamp(222px,27vw,345px)]';
+const BUTTON = 'inline-flex items-center rounded bg-ink px-5 py-2.5 font-semibold text-white hover:bg-black';
+const HEADING = 'text-balance text-3xl font-bold tracking-[-0.02em]';
 
-// A real frame with its title and one or two sentences under it. `sheet` is for
-// a figure from a paper: shown whole, like a page lying on the pad. `alone` is
-// for an item with a row to itself: a wide frame with the text beside it.
-function Work({ item, wide, sheet, alone }) {
-  const src = `/images/home/${item.image}.webp`;
-  const span = wide ? 'md:col-span-7' : 'md:col-span-5';
+// A real frame with its title and a sentence or two under it.
+function Work({ item, large, lazy }) {
   return (
-    <a href={item.href} className={`group ${alone ? 'grid gap-x-8 md:col-span-12 md:grid-cols-12' : `block ${span}`}`}>
-      {sheet ? (
-        <div className={`flex items-center rounded bg-pad p-4 ${FRAME_HEIGHT}`}>
-          <img src={src} alt={item.alt} loading="lazy" className="w-full bg-white" />
-        </div>
-      ) : (
-        <img src={src} alt={item.alt} loading="lazy"
-          className={`w-full rounded object-cover ${wide ? 'aspect-[1.83]' : 'aspect-[1.28]'} md:aspect-auto ${FRAME_HEIGHT} ${alone ? span : ''}`} />
-      )}
-      <div className={`mt-4 ${alone ? 'md:col-span-5 md:mt-0' : ''}`}>
-        <h3 className="wide text-xl font-semibold decoration-2 underline-offset-4 group-hover:underline">{item.title}</h3>
-        <p className="mt-1.5 max-w-[34rem] text-pretty leading-relaxed text-moss">{item.description}</p>
-      </div>
+    <a href={item.href} className="group block">
+      <img src={item.image} alt={item.alt} loading={lazy ? 'lazy' : undefined}
+        className={`aspect-[1.83] w-full rounded-[10px] ${item.figure ? 'border border-ghost bg-white object-contain p-2' : 'object-cover'}`} />
+      <h3 className={`mt-4 font-semibold decoration-2 underline-offset-4 group-hover:underline ${large ? 'text-xl' : 'text-lg'}`}>{item.title}</h3>
+      <p className="mt-1 max-w-[34rem] text-pretty leading-normal text-moss">{item.description}</p>
     </a>
   );
 }
 
 function RepoList({ title, repos }) {
   return (
-    <div className="grid gap-x-8 gap-y-6 md:grid-cols-12">
-      <h3 className="wide font-semibold md:col-span-3">{title}</h3>
-      <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-9">
+    <div>
+      {title && <h3 className="mb-3 text-lg font-semibold">{title}</h3>}
+      <ul className="border-t border-[#E5E7EB]">
         {repos.map(r => (
-          <li key={r.href}>
-            <a href={r.href} {...OUTSIDE} className={TEXT_LINK}>{r.title}</a>
-            <p className="mt-1.5 text-pretty leading-relaxed text-moss">{r.description}</p>
+          <li key={r.href} className="grid gap-x-8 gap-y-1 border-b border-[#E5E7EB] py-4 sm:grid-cols-[15rem_1fr]">
+            <a href={r.href} {...OUTSIDE} className={TEXT_LINK + ' justify-self-start self-start'}>{r.title}</a>
+            <p className="text-pretty leading-normal text-moss">{r.description}</p>
           </li>
         ))}
       </ul>
@@ -359,36 +321,86 @@ function RepoList({ title, repos }) {
   );
 }
 
-// Everything below the nav bar.
-function HomePage() {
+/* ---------- page ---------- */
+
+// Everything above the nav bar: at least one screen tall less the bar.
+function Hero() {
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section id="projects" className="scroll-mt-14 pt-20 sm:pt-28">
-        <SectionTitle>Projects</SectionTitle>
-        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-12">
-          <Work item={PLAYABLE} wide />
-          <Work item={PAPER} sheet />
-          <Work item={EDVANTIA} wide alone />
+    <header className="hero-screen mx-auto flex max-w-6xl flex-col justify-center px-4 pb-10 pt-12 sm:px-6">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,32.5rem)_minmax(0,35rem)] lg:justify-between">
+        <div>
+          <h1 className="text-balance text-[2.1rem] font-bold leading-[1.1] tracking-[-0.02em] [word-spacing:0.04em] sm:text-[2.75rem]">
+            I’m William, a&nbsp;software engineer in&nbsp;quantum computing
+          </h1>
+          <p className="mt-5 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
+            I’m interning at Keysight and finishing an M.S. in computer science at Northeastern.
+            Most of what I build sits where software meets physics.
+          </p>
+          <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#projects" className={BUTTON}>See projects</a>
+            <a href={SITE.about} className={TEXT_LINK}>About me</a>
+          </p>
         </div>
-        <div className="mt-20 grid gap-14">
-          <RepoList title="On GitHub" repos={REPOS} />
+        <div className="ant-name w-full max-w-[35rem]"><AntName /></div>
+      </div>
+
+      <section id="projects" className="mt-12 grid scroll-mt-6 gap-x-8 gap-y-10 md:grid-cols-3">
+        <h2 className="sr-only">Projects</h2>
+        {FEATURED.map(item => <Work key={item.href} item={item} />)}
+      </section>
+    </header>
+  );
+}
+
+// Everything below it.
+function HomePage() {
+  // The browser looks for /#labs before this page has drawn it, so links from
+  // other pages need a second try once the layout has settled.
+  React.useEffect(() => {
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) document.fonts.ready.then(() => setTimeout(() => target.scrollIntoView({ behavior: 'instant' }), 100));
+  }, []);
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="grid gap-x-8 gap-y-8 pt-20 sm:pt-24 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className={HEADING}>More projects</h2>
+          <p className="mt-3 text-lg leading-relaxed text-moss">The code for these is on GitHub.</p>
+        </div>
+        <div className="grid gap-12 lg:col-span-8">
+          <RepoList repos={REPOS} />
           <RepoList title="Early stage" repos={EARLY_REPOS} />
         </div>
       </section>
 
-      <section id="labs" className="scroll-mt-14 pb-28 pt-28 sm:pt-36">
-        <SectionTitle>Labs</SectionTitle>
-        <p className="mt-4 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
+      <section id="labs" className="scroll-mt-14 pt-24 sm:pt-32">
+        <h2 className={HEADING}>Labs</h2>
+        <p className="mt-3 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
           Simulations of things I wanted to understand. They all run in your browser.
         </p>
-        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-12">
-          {HOME_LABS.map((lab, i) => {
-            const alone = i % 2 === 0 && i === HOME_LABS.length - 1;
-            return <Work key={lab.href} item={lab} alone={alone} wide={alone || i % 4 === 0 || i % 4 === 3} />;
-          })}
+        <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-6">
+          {HOME_LABS.map((lab, i) => (
+            <div key={lab.href} className={i < 2 ? 'md:col-span-3' : 'md:col-span-2'}><Work item={lab} large={i < 2} lazy /></div>
+          ))}
         </div>
       </section>
-    </div>
+
+      <section className="grid gap-x-8 gap-y-6 pb-24 pt-24 sm:pb-32 sm:pt-32 lg:grid-cols-12">
+        <h2 className={HEADING + ' lg:col-span-4'}>Background</h2>
+        <div className="lg:col-span-8">
+          <p className="max-w-[38rem] text-pretty text-lg leading-relaxed">
+            Before Keysight, I wrote software at Simply Business, Silicon Labs, and the Baltimore Orioles. My B.S. is in
+            computer science, with a concentration in AI and minors in math and physics.
+          </p>
+          <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={SITE.about} className={BUTTON}>About me</a>
+            <a href={SITE.linkedin} {...OUTSIDE} className={TEXT_LINK}>LinkedIn</a>
+            <a href={SITE.github} {...OUTSIDE} className={TEXT_LINK}>GitHub</a>
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }
 

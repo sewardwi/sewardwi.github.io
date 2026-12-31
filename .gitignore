@@ -7,5 +7,12 @@
 
 # Local scratch / work-in-progress
 __pycache__
+
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Impeccable
+.impeccable
+
+# Others
+PRODUCT.md
