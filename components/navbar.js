@@ -43,12 +43,15 @@
   ];
 
   const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap';
-  const FONT_STACK = "'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-  const MONO_STACK = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+  // A page can set --site-font / --site-mono to bring the nav and footer into its
+  // own typeface (the home page does); everywhere else they stay in Geist.
+  const FONT_STACK = "var(--site-font, 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif)";
+  const MONO_STACK = "var(--site-mono, 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace)";
 
   // The nav uses Geist on every page so the chrome looks identical everywhere,
   // even on visualization pages that keep the default system font.
   function ensureFont() {
+    if (getComputedStyle(document.documentElement).getPropertyValue('--site-font')) return;
     const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
     if (links.some(l => l.href.includes('family=Geist'))) return;
     for (const [rel, href, cross] of [

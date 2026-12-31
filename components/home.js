@@ -1,495 +1,390 @@
 /*
- * Home page. Edit HOME_PROJECTS / HOME_LABS below to change what's shown.
- * Uses building blocks from components/ui.js.
+ * Home page. Edit PROJECTS_* / HOME_LABS below to change what's shown.
+ * The pictures are real frames from the labs and a figure from the paper, in
+ * /images/home/. Colors and type are set in index.html.
  */
 
-const HOME_PROJECTS = [
-  {
-    title: 'AI Anti-Aircraft Turret',
-    href: '/anti-aircraft/',
-    category: 'Machine learning',
-    description:
-      'A browser flight game where an ML-driven turret has to lead its shots. A learned trajectory ' +
-      'predictor forecasts your path, and a CNN can track the plane straight from the rendered pixels.',
-    tags: ['PyTorch', 'ONNX Runtime Web', 'Computer vision', 'Canvas'],
-    cta: 'Play the demo',
-    featured: true,
-  },
-  {
-    title: 'QEC RL Comparison',
-    href: '/qec-rl-comparison/',
-    category: 'Quantum × RL',
-    description: 'Reinforcement learning approaches to quantum error correction, comparing agent architectures and decoding strategies.',
-    tags: ['Reinforcement learning', 'Error correction', 'Paper'],
-    cta: 'Read the paper',
-  },
-  {
-    title: 'BB Neural Decoder',
-    href: 'https://github.com/sewardwi/bb-neural-decoder',
-    category: 'Quantum',
-    description: 'A neural network decoder for bivariate bicycle codes, a family of high-rate quantum LDPC codes.',
-    tags: ['qLDPC codes', 'Neural decoding'],
-  },
-  {
-    title: 'Wave Field Diffusion',
-    href: 'https://github.com/sewardwi/wave-field-diffusion',
-    category: 'Generative AI',
-    description: 'A diffusion model built on wave field dynamics.',
-    tags: ['Diffusion models', 'Generative AI'],
-  },
-  {
-    title: 'Hardwired QEC Decoder',
-    href: 'https://github.com/sewardwi/hardwired-qec-decoder',
-    category: 'Quantum × hardware',
-    description:
-      'A small neural-network decoder for the surface code, compiled into fixed-function FPGA logic ' +
-      'with its weights built in. The goal: PyMatching-level accuracy in tens of nanoseconds.',
-    tags: ['Surface code', 'FPGA', 'Quantization'],
-    status: 'Early stage',
-  },
-  {
-    title: 'Reweave',
-    href: 'https://github.com/sewardwi/reweave',
-    category: 'Developer tools',
-    description:
-      'A codebase-health platform for the AI era. It detects semantically duplicated logic and ' +
-      'architectural drift in AI-written code, and aims to fix them with test-verified consolidation PRs.',
-    tags: ['Static analysis', 'tree-sitter', 'LLMs'],
-    status: 'Early stage',
-  },
-  {
-    title: 'Sightline',
-    href: 'https://github.com/sewardwi/sightline-football',
-    category: 'Sports analytics',
-    description:
-      "Measures how much of a foul a referee could actually see, tracing sight lines from the official's " +
-      'eye to the contact zone and scoring how much other players block, frame by frame.',
-    tags: ['Football', 'Tracking data', 'Ray casting'],
-    status: 'Early stage',
-  },
-  {
-    title: 'Simulated Launch Vehicle Flight Stack',
-    href: 'https://github.com/sewardwi/simulated-launch-vehicle-flight-stack',
-    category: 'Aerospace',
-    description: 'An end-to-end flight software stack: launch simulator, flight state machine, telemetry protocol, and ground station.',
-    tags: ['Flight software', 'State machines', 'Telemetry'],
-    status: 'Early stage',
-  },
-  // Deployments (hidden for now):
-  // { title: 'Edvantia', href: 'https://www.edvantia.io/', category: 'Deployment',
-  //   description: 'Financial asset analysis powered by a RAG agent.', tags: ['RAG', 'LLM agents'] },
-];
-
-const HOME_LABS = [
-  {
-    title: 'Quantum Computing', href: '/quantum/', accent: 'indigo', art: BlochArt, meta: '3 collections',
-    description: 'Qubits on the Bloch sphere, variational quantum chemistry, and reshaping the arrow of time with feedback.',
-  },
-  {
-    title: 'Rocketry', href: '/rocketry/', accent: 'orange', art: OrbitArt, meta: '2 mission sims',
-    description: 'Full-mission simulations of Artemis II and a Starship lunar landing, from liftoff to the Moon.',
-  },
-  {
-    title: 'Diffusion Models', href: '/diffusion/', accent: 'fuchsia', art: DiffusionArt, meta: '3 visualizations',
-    description: 'How generative models learn to reverse a gradual noising process, with score fields and noise schedules.',
-  },
-  {
-    title: 'Disc Golf Physics', href: '/disc-golf/', accent: 'sky', art: DiscArt, meta: '3 visualizations',
-    description: 'The aerodynamics and flight mechanics of a spinning disc, from turn and fade to the perfect straight throw.',
-  },
-  {
-    title: 'Biefeld-Brown Effect', href: '/biefeld-brown/', accent: 'amber', art: FieldArt, meta: '3 visualizations',
-    description: 'Thrust with no moving parts: corona discharge, ionic wind, and the electric field of an asymmetric capacitor.',
-  },
-  {
-    title: "Langton's Ant", href: '/langtons-ant/', accent: 'emerald', art: AntArt, meta: 'Cellular automaton',
-    description: 'Two simple rules (turn right on white, left on black) and an ant that builds surprisingly complex structure.',
-  },
-];
-
-const smoothstep = (e0, e1, x) => {
-  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
-  return t * t * (3 - 2 * t);
+const PLAYABLE = {
+  title: 'AI Anti-Aircraft Turret',
+  href: '/anti-aircraft/',
+  image: 'turret', alt: 'The turret firing a curved line of shots toward the plane’s predicted position.',
+  description:
+    'You fly the plane, and the turret has to lead its shots to hit you. A model trained on flight paths ' +
+    'predicts where you’ll be, and a CNN can track you from the rendered pixels alone.',
 };
 
-/* ---------- hero background: a live ripple tank ---------- */
+const PAPER = {
+  title: 'QEC RL Comparison',
+  href: '/qec-rl-comparison/',
+  image: 'qec-paper', alt: 'Heatmaps from the paper: DQN and PPO logical error rates when trained on one kind of noise and tested on another.',
+  description:
+    'A paper on decoding the surface code with reinforcement learning. Standard matching beats the DQN and PPO agents ' +
+    'by one to two orders of magnitude on depolarizing noise, but the gap all but closes when the noise is correlated.',
+};
 
-// Two drifting point sources interfere on a dot lattice; the cursor adds a third.
-// Optional getHole() returns the on-screen box of content to keep clear plus a
-// 0–1 strength; the field leaves a soft oval gap around that box.
-function WaveField({ getHole }) {
-  const ref = React.useRef(null);
-  const getHoleRef = React.useRef(getHole);
-  getHoleRef.current = getHole;
+const REPOS = [
+  {
+    title: 'BB Neural Decoder', href: 'https://github.com/sewardwi/bb-neural-decoder',
+    description: 'A neural network decoder for bivariate bicycle codes, a family of high-rate quantum LDPC codes.',
+  },
+  {
+    title: 'Wave Field Diffusion', href: 'https://github.com/sewardwi/wave-field-diffusion',
+    description: 'A diffusion model built on wave field dynamics.',
+  },
+];
 
-  React.useEffect(() => {
-    const canvas = ref.current;
-    const host = canvas.parentElement;
-    const ctx = canvas.getContext('2d');
-    const GAP = 16, K = 0.06, OMEGA = 2.2, TAU = Math.PI * 2;
-    const start = performance.now();
-    const pointer = { x: 0, y: 0, s: 0, target: 0 };
-    let w = 0, h = 0, raf = 0, running = false;
+const EARLY_REPOS = [
+  {
+    title: 'Hardwired QEC Decoder', href: 'https://github.com/sewardwi/hardwired-qec-decoder',
+    description:
+      'A small neural decoder for the surface code, compiled into fixed FPGA logic with its weights built in. ' +
+      'The goal is PyMatching-level accuracy in tens of nanoseconds.',
+  },
+  {
+    title: 'Reweave', href: 'https://github.com/sewardwi/reweave',
+    description:
+      'Finds duplicated logic and architectural drift in AI-written code. It aims to fix them with ' +
+      'pull requests that are checked against the tests.',
+  },
+  {
+    title: 'Sightline', href: 'https://github.com/sewardwi/sightline-football',
+    description:
+      'Measures how much of a foul the referee could actually see, by tracing sight lines from the official’s ' +
+      'eye to the contact and scoring how much other players block.',
+  },
+  {
+    title: 'Launch Vehicle Flight Stack', href: 'https://github.com/sewardwi/simulated-launch-vehicle-flight-stack',
+    description: 'An end-to-end flight software stack: launch simulator, flight state machine, telemetry protocol, and ground station.',
+  },
+  // Deployments (hidden for now):
+  // { title: 'Edvantia', href: 'https://www.edvantia.io/',
+  //   description: 'Financial asset analysis powered by a RAG agent.' },
+];
 
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      const sources = [
-        { x: w * (0.14 + 0.04 * Math.sin(t * 0.21)), y: h * (0.32 + 0.1 * Math.cos(t * 0.17)), a: 1 },
-        { x: w * (0.86 + 0.04 * Math.cos(t * 0.13)), y: h * (0.7 + 0.08 * Math.sin(t * 0.19)), a: 1 },
-      ];
-      if (pointer.s > 0.01) sources.push({ x: pointer.x, y: pointer.y, a: 1.6 * pointer.s });
+// Shown in rows of two, alternating wide–narrow and narrow–wide.
+const HOME_LABS = [
+  {
+    title: 'Rocketry', href: '/rocketry/', image: 'rocketry',
+    alt: 'Starship standing on the Moon after landing, with Earth in the sky.',
+    description: 'Artemis II around the Moon and Starship down to its surface, simulated from liftoff.',
+  },
+  {
+    title: 'Quantum Computing', href: '/quantum/', image: 'quantum',
+    alt: 'A curved energy surface over two circuit parameters, with a marker near its top.',
+    description: 'Qubits on the Bloch sphere, variational chemistry, and reshaping the arrow of time with feedback.',
+  },
+  {
+    title: 'Diffusion Models', href: '/diffusion/', image: 'diffusion',
+    alt: 'A field of arrows pointing toward three bright clusters.',
+    description: 'How a model learns to turn noise back into data, one small step at a time.',
+  },
+  {
+    title: 'Disc Golf Physics', href: '/disc-golf/', image: 'disc-golf',
+    alt: 'Nine disc flight paths leaving together and landing apart.',
+    description: 'Why a disc turns and then fades, and how a few degrees at release ruin a straight throw.',
+  },
+  {
+    title: 'Biefeld-Brown Effect', href: '/biefeld-brown/', image: 'biefeld-brown',
+    alt: 'Field lines and ion paths spreading from a charged wire above a grounded plate.',
+    description: 'Thrust with no moving parts, from ions dragging the air along with them.',
+  },
+  {
+    title: 'Langton’s Ant', href: '/langtons-ant/', image: 'langtons-ant',
+    alt: 'A chaotic patch of black and white cells with a regular diagonal track leaving it.',
+    description: 'The same ant as above, on an empty grid. After about 10,000 steps of chaos it starts building a road.',
+  },
+];
 
-      // Clear zone: a pill hugging the content box (plus a margin), with a soft
-      // edge. It fills back in as the content fades out on scroll.
-      let hole = null;
-      const box = getHoleRef.current ? getHoleRef.current() : null;
-      if (box && box.strength > 0.01 && box.width > 0) {
-        const cr = canvas.getBoundingClientRect();
-        const hx = box.width / 2 + 28, hy = box.height / 2 + 28;
-        hole = {
-          cx: box.left - cr.left + box.width / 2,
-          cy: box.top - cr.top + box.height / 2,
-          hx, hy, r: Math.min(hx, hy),
-          s: box.strength,
-        };
-      }
+/* ---------- hero: Langton's ant, walking over the name ---------- */
 
-      for (let y = GAP / 2; y < h; y += GAP) {
-        const fadeY = smoothstep(0, 0.14, y / h) * smoothstep(0, 0.14, 1 - y / h);
-        for (let x = GAP / 2; x < w; x += GAP) {
-          let m = fadeY;
-          if (hole) {
-            // Signed distance to the pill: negative inside, 0 on its edge.
-            const qx = Math.abs(x - hole.cx) - (hole.hx - hole.r);
-            const qy = Math.abs(y - hole.cy) - (hole.hy - hole.r);
-            const ox = Math.max(qx, 0), oy = Math.max(qy, 0);
-            const d = Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx, qy), 0) - hole.r;
-            m *= 1 - hole.s * (1 - smoothstep(0, 56, d));
-          }
-          // The cursor still reveals the field locally, even inside the oval.
-          if (pointer.s > 0.01) {
-            const dx = x - pointer.x, dy = y - pointer.y;
-            m = Math.max(m, pointer.s * 0.5 * Math.exp(-(dx * dx + dy * dy) / 45000));
-          }
-          if (m < 0.02) continue;
+const ANT_STEPS = 12000;
+const ANT_COLORS = { ink: '#0B3B2A', ghost: '#9DBF98', ant: '#F0431E' };
+const DIR_X = [0, 1, 0, -1], DIR_Y = [-1, 0, 1, 0]; // up, right, down, left
 
-          // Superpose the sources, normalised by the local amplitude so crests
-          // reach full contrast everywhere (not just near a source).
-          let v = 0, amp = 0;
-          for (const s of sources) {
-            const dx = x - s.x, dy = y - s.y;
-            const r = Math.sqrt(dx * dx + dy * dy);
-            const a = s.a / (1 + r * 0.004);
-            v += a * Math.sin(r * K - t * OMEGA);
-            amp += a;
-          }
-          const n = v / amp;            // −1 … 1
-          const c = ((n + 1) / 2) ** 3; // sharpen the crests
-          // zinc-300 at troughs → indigo-500 at crests
-          const R = Math.round(212 - 113 * c), G = Math.round(212 - 110 * c), B = Math.round(216 + 25 * c);
-          ctx.fillStyle = `rgba(${R},${G},${B},${((0.1 + 0.85 * c) * m).toFixed(3)})`;
-          ctx.beginPath();
-          // Dots ride the wave: displaced by its height, sized by its crest.
-          ctx.arc(x, y - n * 3.5 * m, 0.7 + 1.9 * c, 0, TAU);
-          ctx.fill();
-        }
-      }
-    }
+// The name drawn as cells: 1 where a letter covers at least half the cell.
+function rasterizeName(cols, rows, left, width) {
+  const c = document.createElement('canvas');
+  c.width = cols;
+  c.height = rows;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  const lines = ['William', 'Seward'];
+  const font = (px) => `800 expanded ${px}px Archivo, sans-serif`;
+  g.font = font(100);
+  const widest = Math.max(...lines.map(l => g.measureText(l).width));
+  // As large as fits the width, or the height (two lines take about 1.62em).
+  const size = Math.min((width / widest) * 100, (rows * 0.9) / 1.62);
+  g.font = font(size);
+  const top = (rows - size * 1.55) / 2;
+  lines.forEach((l, i) => {
+    const inset = g.measureText(l).actualBoundingBoxLeft; // line up the ink, not the side bearing
+    g.fillText(l, left + inset, top + size * (0.74 + i * 0.8));
+  });
+  const { data } = g.getImageData(0, 0, cols, rows);
+  return Uint8Array.from({ length: cols * rows }, (_, i) => (data[i * 4 + 3] > 127 ? 1 : 0));
+}
 
-    function frame(now) {
-      pointer.s += (pointer.target - pointer.s) * 0.05;
-      draw((now - start) / 1000);
-      raf = requestAnimationFrame(frame);
-    }
-    const play = () => {
-      if (running || REDUCED_MOTION) return;
-      running = true;
-      raf = requestAnimationFrame(frame);
-    };
-    const stop = () => { running = false; cancelAnimationFrame(raf); };
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width;
-      h = rect.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!running) draw(4);
-      // With reduced motion there is only this static frame: redraw it once the
-      // web font has loaded, since the name's width (and so the oval) changes.
-      if (REDUCED_MOTION && document.fonts) document.fonts.ready.then(() => { if (!running) draw(4); });
-    }
-
-    const onMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.target = 1;
-    };
-    const onLeave = () => { pointer.target = 0; };
-
-    const ro = new ResizeObserver(resize);
-    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : stop()));
-    ro.observe(canvas);
-    io.observe(canvas);
-    if (!REDUCED_MOTION) {
-      host.addEventListener('pointermove', onMove);
-      host.addEventListener('pointerleave', onLeave);
-    }
-    return () => {
-      stop();
-      ro.disconnect();
-      io.disconnect();
-      host.removeEventListener('pointermove', onMove);
-      host.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-
-  return <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />;
+// The ant's world. Every step can be undone exactly, so any step count can be
+// reached from any other by walking forward or backward.
+function createAntWorld(name, cols, rows, start) {
+  const grid = name.slice();
+  const w = { grid, name, cols, rows, start, x: start.x, y: start.y, dir: 0, step: 0 };
+  w.forward = () => {
+    const i = w.y * cols + w.x;
+    w.dir = (w.dir + (grid[i] ? 3 : 1)) % 4; // filled: turn left, empty: turn right
+    grid[i] ^= 1;
+    w.x = (w.x + DIR_X[w.dir] + cols) % cols;
+    w.y = (w.y + DIR_Y[w.dir] + rows) % rows;
+    w.step++;
+    return i;
+  };
+  w.back = () => {
+    w.x = (w.x - DIR_X[w.dir] + cols) % cols;
+    w.y = (w.y - DIR_Y[w.dir] + rows) % rows;
+    const i = w.y * cols + w.x;
+    grid[i] ^= 1;
+    w.dir = (w.dir + (grid[i] ? 1 : 3)) % 4;
+    w.step--;
+    return i;
+  };
+  return w;
 }
 
 function Hero() {
-  const delay = (ms) => ({ animationDelay: `${ms}ms` });
+  const [playing, setPlaying] = React.useState(false);
   const contentRef = React.useRef(null);
-  const blockRef = React.useRef(null); // the name + buttons: the field keeps an oval clear around it
-  const fadeRef = React.useRef(1);     // current opacity of the hero content (1 → 0 on scroll)
+  const canvasRef = React.useRef(null);
+  const measureRef = React.useRef(null); // the page column: the name lines up with it
+  const markerRef = React.useRef(null);
+  const sliderRef = React.useRef(null);
+  const countRef = React.useRef(null);
+  const sim = React.useRef(null);        // imperative handle used by the controls below
 
-  const getHole = React.useCallback(() => {
-    const el = blockRef.current;
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return { left: r.left, top: r.top, width: r.width, height: r.height, strength: fadeRef.current };
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    let world = null, cell = 5, dpr = 1, raf = 0, last = 0, carry = 0, dir = 1, visible = true, on = false, startAt = null, timer = 0;
+
+    const paint = (i) => {
+      const filled = world.grid[i], letter = world.name[i];
+      const px = (i % world.cols) * cell, py = Math.floor(i / world.cols) * cell;
+      if (!filled && !letter) { ctx.clearRect(px, py, cell, cell); return; }
+      ctx.fillStyle = filled ? (letter ? ANT_COLORS.ink : ANT_COLORS.ant) : ANT_COLORS.ghost;
+      ctx.fillRect(px, py, cell, cell);
+    };
+    const sync = () => {
+      const u = cell / dpr;
+      markerRef.current.style.transform = `translate(${(world.x + 0.5) * u}px, ${(world.y + 0.5) * u}px) translate(-50%, -50%)`;
+      sliderRef.current.value = world.step;
+      countRef.current.textContent = world.step.toLocaleString('en-US');
+    };
+    const goTo = (n) => {
+      while (world.step < n) paint(world.forward());
+      while (world.step > n) paint(world.back());
+      sync();
+    };
+
+    const build = (keepStep) => {
+      const box = canvas.getBoundingClientRect();
+      const width = canvas.offsetWidth, height = canvas.offsetHeight;
+      if (!width || !height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cell = Math.round(Math.max(3, Math.min(6, width / 230)) * dpr); // whole device pixels, so edges stay crisp
+      const cols = Math.ceil((width * dpr) / cell), rows = Math.floor((height * dpr) / cell);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const col = measureRef.current.getBoundingClientRect();
+      const toCells = (px) => (px * dpr) / cell;
+      const name = rasterizeName(cols, rows, Math.round(toCells(col.left - box.left)), toCells(col.width));
+      const start = startAt
+        ? { x: Math.min(cols - 1, Math.floor(startAt.x * cols)), y: Math.min(rows - 1, Math.floor(startAt.y * rows)) }
+        : { x: Math.floor(toCells(col.left - box.left + col.width * 0.5)), y: Math.floor(rows * 0.5) };
+      world = createAntWorld(name, cols, rows, start);
+      for (let i = 0; i < name.length; i++) if (name[i]) paint(i);
+      goTo(keepStep);
+    };
+
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      // Slow enough at first to see single steps, then faster. Quicker going back.
+      const rate = dir > 0 ? 40 + Math.min(560, world.step * 0.55) : 1100;
+      carry += rate * dt;
+      const n = Math.floor(carry);
+      carry -= n;
+      goTo(Math.max(0, Math.min(ANT_STEPS, world.step + dir * n)));
+      if (dir < 0 && world.step <= 0) { api.pause(); return; } // the name is whole again: stop
+      if (world.step >= ANT_STEPS) dir = -1;
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => {
+      cancelAnimationFrame(raf);
+      if (on && visible && world) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    };
+    const api = {
+      play: () => {
+        clearTimeout(timer);
+        if (world.step <= 0) dir = 1;
+        else if (world.step >= ANT_STEPS) dir = -1;
+        on = true;
+        setPlaying(true);
+        run();
+      },
+      pause: () => { on = false; setPlaying(false); clearTimeout(timer); cancelAnimationFrame(raf); },
+      seek: (n) => { api.pause(); dir = n >= world.step ? 1 : -1; goTo(n); },
+      drop: (e) => {
+        const r = canvas.getBoundingClientRect();
+        startAt = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+        dir = 1;
+        build(0);
+        api.play();
+      },
+    };
+    sim.current = api;
+
+    let gone = false;
+    const ro = new ResizeObserver(() => world && build(world.step));
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
+    // The letters are drawn from the web font, so wait for it (a fallback is fine if it never comes).
+    document.fonts.load('800 expanded 100px Archivo', 'William Seward').catch(() => {}).then(() => {
+      if (gone) return;
+      build(0);
+      ro.observe(canvas);
+      io.observe(canvas);
+      if (!REDUCED_MOTION) timer = setTimeout(api.play, 1200); // let the name be read first
+    });
+    return () => { gone = true; clearTimeout(timer); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, []);
 
-  // As the page scrolls, the name and buttons fade out and drift up at half
-  // speed, so the nav bar (and everything below) slides up past them.
+  // On scroll the hero fades and drifts at half speed, so the page slides over it.
   React.useEffect(() => {
     const el = contentRef.current;
-    if (!el || REDUCED_MOTION) return undefined;
+    if (REDUCED_MOTION) return undefined;
     let raf = 0;
     const update = () => {
       raf = 0;
       const y = Math.max(0, window.scrollY);
-      const faded = smoothstep(0, el.offsetHeight * 0.6, y); // gone after ~60% of the area
-      fadeRef.current = 1 - faded;
-      el.style.opacity = String(1 - faded);
+      const p = Math.min(1, y / (el.offsetHeight * 0.75));
+      el.style.opacity = String(1 - p * p * (3 - 2 * p));
       el.style.transform = y > 0 ? `translate3d(0, ${(y * 0.5).toFixed(1)}px, 0)` : '';
-      el.style.pointerEvents = faded > 0.95 ? 'none' : '';
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(raf);
-    };
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   return (
-    // One screen tall less the nav bar, which comes right after it (see
-    // index.html): on load the bar sits on the bottom edge of the screen.
-    <section className="hero-screen relative flex flex-col overflow-hidden border-b border-zinc-900/[0.06] bg-white">
-      <WaveField getHole={getHole} />
-      <div ref={contentRef}
-        className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-20">
-        <div ref={blockRef} className="flex flex-col items-center self-center text-center">
-          <h1 className="rise text-5xl font-semibold tracking-[-0.045em] text-zinc-900 sm:text-7xl">
-            William Seward
-          </h1>
-          <div className="rise mt-10 flex flex-wrap items-center justify-center gap-3" style={delay(180)}>
-            <a href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-700">
-              View projects
-              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a href="#labs"
-              className="inline-flex items-center rounded-full border border-zinc-900/10 bg-white/80 px-5 py-2.5 text-sm font-medium text-zinc-900 backdrop-blur transition hover:border-zinc-900/25 hover:bg-white">
-              Explore the labs
-            </a>
-            <a href={SITE.github} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-2.5 text-sm font-medium text-zinc-600 transition hover:text-zinc-900">
-              <SITE.GitHubIcon className="h-4 w-4" /> GitHub
-            </a>
+    // One screen tall less the nav bar, which comes right after it (see index.html).
+    <section className="hero-screen flex flex-col overflow-hidden bg-pad">
+      <div ref={contentRef} className="flex flex-1 flex-col">
+        <h1 className="sr-only">William Seward</h1>
+        <div className="relative min-h-[300px] flex-1">
+          <div className="mx-auto h-0 max-w-6xl px-4 sm:px-6"><div ref={measureRef} /></div>
+          <canvas ref={canvasRef} onClick={(e) => sim.current.drop(e)} aria-hidden="true"
+            className="absolute inset-0 h-full w-full cursor-crosshair" />
+          <span ref={markerRef} aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 rounded-full border-[3px] border-ink bg-white" />
+        </div>
+
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-x-12 gap-y-5 px-4 pb-7 sm:px-6 md:grid-cols-[1fr_24rem]">
+          <p className="max-w-[34rem] text-pretty text-[15px] leading-relaxed">
+            An ant is walking over my name, flipping every square it lands on. Its rules work backwards
+            too, so it can undo the whole mess. Pick any spot to start it somewhere else.
+          </p>
+          <div className="flex items-center gap-4">
+            <button type="button" onClick={() => (playing ? sim.current.pause() : sim.current.play())}
+              className="w-[4.75rem] shrink-0 rounded bg-ink py-2 text-sm font-semibold text-white hover:bg-black">
+              {playing ? 'Pause' : 'Play'}
+            </button>
+            <label className="min-w-0 flex-1 text-sm">
+              <span className="flex justify-between tabular-nums">
+                <span>Steps</span><span ref={countRef}>0</span>
+              </span>
+              <input ref={sliderRef} type="range" min="0" max={ANT_STEPS} defaultValue="0"
+                onInput={(e) => sim.current.seek(Number(e.target.value))}
+                className="mt-1 block w-full cursor-pointer accent-ink" />
+            </label>
           </div>
         </div>
-        <p className="absolute bottom-8 right-4 hidden rounded-md border border-zinc-900/[0.06] bg-white px-2.5 py-1.5 text-right font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-zinc-400 sm:right-6 lg:block">
-          {REDUCED_MOTION ? 'Fig. 1 · Two-source interference' : (
-            <>
-              Fig. 1 · Two-source interference, live<br />
-              <span className="text-zinc-300">Move your cursor to add a third</span>
-            </>
-          )}
-        </p>
       </div>
     </section>
   );
 }
 
-/* ---------- projects ---------- */
+/* ---------- projects and labs ---------- */
 
-// A freeze-frame of the turret game, using its real overlay language:
-// pink ✕ = predicted intercept, dashed pink = learned path, green ring = vision estimate.
-function TurretArt() {
-  const grid = [];
-  for (let x = 20; x < 400; x += 20) grid.push(<path key={`x${x}`} d={`M${x} 0V260`} />);
-  for (let y = 20; y < 260; y += 20) grid.push(<path key={`y${y}`} d={`M0 ${y}H400`} />);
-  const mono = { fontFamily: "'Geist Mono', ui-monospace, monospace", fontSize: 9, letterSpacing: '0.08em' };
+const outside = { target: '_blank', rel: 'noopener noreferrer' };
+
+// Neighbors in a row share this height, which keeps wide frames at the 1.83:1
+// (and narrow ones at the 1.28:1) their images are cropped to.
+const FRAME_HEIGHT = 'md:h-[clamp(222px,27vw,345px)]';
+
+// A real frame with its title and one or two sentences under it. `sheet` is for
+// a figure from a paper: shown whole, like a page lying on the pad.
+function Work({ item, wide, sheet }) {
+  const src = `/images/home/${item.image}.webp`;
   return (
-    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="400" height="260" fill="#0b1220" />
-      <g stroke="rgba(148,163,184,0.07)" strokeWidth="1">{grid}</g>
-      <path d="M0 232H400" stroke="rgba(148,163,184,0.25)" />
-
-      <path d="M24 176C64 160 110 104 150 80" stroke="rgba(226,232,240,0.3)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <path d="M150 80C190 62 240 58 282 70" stroke="#ec4899" strokeWidth="1.5" strokeDasharray="5 5" fill="none" className="march" />
-
-      <g stroke="#fde68a" strokeWidth="1" opacity="0.8">
-        <path d="M208.3 195.3L249.3 64" strokeDasharray="1 9" />
-      </g>
-      {[[217.8, 164.7], [228.1, 131.3], [238.5, 97.9]].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="2" fill="#fde68a" />
-      ))}
-
-      <g stroke="#ec4899" strokeWidth="2" strokeLinecap="round">
-        <path d="M244.3 59L254.3 69M254.3 59L244.3 69" />
-      </g>
-      <text x="249.3" y="50" textAnchor="middle" fill="#f472b6" style={mono}>INTERCEPT</text>
-
-      <circle cx="152.5" cy="82" r="12" stroke="#22c55e" strokeWidth="1.5" fill="none" className="soft-pulse" />
-      <path d="M0 -5L13 0L0 5L3 0Z" fill="#e2e8f0" transform="translate(146 82) rotate(-24)" />
-
-      <path d="M182 232A18 18 0 0 1 218 232Z" fill="#1e293b" stroke="#334155" />
-      <path d="M200 222L208.3 195.3" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-const linkProps = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
-const cardHover = 'transition duration-300 hover:-translate-y-0.5 hover:border-zinc-900/[0.14] hover:shadow-[0_16px_40px_-16px_rgba(24,24,27,0.18)]';
-
-function FeaturedProject({ project: p }) {
-  return (
-    <a href={p.href} {...linkProps(p.href)}
-      className={`group grid overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-white md:col-span-2 md:grid-cols-[1fr_1.15fr] lg:col-span-3 ${cardHover}`}>
-      <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-        <div className="flex items-center gap-3">
-          <span className="rounded-full bg-zinc-900 px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-white">Featured</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{p.category}</span>
+    <a href={item.href} className={`group block ${wide ? 'md:col-span-7' : 'md:col-span-5'}`}>
+      {sheet ? (
+        <div className={`flex items-center rounded bg-pad p-4 ${FRAME_HEIGHT}`}>
+          <img src={src} alt={item.alt} loading="lazy" className="w-full bg-white" />
         </div>
-        <h3 className="mt-6 text-2xl font-semibold tracking-[-0.02em] text-zinc-900 sm:text-3xl">{p.title}</h3>
-        <p className="mt-3 leading-relaxed text-zinc-600">{p.description}</p>
-        <ul className="mt-6 flex flex-wrap gap-1.5">{p.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}</ul>
-        <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-zinc-900 md:mt-auto md:pt-8">
-          {p.cta}
-          <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </span>
-      </div>
-      <div className="relative order-first min-h-[240px] border-b border-zinc-900/[0.08] md:order-none md:min-h-[360px] md:border-b-0 md:border-l">
-        <TurretArt />
-        {/* HUD lives outside the SVG so the slice-cropping can never cut it off. */}
-        <div className="pointer-events-none absolute left-4 top-4 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.08em] text-slate-500 sm:left-5 sm:top-5">
-          <p>Predictor <span className="text-slate-300">Learned</span></p>
-          <p>Perception <span className="text-slate-300">Vision</span></p>
-        </div>
-      </div>
+      ) : (
+        <img src={src} alt={item.alt} loading="lazy"
+          className={`w-full rounded object-cover ${wide ? 'aspect-[1.83]' : 'aspect-[1.28]'} md:aspect-auto ${FRAME_HEIGHT}`} />
+      )}
+      <h3 className="wide mt-4 text-xl font-semibold decoration-2 underline-offset-4 group-hover:underline">{item.title}</h3>
+      <p className="mt-1.5 max-w-[34rem] text-pretty leading-relaxed text-moss">{item.description}</p>
     </a>
   );
 }
 
-// A card that would sit alone on the grid's last row spans the whole row
-// instead (2 columns at md, 3 at lg), so the grid never ends on an orphan.
-function fillRowSpan(i, n) {
-  if (i !== n - 1) return '';
-  const md = n % 2 === 1 ? 'md:col-span-2' : '';
-  const lg = n % 3 === 1 ? 'lg:col-span-3' : md ? 'lg:col-span-1' : '';
-  return `${md} ${lg}`.trim();
-}
-
-function ProjectCard({ project: p, className = '' }) {
-  const external = p.href.startsWith('http');
-  const Icon = external ? ArrowUpRightIcon : ArrowRightIcon;
+function RepoList({ title, repos }) {
   return (
-    <a href={p.href} {...linkProps(p.href)}
-      className={`group flex flex-col rounded-2xl border border-zinc-900/[0.08] bg-white p-6 sm:p-7 ${cardHover} ${className}`}>
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{p.category}</span>
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 transition-colors group-hover:text-zinc-900">
-          {p.cta || (external ? 'GitHub' : 'Open')}
-          <Icon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-px" />
-        </span>
-      </div>
-      <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <h3 className="text-lg font-semibold tracking-tight text-zinc-900">{p.title}</h3>
-        {p.status && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-            {p.status}
-          </span>
-        )}
-      </div>
-      <p className="mt-2 max-w-3xl flex-1 text-sm leading-relaxed text-zinc-600">{p.description}</p>
-      <ul className="mt-6 flex flex-wrap gap-1.5">{p.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}</ul>
-    </a>
+    <div className="grid gap-x-8 gap-y-6 md:grid-cols-12">
+      <h3 className="wide font-semibold md:col-span-3">{title}</h3>
+      <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-9">
+        {repos.map(r => (
+          <li key={r.href}>
+            <a href={r.href} {...outside} className="font-semibold underline decoration-ghost decoration-2 underline-offset-4 hover:decoration-ink">{r.title}</a>
+            <p className="mt-1.5 text-pretty leading-relaxed text-moss">{r.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-/* ---------- labs ---------- */
-
-function LabCard({ lab }) {
-  const Art = lab.art;
-  return (
-    <a href={lab.href}
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-white ${cardHover}`}>
-      <ArtFrame className="h-44 border-b border-zinc-900/[0.06] px-10 py-6">
-        <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-          <Art accent={lab.accent} />
-        </div>
-      </ArtFrame>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="font-semibold tracking-tight text-zinc-900">{lab.title}</h3>
-          <ArrowRightIcon className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-zinc-900" />
-        </div>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600">{lab.description}</p>
-        <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
-          <span className={`h-1.5 w-1.5 rounded-full ${ACCENTS[lab.accent].dot}`} />
-          {lab.meta}
-        </p>
-      </div>
-    </a>
-  );
+function SectionTitle({ children }) {
+  return <h2 className="wide text-4xl font-extrabold tracking-[-0.02em] sm:text-6xl">{children}</h2>;
 }
-
-/* ---------- page ---------- */
 
 // Everything below the nav bar.
 function HomePage() {
-  const [featured, ...rest] = HOME_PROJECTS;
   return (
-    <>
-      <section id="projects" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-20 sm:px-6 sm:py-28">
-        <SectionHeading index="01" label="Selected work" title="Projects"
-          description="Research and engineering, from neural decoders for quantum codes to developer tools and sports analytics." />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <FeaturedProject project={featured} />
-          {rest.map((p, i) => <ProjectCard key={p.title} project={p} className={fillRowSpan(i, rest.length)} />)}
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section id="projects" className="scroll-mt-14 pt-20 sm:pt-28">
+        <SectionTitle>Projects</SectionTitle>
+        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-12">
+          <Work item={PLAYABLE} wide />
+          <Work item={PAPER} sheet />
+        </div>
+        <div className="mt-20 grid gap-14">
+          <RepoList title="On GitHub" repos={REPOS} />
+          <RepoList title="Early stage" repos={EARLY_REPOS} />
         </div>
       </section>
 
-      <section id="labs" className="scroll-mt-14 border-t border-zinc-900/[0.06] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <SectionHeading index="02" label="Interactive labs" title="Explorations"
-            description="Hands-on visualizations of ideas I find fascinating. Every one runs live in your browser." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {HOME_LABS.map(lab => <LabCard key={lab.href} lab={lab} />)}
-          </div>
+      <section id="labs" className="scroll-mt-14 pb-28 pt-28 sm:pt-36">
+        <SectionTitle>Labs</SectionTitle>
+        <p className="mt-4 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
+          Simulations of things I wanted to understand. They all run in your browser.
+        </p>
+        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-12">
+          {HOME_LABS.map((lab, i) => <Work key={lab.href} item={lab} wide={i % 4 === 0 || i % 4 === 3} />)}
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

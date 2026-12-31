@@ -1,6 +1,6 @@
 ---
 name: add-lab
-description: Add a new lab (interest section) to the site, including its page, accent color, nav and footer entry, and home page card. Use when the user wants a new lab, section, topic, or interactive visualization page. Not for adding a visualization to a lab that already exists, or for project pages.
+description: Add a new lab (interest section) to the site, including its page, accent color, nav and footer entry, and home page entry. Use when the user wants a new lab, section, topic, or interactive visualization page. Not for adding a visualization to a lab that already exists, or for project pages.
 ---
 
 # Add a lab
@@ -44,10 +44,11 @@ Put one component per file in `<slug>/`.
 
 1. **`components/ui.js`**
    - Add the slug to `LAB_THEMES` with `name`, `href`, `accent` (hex) and `dot`. If it is missing, the page silently renders in quantum's colors.
-   - If the accent is not in `ACCENTS`, add it with full class strings. If it is missing, the home page crashes.
-   - Add an illustration component next to `AntArt` and `DiscArt`: a 160×100 SVG using `svgProps`, `currentColor` and the one accent. If it moves, respect `REDUCED_MOTION`.
+   - Only for a landing page: `SectionPage` needs its `accent` in `ACCENTS` (add it with full class strings if it is missing, or the page crashes) and an illustration component next to `BlochArt` and `OrbitArt`, a 160×100 SVG using `svgProps`, `currentColor` and the one accent. If it moves, respect `REDUCED_MOTION`.
 2. **`components/navbar.js`**: add `href`, `label`, `blurb` and `dot` to `LABS`. Keep the blurb to about 40 characters.
-3. **`components/home.js`**: add a card to `HOME_LABS` with `title`, `href`, `accent` (the `ACCENTS` key, not a hex), `art`, `meta` and `description`.
+3. **`components/home.js`**: add the lab to `HOME_LABS` with `title`, `href`, `image`, `alt` and `description` (one plain sentence saying what you find out there).
+   - `image` is the name of a WebP in `images/home/`. It must be a real frame of the lab's most striking visualization, captured at 2x while it is running, not a drawn icon.
+   - Labs are laid out in rows of two, wide–narrow then narrow–wide. Crop the frame to its slot (wide 1.83:1, about 1400px across; narrow 1.28:1, about 960px) without cutting off labels, and crop out the canvas's rounded corners.
 4. **`CLAUDE.md`**: add the lab to "Current Sections".
 
 The `href` (`/<slug>/`, with both slashes), the name and the color must match in every file.
@@ -63,7 +64,7 @@ python3 -m http.server 8000
 In a browser, check that:
 
 - `/<slug>/` renders with the right accent and no console errors, and every control works
-- the home page still renders and shows the new card
+- the home page still renders and shows the new frame, uncropped
 - the Labs dropdown and the footer list the lab
 - the page holds up at phone width (about 375px)
 

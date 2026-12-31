@@ -58,10 +58,6 @@ html, body { overscroll-behavior: none; }
 }
 .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-/* Marching dashes for "live" paths in illustrations. */
-@keyframes march { to { stroke-dashoffset: -20; } }
-.march { animation: march 1.4s linear infinite; }
-
 @keyframes soft-pulse {
   0%, 100% { opacity: 0.9; }
   50%      { opacity: 0.35; }
@@ -70,5 +66,5 @@ html, body { overscroll-behavior: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .march, .soft-pulse { animation: none; }
+  .rise, .soft-pulse { animation: none; }
 }
