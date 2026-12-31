@@ -21,13 +21,13 @@ Building blocks are in `components/ui.js`, and each page ends with `renderPage(<
 - **Section landing pages** (`quantum/`, `rocketry/`): `<SectionPage title description items>`; each item has a frame of its page, 1.83:1, in `images/labs/` (or `images/home/`).
 - **Lab (visualization) pages**: `<LabPage title description [parent]>` with one `<VizSection>` per visualization (`diffusion/` is a good example). `parent` is the lab's href (`'/quantum/'`) on a sub-page and shows a link back to it. Inside visualizations, style with the `LAB_UI` class vocabulary at the bottom of `components/ui.js` (stage, panel, inset, dark, btn, segment, range, stat…) instead of ad-hoc classes, so every lab stays consistent.
 - **Rocketry sims**: the canvas is dark (it's space); the controls and page around it are light like the rest, from `rocketry/sim-core.js`.
-- **Project pages**: `qec-rl-comparison/` uses `<PageHeader>`. `anti-aircraft/` is static HTML with the same classes, because its game code looks elements up by id; only its header is React.
+- **Project pages**: `qec-rl-comparison/` and `edvantia/` use `<PageHeader>`. Edvantia's text is data at the top of `edvantia/edvantia.js`; its code is private, so link the live site, not the repo. `anti-aircraft/` is static HTML with the same classes, because its game code looks elements up by id; only its header is React.
 
 ## Current Sections
 - `quantum/` — Quantum computing (simple visualizations, quantum chemistry, arrow of time)
 - `rocketry/` — Artemis II and Starship lunar mission simulations (shared code in `rocketry/sim-core.js`)
 - `diffusion/`, `disc-golf/`, `biefeld-brown/` — single-page labs
-- Project pages: `anti-aircraft/` (game + ML pipeline in `training/`), `qec-rl-comparison/`
+- Project pages: `anti-aircraft/` (game + ML pipeline in `training/`), `qec-rl-comparison/`, `edvantia/`
 
 ## Tech Stack
 - Plain HTML, CSS, JavaScript (no build tools)

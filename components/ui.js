@@ -27,7 +27,7 @@ function renderPage(page) {
 /* ---------- headings ---------- */
 
 function SectionTitle({ children }) {
-  return <h2 className="wide text-4xl font-extrabold tracking-[-0.02em] sm:text-6xl">{children}</h2>;
+  return <h2 className="wide text-balance text-4xl font-extrabold tracking-[-0.02em] sm:text-6xl">{children}</h2>;
 }
 
 /*

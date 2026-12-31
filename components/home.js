@@ -1,8 +1,8 @@
 /*
- * Home page. Edit PLAYABLE, PAPER, REPOS, EARLY_REPOS and HOME_LABS below to
- * change what's shown.
- * The pictures are real frames from the labs and a figure from the paper, in
- * /images/home/. Colors and type are set in components/theme.js.
+ * Home page. Edit PLAYABLE, PAPER, EDVANTIA, REPOS, EARLY_REPOS and
+ * HOME_LABS below to change what's shown.
+ * The pictures are real frames from the labs and projects and a figure from
+ * the paper, in /images/home/. Colors and type are set in components/theme.js.
  */
 
 const PLAYABLE = {
@@ -21,6 +21,15 @@ const PAPER = {
   description:
     'A paper on decoding the surface code with reinforcement learning. Standard matching beats the DQN and PPO agents ' +
     'by one to two orders of magnitude on depolarizing noise, but the gap all but closes when the noise is correlated.',
+};
+
+const EDVANTIA = {
+  title: 'Edvantia',
+  href: '/edvantia/',
+  image: 'edvantia', alt: 'An Edvantia report on Amazon: its price, a paragraph on the week’s news, and links to five sources.',
+  description:
+    'Pick the stocks, sectors, commodities and currencies you follow, and it writes a short report on the latest ' +
+    'news about each, with sources. I built it with one other developer and wrote most of the backend.',
 };
 
 const REPOS = [
@@ -57,9 +66,6 @@ const EARLY_REPOS = [
     title: 'Launch Vehicle Flight Stack', href: 'https://github.com/sewardwi/simulated-launch-vehicle-flight-stack',
     description: 'An end-to-end flight software stack: launch simulator, flight state machine, telemetry protocol, and ground station.',
   },
-  // Deployments (hidden for now):
-  // { title: 'Edvantia', href: 'https://www.edvantia.io/',
-  //   description: 'Financial asset analysis powered by a RAG agent.' },
 ];
 
 // Shown in rows of two, alternating wide–narrow and narrow–wide. With an odd
@@ -362,6 +368,7 @@ function HomePage() {
         <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-12">
           <Work item={PLAYABLE} wide />
           <Work item={PAPER} sheet />
+          <Work item={EDVANTIA} wide alone />
         </div>
         <div className="mt-20 grid gap-14">
           <RepoList title="On GitHub" repos={REPOS} />
