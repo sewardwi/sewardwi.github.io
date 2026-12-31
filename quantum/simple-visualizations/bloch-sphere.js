@@ -118,17 +118,16 @@ function BlochSphere() {
 
       <div className="mt-6">
         <div className={LAB_UI.stage}>
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,540px)_18rem] lg:gap-12">
             {/* Bloch Sphere */}
-            <div className="flex items-start justify-center">
-              <svg width={size} height={size} className="block rounded-lg bg-zinc-50 ring-1 ring-zinc-900/[0.08]"
-                style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>
+            <div>
+              <svg viewBox="42 38 236 236" className="block h-auto w-full max-w-[540px] rounded bg-mist">
                 {/* Back meridians (behind sphere) */}
-                <polyline points={meridianXZ} fill="none" stroke="#d4d4d8" strokeWidth="1" opacity="0.8"/>
-                <polyline points={meridianYZ} fill="none" stroke="#d4d4d8" strokeWidth="1" opacity="0.8"/>
+                <polyline points={meridianXZ} fill="none" stroke="#B9D0B2" strokeWidth="1" opacity="0.8"/>
+                <polyline points={meridianYZ} fill="none" stroke="#B9D0B2" strokeWidth="1" opacity="0.8"/>
 
                 {/* Equator */}
-                <polyline points={equator} fill="none" stroke="#a1a1aa" strokeWidth="1.5" strokeDasharray="4,3"/>
+                <polyline points={equator} fill="none" stroke="#7F9F85" strokeWidth="1.5" strokeDasharray="4,3"/>
 
                 {/* Axes */}
                 <line x1={xAxis.neg.x} y1={xAxis.neg.y} x2={xAxis.pos.x} y2={xAxis.pos.y} stroke="#dc2626" strokeWidth="1.5" opacity="0.8"/>
@@ -166,12 +165,12 @@ function BlochSphere() {
                 <polyline points={phiArc} fill="none" stroke="#9333ea" strokeWidth="2"/>
 
                 {/* Projection line to XY plane */}
-                <line x1={statePoint.x} y1={statePoint.y} x2={xyProj.x} y2={xyProj.y} stroke="#71717a" strokeWidth="1" strokeDasharray="3,3"/>
-                <circle cx={xyProj.x} cy={xyProj.y} r="3" fill="#71717a"/>
+                <line x1={statePoint.x} y1={statePoint.y} x2={xyProj.x} y2={xyProj.y} stroke="#48655A" strokeWidth="1" strokeDasharray="3,3"/>
+                <circle cx={xyProj.x} cy={xyProj.y} r="3" fill="#48655A"/>
 
                 {/* State vector */}
                 <line x1={origin.x} y1={origin.y} x2={statePoint.x} y2={statePoint.y} stroke="#db2777" strokeWidth="3"/>
-                <circle cx={statePoint.x} cy={statePoint.y} r="8" fill="#db2777" stroke="#27272a" strokeWidth="2"/>
+                <circle cx={statePoint.x} cy={statePoint.y} r="8" fill="#db2777" stroke="#0B3B2A" strokeWidth="2"/>
 
                 {/* Angle labels */}
                 <text x={origin.x + 15} y={origin.y - 30} fill="#d97706" fontSize="11" fontWeight="bold">θ</text>
@@ -187,7 +186,7 @@ function BlochSphere() {
                   <label className={LAB_UI.field}>
                     <span className={LAB_UI.fieldLabel}>
                       <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-amber-600" />θ (polar)</span>
-                      <span className="font-mono text-xs text-yellow-700">{format(theta)} rad = {format(theta * 180 / Math.PI)}°</span>
+                      <span className="tabular-nums text-yellow-700">{format(theta)} rad = {format(theta * 180 / Math.PI)}°</span>
                     </span>
                     <input
                       type="range" min="0" max={Math.PI} step="0.01" value={theta}
@@ -199,7 +198,7 @@ function BlochSphere() {
                   <label className={LAB_UI.field}>
                     <span className={LAB_UI.fieldLabel}>
                       <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-purple-600" />φ (azimuthal)</span>
-                      <span className="font-mono text-xs text-purple-700">{format(phi)} rad = {format(phi * 180 / Math.PI)}°</span>
+                      <span className="tabular-nums text-purple-700">{format(phi)} rad = {format(phi * 180 / Math.PI)}°</span>
                     </span>
                     <input
                       type="range" min="0" max={2 * Math.PI} step="0.01" value={phi}
@@ -215,12 +214,12 @@ function BlochSphere() {
               <div>
                 <h3 className={LAB_UI.heading}>Special States</h3>
                 <div className="mt-3 grid grid-cols-3 gap-2">
-                  <button onClick={() => {setTheta(0); setPhi(0);}} className={LAB_UI.btnSecondary + ' font-mono'}>|0⟩</button>
-                  <button onClick={() => {setTheta(Math.PI); setPhi(0);}} className={LAB_UI.btnSecondary + ' font-mono'}>|1⟩</button>
-                  <button onClick={() => {setTheta(Math.PI/2); setPhi(0);}} className={LAB_UI.btnSecondary + ' font-mono'}>|+⟩</button>
-                  <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI);}} className={LAB_UI.btnSecondary + ' font-mono'}>|-⟩</button>
-                  <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI/2);}} className={LAB_UI.btnSecondary + ' font-mono'}>|+i⟩</button>
-                  <button onClick={() => {setTheta(Math.PI/2); setPhi(3*Math.PI/2);}} className={LAB_UI.btnSecondary + ' font-mono'}>|-i⟩</button>
+                  <button onClick={() => {setTheta(0); setPhi(0);}} className={LAB_UI.btnSecondary + ' tabular-nums'}>|0⟩</button>
+                  <button onClick={() => {setTheta(Math.PI); setPhi(0);}} className={LAB_UI.btnSecondary + ' tabular-nums'}>|1⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(0);}} className={LAB_UI.btnSecondary + ' tabular-nums'}>|+⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI);}} className={LAB_UI.btnSecondary + ' tabular-nums'}>|-⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(Math.PI/2);}} className={LAB_UI.btnSecondary + ' tabular-nums'}>|+i⟩</button>
+                  <button onClick={() => {setTheta(Math.PI/2); setPhi(3*Math.PI/2);}} className={LAB_UI.btnSecondary + ' tabular-nums'}>|-i⟩</button>
                 </div>
               </div>
             </aside>
@@ -232,23 +231,23 @@ function BlochSphere() {
             <div className={LAB_UI.panel}>
               <h3 className={LAB_UI.heading}>Bloch Parametrization</h3>
               <div className={LAB_UI.code + ' mt-3 space-y-1'}>
-                <div><span className="text-zinc-600">|ψ⟩ = </span><span className="text-blue-600">cos(θ/2)</span><span className="text-zinc-900">|0⟩ + </span><span className="text-pink-600">e<sup>iφ</sup>sin(θ/2)</span><span className="text-zinc-900">|1⟩</span></div>
-                <div className="border-t border-zinc-900/[0.07] pt-2 mt-2">
-                  <span className="text-zinc-600">α = </span><span className="text-blue-600">{format(alpha)}</span>
+                <div><span className="text-moss">|ψ⟩ = </span><span className="text-blue-600">cos(θ/2)</span><span className="text-ink">|0⟩ + </span><span className="text-pink-600">e<sup>iφ</sup>sin(θ/2)</span><span className="text-ink">|1⟩</span></div>
+                <div className="border-t border-pad pt-2 mt-2">
+                  <span className="text-moss">α = </span><span className="text-blue-600">{format(alpha)}</span>
                 </div>
                 <div>
-                  <span className="text-zinc-600">β = </span><span className="text-pink-600">{formatComplex(betaReal, betaImag)}</span>
+                  <span className="text-moss">β = </span><span className="text-pink-600">{formatComplex(betaReal, betaImag)}</span>
                 </div>
               </div>
 
               <div className="mt-3 text-sm space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-zinc-600">|α|² = cos²(θ/2) =</span>
-                  <span className="text-blue-600 font-mono">{format(alpha * alpha)}</span>
+                  <span className="text-moss">|α|² = cos²(θ/2) =</span>
+                  <span className="text-blue-600 tabular-nums">{format(alpha * alpha)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-600">|β|² = sin²(θ/2) =</span>
-                  <span className="text-pink-600 font-mono">{format(betaMag * betaMag)}</span>
+                  <span className="text-moss">|β|² = sin²(θ/2) =</span>
+                  <span className="text-pink-600 tabular-nums">{format(betaMag * betaMag)}</span>
                 </div>
               </div>
             </div>
@@ -256,7 +255,7 @@ function BlochSphere() {
             {/* Bloch vector */}
             <div className={LAB_UI.panel}>
               <h3 className={LAB_UI.heading}>Bloch Vector (x, y, z)</h3>
-              <div className="mt-3 font-mono text-[13px] space-y-1.5">
+              <div className="mt-3 tabular-nums text-[13px] space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-red-600">x = sin(θ)cos(φ) =</span>
                   <span className="text-red-600">{format(x)}</span>
@@ -269,8 +268,8 @@ function BlochSphere() {
                   <span className="text-blue-600">z = cos(θ) =</span>
                   <span className="text-blue-600">{format(z)}</span>
                 </div>
-                <div className="flex justify-between border-t border-zinc-900/[0.07] pt-1.5">
-                  <span className="text-zinc-600">|r|² = x² + y² + z² =</span>
+                <div className="flex justify-between border-t border-pad pt-1.5">
+                  <span className="text-moss">|r|² = x² + y² + z² =</span>
                   <span className="text-green-600">{format(x*x + y*y + z*z)} ✓</span>
                 </div>
               </div>

@@ -5,53 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rocketry — William Seward</title>
   <meta name="description" content="Physics-based simulations of crewed lunar missions: Artemis II and a Starship lunar landing." />
+  <meta name="theme-color" content="#D3E4CB" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" />
   <link rel="stylesheet" href="/components/base.css" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { fontFamily: {
-      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-    } } } };
-  </script>
+  <script src="/components/theme.js"></script>
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
 </head>
-<body class="bg-zinc-50 font-sans text-zinc-900">
+<body class="bg-white font-sans text-ink">
   <nav id="navbar"></nav>
   <div id="root"></div>
-  <footer id="footer" data-flush></footer>
+  <footer id="footer"></footer>
 
   <script type="text/babel" src="/components/navbar.js"></script>
   <script type="text/babel" src="/components/ui.js"></script>
   <script type="text/babel">
-    ReactDOM.createRoot(document.getElementById('root')).render(
+    renderPage(
       <SectionPage
-        eyebrow="Interactive lab"
         title="Rocketry"
         description="Physics-based simulations of crewed lunar missions: ascent and staging, orbital insertion, and the long coast to the Moon."
-        art={OrbitArt}
-        accent="orange"
         items={[
           {
-            href: '/rocketry/artemis-ii/',
+            href: '/rocketry/artemis-ii/', image: '/images/labs/artemis-ii.webp',
+            alt: 'The SLS rocket climbing on its core stage and two solid boosters, next to its altitude and velocity.',
             title: 'Artemis II Launch Simulation',
-            meta: '~10-day mission',
-            description: "An orbital mechanics recreation of the SLS launch, stage separations, and Orion's lunar flyby.",
-            tags: ['SLS Block 1', 'Stage separation', 'Lunar flyby'],
+            description: 'An orbital mechanics recreation of the SLS launch, stage separations, and Orion’s lunar flyby. The mission runs about ten days.',
           },
           {
-            href: '/rocketry/starship-lunar/',
+            href: '/rocketry/starship-lunar/', image: '/images/home/rocketry.webp',
+            alt: 'Starship standing on the Moon after landing, with Earth in the sky.',
             title: 'Starship Lunar Mission',
-            meta: '~15-day mission',
-            description: 'Hot staging, on-orbit refueling, NRHO insertion, and the HLS landing architecture.',
-            tags: ['Hot staging', 'Propellant transfer', 'NRHO', 'HLS'],
+            description: 'Hot staging, on-orbit refueling, NRHO insertion, and the HLS landing architecture. The mission runs about fifteen days.',
           },
         ]}
       />

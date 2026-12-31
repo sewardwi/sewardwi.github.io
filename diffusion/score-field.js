@@ -121,7 +121,12 @@ function ScoreField() {
   var toX = function(v) { return pad + v * (W - 2 * pad); };
   var toY = function(v) { return pad + v * (H - 2 * pad); };
 
-  // Pre-compute density heatmap
+  // Pre-compute density heatmap: the figure's ground where p(x) is near zero,
+  // blue at the peaks.
+  var densityColor = function(norm) {
+    var mix = function(low, high) { return Math.round(low + (high - low) * norm); };
+    return 'rgb(' + mix(10, 40) + ',' + mix(46, 96) + ',' + mix(34, 190) + ')';
+  };
   var heatmapCells = [];
   if (showDensity) {
     var heatRes = 30;
@@ -143,14 +148,11 @@ function ScoreField() {
     for (var r = 0; r < heatRes; r++) {
       for (var c = 0; c < heatRes; c++) {
         var norm = densities[r][c] / maxD;
-        var blue = Math.round(40 + 160 * norm);
-        var green = Math.round(20 + 60 * norm);
         heatmapCells.push(React.createElement('rect', {
           key: 'h-' + r + '-' + c,
           x: pad + c * cellW, y: pad + r * cellH,
           width: cellW + 0.5, height: cellH + 0.5,
-          fill: 'rgb(' + Math.round(10 + 20 * norm) + ',' + green + ',' + blue + ')',
-          opacity: 0.7
+          fill: densityColor(norm)
         }));
       }
     }
@@ -221,8 +223,7 @@ function ScoreField() {
   }
 
   // Labels drawn inside the figure use the site's mono face.
-  var figureFont = "'Geist Mono', ui-monospace, monospace";
-  var strongClass = 'font-medium text-zinc-900';
+  var strongClass = 'font-medium text-ink';
 
   return (
     React.createElement('div', null,
@@ -238,18 +239,18 @@ function ScoreField() {
 
       React.createElement('div', { className: 'mt-6' },
         React.createElement('div', { className: LAB_UI.stage },
-          React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]' },
+          React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,606px)_18rem] lg:gap-12' },
 
             // Main viz + layer toggles
-            React.createElement('div', { className: 'mx-auto w-full max-w-[600px]' },
+            React.createElement('div', { className: 'w-full max-w-[606px]' },
               React.createElement('div', { className: LAB_UI.dark },
                 React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'block h-auto w-full' },
                   React.createElement('defs', null,
                     React.createElement('marker', { id: 'scoreArrow', markerWidth: '4', markerHeight: '4', refX: '4', refY: '2', orient: 'auto' },
-                      React.createElement('polygon', { points: '0,0 4,2 0,4', fill: '#94a3b8' })
+                      React.createElement('polygon', { points: '0,0 4,2 0,4', fill: '#A9C7B2' })
                     )
                   ),
-                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#0f172a', rx: 8 }),
+                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#0A2E22', rx: 8 }),
 
                   // Density heatmap
                   heatmapCells,
@@ -270,7 +271,7 @@ function ScoreField() {
                   particleElements,
 
                   // Labels
-                  React.createElement('text', { x: W / 2, y: 14, fill: '#94a3b8', fontSize: '11', fontFamily: figureFont, textAnchor: 'middle' },
+                  React.createElement('text', { x: W / 2, y: 14, fill: '#A9C7B2', fontSize: '11', textAnchor: 'middle' },
                     'Step ' + animStep + ' / ' + TOTAL_DENOISE_STEPS
                   )
                 )
@@ -278,15 +279,15 @@ function ScoreField() {
 
               // Layer toggles
               React.createElement('div', { className: 'mt-5 flex flex-wrap items-center gap-x-6 gap-y-2' },
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showVectors, onChange: function() { setShowVectors(!showVectors); }, className: LAB_UI.check }),
                   'Score vectors'
                 ),
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showDensity, onChange: function() { setShowDensity(!showDensity); }, className: LAB_UI.check }),
                   'Density'
                 ),
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showParticles, onChange: function() { setShowParticles(!showParticles); }, className: LAB_UI.check }),
                   'Particles'
                 )
@@ -294,7 +295,7 @@ function ScoreField() {
             ),
 
             // Controls + explanation
-            React.createElement('aside', { className: 'mx-auto flex w-full max-w-[600px] flex-col gap-6 lg:max-w-none' },
+            React.createElement('aside', { className: 'flex w-full max-w-[606px] flex-col gap-6 lg:max-w-none' },
               React.createElement('div', { className: 'flex gap-2' },
                 React.createElement('button', {
                   onClick: function() { if (!playing && animStep >= TOTAL_DENOISE_STEPS) reset(); setPlaying(!playing); },
@@ -328,7 +329,7 @@ function ScoreField() {
 
               React.createElement('div', null,
                 React.createElement('p', { className: LAB_UI.label }, 'How It Works'),
-                React.createElement('ol', { className: 'mt-3 space-y-2 text-sm leading-relaxed text-zinc-600' },
+                React.createElement('ol', { className: 'mt-3 space-y-2 text-sm leading-relaxed text-moss' },
                   [
                     'Target: mixture of 3 Gaussians (green circles)',
                     'Arrows show ∇log p(x) — the score function pointing toward high-density regions',
@@ -336,7 +337,7 @@ function ScoreField() {
                     'With noise, they sample from p(x) via Langevin dynamics',
                   ].map(function(item, i) {
                     return React.createElement('li', { key: i, className: 'flex gap-3' },
-                      React.createElement('span', { className: 'font-mono text-xs leading-6 text-zinc-400' }, i + 1),
+                      React.createElement('span', { className: 'tabular-nums leading-6 text-moss' }, i + 1),
                       React.createElement('span', null, item)
                     );
                   })
@@ -345,9 +346,9 @@ function ScoreField() {
 
               React.createElement('div', { className: LAB_UI.inset },
                 React.createElement('p', { className: LAB_UI.statLabel }, 'Langevin Update'),
-                React.createElement('div', { className: 'mt-2 font-mono text-[11px] leading-relaxed text-zinc-800' },
+                React.createElement('div', { className: 'mt-2 text-sm leading-relaxed' },
                   'xₜ₊₁ = xₜ + ε∇log p(xₜ) + √(2ε) z',
-                  React.createElement('div', { className: 'mt-1 text-zinc-500' }, 'where z ~ N(0, I)')
+                  React.createElement('div', { className: LAB_UI.caption }, 'where z ~ N(0, I)')
                 )
               )
             )

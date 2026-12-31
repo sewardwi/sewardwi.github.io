@@ -98,15 +98,15 @@ function NoiseMitigation() {
 
           // Chart
           React.createElement('div', { className: LAB_UI.dark },
-            React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[700px]' },
+            React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[900px]' },
 
-              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
 
               // Grid
               [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].map(function(d) {
                 return React.createElement('g', { key: 'gx-' + d },
-                  React.createElement('line', { x1: toX(d), y1: pad.top, x2: toX(d), y2: pad.top + plotH, stroke: '#1f2937', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: toX(d), y: H - pad.bottom + 18, fill: '#9ca3af', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
+                  React.createElement('line', { x1: toX(d), y1: pad.top, x2: toX(d), y2: pad.top + plotH, stroke: '#174434', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: toX(d), y: H - pad.bottom + 18, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
                 );
               }),
 
@@ -115,15 +115,15 @@ function NoiseMitigation() {
                 var e = yMin + (i / 7) * (yMax - yMin);
                 var y = toY(e);
                 return React.createElement('g', { key: 'gy-' + i },
-                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#1f2937', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, e.toFixed(2))
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#174434', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, e.toFixed(2))
                 );
               }),
 
               // Axis labels
-              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
               React.createElement('text', {
-                x: 14, y: pad.top + plotH / 2, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle',
+                x: 14, y: pad.top + plotH / 2, fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle',
                 transform: 'rotate(-90, 14, ' + (pad.top + plotH / 2) + ')'
               }, 'Energy (Hartree)'),
 
@@ -191,24 +191,24 @@ function NoiseMitigation() {
           ),
 
           // Error metrics
-          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-3 md:grid-cols-4' },
+          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-4' },
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Noisy RMS Error'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-red-500' }, (noisyRMS * 1000).toFixed(1) + ' mHa')
+              React.createElement('div', { className: LAB_UI.statValue }, (noisyRMS * 1000).toFixed(1) + ' mHa')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Mitigated RMS Error'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-blue-500' }, (mitigatedRMS * 1000).toFixed(1) + ' mHa')
+              React.createElement('div', { className: LAB_UI.statValue }, (mitigatedRMS * 1000).toFixed(1) + ' mHa')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Error Reduction'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-green-600' },
+              React.createElement('div', { className: LAB_UI.statValue },
                 noisyRMS > 0 ? ((1 - mitigatedRMS / noisyRMS) * 100).toFixed(0) + '%' : '—'
               )
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Chemical Accuracy'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm ' + (mitigatedRMS < 0.0016 ? 'text-green-600' : 'text-yellow-600') },
+              React.createElement('div', { className: LAB_UI.statValue },
                 mitigatedRMS < 0.0016 ? 'Achieved (< 1.6 mHa)' : 'Not yet (' + (mitigatedRMS * 1000).toFixed(1) + ' mHa)'
               )
             )

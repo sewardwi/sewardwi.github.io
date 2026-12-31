@@ -108,11 +108,11 @@ function TrajectoryViewer() {
     var plotH = H - padT - padB;
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#0A2E22';
     ctx.fillRect(0, 0, W, H);
 
     // Zero line
-    ctx.strokeStyle = '#374151';
+    ctx.strokeStyle = '#2A5A47';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
@@ -181,10 +181,10 @@ function TrajectoryViewer() {
           React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]' },
             // Canvases
             React.createElement('div', { className: LAB_UI.dark },
-              React.createElement('div', { className: 'mx-auto max-w-[680px]' },
+              React.createElement('div', null,
                 // Forward
                 React.createElement('div', { className: 'mb-3' },
-                  React.createElement('div', { className: 'text-xs text-indigo-400 mb-1.5 font-medium' },
+                  React.createElement('div', { className: 'text-[13px] text-indigo-400 mb-1.5 font-medium' },
                     '\u25b6 Forward trajectory — time runs left to right'
                   ),
                   React.createElement('canvas', {
@@ -195,7 +195,7 @@ function TrajectoryViewer() {
                 ),
                 // Backward
                 showReversed ? React.createElement('div', null,
-                  React.createElement('div', { className: 'text-xs text-orange-400 mb-1.5 font-medium' },
+                  React.createElement('div', { className: 'text-[13px] text-orange-400 mb-1.5 font-medium' },
                     '\u25c4 Time-reversed trajectory — same record, run backward'
                   ),
                   React.createElement('canvas', {
@@ -206,7 +206,7 @@ function TrajectoryViewer() {
                 ) : null,
 
                 // X-axis labels
-                React.createElement('div', { className: 'flex justify-between font-mono text-[11px] text-zinc-500 mt-2 px-2' },
+                React.createElement('div', { className: 'flex justify-between tabular-nums text-xs text-ghost mt-2 px-2' },
                   React.createElement('span', null, 't = 0'),
                   React.createElement('span', null, 't = T/2'),
                   React.createElement('span', null, 't = T')
@@ -230,7 +230,7 @@ function TrajectoryViewer() {
                   className: LAB_UI.btnSecondary + ' col-span-2'
                 }, 'New Trajectory')
               ),
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                 React.createElement('input', {
                   type: 'checkbox', checked: showReversed,
                   onChange: function() { setShowReversed(function(s) { return !s; }); },
@@ -243,22 +243,22 @@ function TrajectoryViewer() {
               React.createElement('div', { className: 'flex flex-col gap-2.5 text-sm' },
                 React.createElement('div', { className: 'flex items-center gap-2' },
                   React.createElement('div', { className: 'w-4 h-1 bg-indigo-400 rounded' }),
-                  React.createElement('span', { className: 'text-zinc-600' }, '\u27e8\u03c3\u1d63\u27e9 forward')
+                  React.createElement('span', { className: 'text-moss' }, '\u27e8\u03c3\u1d63\u27e9 forward')
                 ),
                 showReversed ? React.createElement('div', { className: 'flex items-center gap-2' },
                   React.createElement('div', { className: 'w-4 h-1 bg-orange-400 rounded' }),
-                  React.createElement('span', { className: 'text-zinc-600' }, '\u27e8\u03c3\u1d63\u27e9 time-reversed')
+                  React.createElement('span', { className: 'text-moss' }, '\u27e8\u03c3\u1d63\u27e9 time-reversed')
                 ) : null,
                 React.createElement('div', { className: 'flex items-center gap-2' },
-                  React.createElement('div', { className: 'w-4 h-1 bg-zinc-500 rounded', style: { borderTop: '1px dashed #71717a' } }),
-                  React.createElement('span', { className: 'text-zinc-600' }, '\u27e8\u03c3\u1d63\u27e9 = 0')
+                  React.createElement('div', { className: 'w-4 h-1 bg-moss rounded', style: { borderTop: '1px dashed #48655A' } }),
+                  React.createElement('span', { className: 'text-moss' }, '\u27e8\u03c3\u1d63\u27e9 = 0')
                 )
               )
             )
           ),
 
-          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-zinc-600' },
-            React.createElement('span', { className: 'font-semibold text-zinc-900' }, 'Paper result: '),
+          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-moss' },
+            React.createElement('span', { className: 'font-semibold text-ink' }, 'Paper result: '),
             'The measurement-replicating Hamiltonian H\u2098\u2091\u2090\u209b exactly reproduces any stochastic trajectory deterministically, given the measurement record r\u209c. ',
             'The time-reversed version uses \u2212H \u2212 H\u2098\u2091\u2090\u209b, effectively "undoing" decoherence and running dynamics backward in time.'
           )

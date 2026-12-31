@@ -67,8 +67,8 @@ function LangtonsAnt() {
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
         const isBlack = grid[y * GRID_SIZE + x];
-        // "Black" cells use the site's ink color (zinc-900).
-        const r = isBlack ? 24 : 255, g = isBlack ? 24 : 255, b = isBlack ? 27 : 255;
+        // Filled cells use the site's ink color.
+        const r = isBlack ? 11 : 255, g = isBlack ? 59 : 255, b = isBlack ? 42 : 255;
         for (let dy = 0; dy < CELL_SIZE; dy++) {
           for (let dx = 0; dx < CELL_SIZE; dx++) {
             const px = x * CELL_SIZE + dx;
@@ -85,8 +85,8 @@ function LangtonsAnt() {
 
     ctx.putImageData(imageData, 0, 0);
 
-    // Draw ant (the lab's emerald accent)
-    ctx.fillStyle = '#10b981';
+    // Draw ant (the same red it has on the home page)
+    ctx.fillStyle = '#F0431E';
     ctx.fillRect(antX * CELL_SIZE, antY * CELL_SIZE, CELL_SIZE, CELL_SIZE);
   }, []);
 
@@ -132,13 +132,13 @@ function LangtonsAnt() {
   // Title and description live in the page header (langtons-ant/index.html).
   return (
     <div className={LAB_UI.stage}>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <div className="flex justify-center">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,606px)_18rem] lg:gap-12">
+        <div>
           <canvas
             ref={canvasRef}
             width={CANVAS_SIZE}
             height={CANVAS_SIZE}
-            className="block h-auto w-full max-w-[606px] rounded-lg ring-1 ring-zinc-900/10"
+            className="block h-auto w-full max-w-[606px] border border-ghost"
             style={{ imageRendering: 'pixelated' }}
           />
         </div>
@@ -167,15 +167,15 @@ function LangtonsAnt() {
 
           <div className={LAB_UI.stat}>
             <p className={LAB_UI.statLabel}>Steps</p>
-            <p className="mt-1 font-mono text-lg text-zinc-900">{steps.toLocaleString()}</p>
+            <p className={LAB_UI.statValue}>{steps.toLocaleString()}</p>
           </div>
 
           <div>
             <p className={LAB_UI.label}>Rules</p>
-            <ol className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-600">
-              {['On a white cell, turn right.', 'On a black cell, turn left.', 'Flip the color of the cell.', 'Move forward one cell.'].map((rule, i) => (
+            <ol className="mt-3 space-y-2 text-sm leading-relaxed text-moss">
+              {['On an empty cell, turn right.', 'On a filled cell, turn left.', 'Flip the cell.', 'Move forward one cell.'].map((rule, i) => (
                 <li key={rule} className="flex gap-3">
-                  <span className="font-mono text-xs leading-6 text-zinc-400">{i + 1}</span>
+                  <span className="tabular-nums leading-6 text-moss">{i + 1}</span>
                   {rule}
                 </li>
               ))}

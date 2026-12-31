@@ -309,7 +309,7 @@ function drawRocketView(ctx, W, H, t) {
   ctx.strokeStyle = 'rgba(255,255,255,0.14)';
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(tapeX, 0); ctx.lineTo(tapeX, H); ctx.stroke();
-  ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+  ctx.font = "10px Archivo, sans-serif";
   // "nice" step → ~7 divisions across the visible span
   const niceStep = (span) => {
     const raw = span / 7;
@@ -540,23 +540,23 @@ function drawRocketView(ctx, W, H, t) {
   else ctx.rect(panelX, panelY, 210, 196);
   ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle = '#71717a';
-  ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('ALTITUDE', panelX + 14, panelY + 22);
-  ctx.fillText('VELOCITY', panelX + 112, panelY + 22);
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Altitude', panelX + 14, panelY + 22);
+  ctx.fillText('Velocity', panelX + 112, panelY + 22);
   ctx.fillStyle = '#60a5fa';
-  ctx.font = "500 19px 'Geist Mono', ui-monospace, monospace";
+  ctx.font = "500 19px Archivo, sans-serif";
   ctx.fillText(fmtAlt(alt), panelX + 14, panelY + 42);
   ctx.fillStyle = '#34d399';
   ctx.fillText(`${vel.toFixed(2)}`, panelX + 112, panelY + 42);
-  ctx.fillStyle = '#71717a';
-  ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = "9px Archivo, sans-serif";
   ctx.fillText('km/s', panelX + 158, panelY + 42);
 
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.moveTo(panelX + 12, panelY + 54); ctx.lineTo(panelX + 198, panelY + 54); ctx.stroke();
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('VEHICLE STACK', panelX + 14, panelY + 70);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Vehicle stack', panelX + 14, panelY + 70);
 
   const CONFIG = [
     { label: 'LAS tower',   color: '#cf3b2a', goneAt: 184,    note: 'jettison T+3:04' },
@@ -572,14 +572,14 @@ function drawRocketView(ctx, W, H, t) {
     ctx.fillStyle = c.color;
     ctx.beginPath(); ctx.arc(panelX + 19, ry - 3, 4, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = gone ? '#71717a' : '#e4e4e7';
-    ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
+    ctx.font = "11px Archivo, sans-serif";
     ctx.fillText(c.label, panelX + 30, ry);
     if (gone) {
       const tw = ctx.measureText(c.label).width;
       ctx.strokeStyle = '#71717a';
       ctx.beginPath(); ctx.moveTo(panelX + 30, ry - 4); ctx.lineTo(panelX + 30 + tw, ry - 4); ctx.stroke();
     }
-    ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+    ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
     ctx.fillText(c.note, panelX + 118, ry);
     ctx.globalAlpha = 1;
     ry += 21;
@@ -587,22 +587,22 @@ function drawRocketView(ctx, W, H, t) {
 
   // ── Event flashes (window widens for the slow cislunar events) ───────────────
   const FLASH = [
-    [T_SRB,      'SRB SEPARATION',        60],
-    [184,        'LAS JETTISON',          60],
-    [T_CORE,     'CORE STAGE SEP / MECO', 60],
-    [T_INSERT,   'ORBITAL INSERTION',     60],
-    [T_TLI,      'TRANS-LUNAR INJECTION', 420],
-    [T_ICPS_SEP, 'ICPS SEPARATION',       420],
-    [T_FLYBY,    'LUNAR FLYBY',           10800],
-    [T_SPLASH,   'SPLASHDOWN',            600],
+    [T_SRB,      'SRB separation',        60],
+    [184,        'LAS jettison',          60],
+    [T_CORE,     'Core stage separation / MECO', 60],
+    [T_INSERT,   'Orbital insertion',     60],
+    [T_TLI,      'Trans-lunar injection', 420],
+    [T_ICPS_SEP, 'ICPS separation',       420],
+    [T_FLYBY,    'Lunar flyby',           10800],
+    [T_SPLASH,   'Splashdown',            600],
   ];
   for (const [ft, lbl, win] of FLASH) {
     const dt = t - ft;
     if (dt >= 0 && dt < win) {
-      ctx.font = "500 16px 'Geist Mono', ui-monospace, monospace";
+      ctx.font = "500 16px Archivo, sans-serif";
       ctx.fillStyle = `rgba(255,255,255,${(1 - dt / win).toFixed(2)})`;
       ctx.textAlign = 'center';
-      ctx.fillText(`✦ ${lbl}`, W / 2, 40);
+      ctx.fillText(lbl, W / 2, 40);
       ctx.textAlign = 'left';
     }
   }
@@ -722,7 +722,7 @@ function ArtemisSimulation() {
       if (ss.sx < -12 || ss.sx > W+12 || ss.sy < -12 || ss.sy > H+12) continue;
       ctx.beginPath(); ctx.arc(ss.sx, ss.sy, 5, 0, Math.PI * 2);
       ctx.fillStyle = mk.color; ctx.fill();
-      ctx.fillStyle = mk.color; ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+      ctx.fillStyle = mk.color; ctx.font = "10px Archivo, sans-serif";
       ctx.fillText(mk.label, ss.sx + 7, ss.sy - 3);
     }
 
@@ -734,14 +734,14 @@ function ArtemisSimulation() {
       const dist = Math.sqrt(pt.x*pt.x + pt.y*pt.y);
       const alt  = dist - R_EARTH;
       const lbl  = alt < 20 ? 'Splashdown' : alt < 2000 ? `Alt ${Math.round(alt)} km` : `${Math.round(dist).toLocaleString()} km from Earth`;
-      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
+      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = "11px Archivo, sans-serif";
       ctx.fillText(lbl, vs.sx + 11, vs.sy - 8);
 
       // Distance to Moon label (when in cislunar view)
       if (view !== 'ascent') {
         const dx = pt.x - pt.moon.x, dy = pt.y - pt.moon.y;
         const dMoon = Math.round(Math.sqrt(dx*dx+dy*dy));
-        ctx.fillStyle = 'rgba(200,200,255,0.7)'; ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+        ctx.fillStyle = 'rgba(200,200,255,0.7)'; ctx.font = "10px Archivo, sans-serif";
         ctx.fillText(`${dMoon.toLocaleString()} km to Moon`, vs.sx + 11, vs.sy + 6);
       }
     }
@@ -750,23 +750,23 @@ function ArtemisSimulation() {
     for (const mk of SEP_MARKS) {
       const dt = Math.abs(pt.t - mk.t);
       if (dt < 240) {
-        ctx.font = "500 14px 'Geist Mono', ui-monospace, monospace";
+        ctx.font = "500 14px Archivo, sans-serif";
         ctx.fillStyle = `rgba(255,255,255,${(1 - dt/240).toFixed(2)})`;
-        ctx.fillText(`✦ ${mk.label} SEPARATION`, ox - 88, 44);
+        ctx.textAlign = 'center'; ctx.fillText(`${mk.label} separation`, W / 2, 44); ctx.textAlign = 'left';
       }
     }
     const flybyDt = Math.abs(pt.t - T_FLYBY);
     if (flybyDt < 10800 && view !== 'ascent') {
       const alpha = (1 - flybyDt / 10800).toFixed(2);
-      ctx.font = "500 13px 'Geist Mono', ui-monospace, monospace";
+      ctx.font = "500 13px Archivo, sans-serif";
       ctx.fillStyle = `rgba(255,230,100,${alpha})`;
       if (closestMoon) {
-        ctx.fillText(`✦ LUNAR FLYBY — ${closestMoon.alt.toLocaleString()} km above surface`, ox - 155, 44);
+        ctx.textAlign = 'center'; ctx.fillText(`Lunar flyby, ${closestMoon.alt.toLocaleString()} km above the surface`, W / 2, 44); ctx.textAlign = 'left';
       }
     }
 
     // Corner info
-    ctx.font = "10px 'Geist Mono', ui-monospace, monospace"; ctx.fillStyle = 'rgba(100,100,130,0.6)';
+    ctx.font = "10px Archivo, sans-serif"; ctx.fillStyle = 'rgba(100,100,130,0.6)';
     ctx.fillText(view === 'ascent' ? '±20,000 km' : '±460,000 km', 10, H - 10);
     if (closestMoon && view !== 'ascent') {
       ctx.fillText(`Closest lunar approach: ${closestMoon.alt.toLocaleString()} km alt`, 10, H - 24);
@@ -776,31 +776,19 @@ function ArtemisSimulation() {
 
   // Legend body — depends on the active view (rocket stack vs. orbital trail).
   const legend = (view) => view === 'rocket' ? (
-    <React.Fragment>
-      <div style={eyebrow}>SLS Block 1 Stack</div>
-      <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
-        {[
-          ['#cf3b2a','Launch Abort System'],
-          ['#dfe3e8','Orion (crew + ESM)'],
-          ['#c8ccd2','ICPS — RL-10'],
-          ['#d97a32','Core stage — 4× RS-25'],
-          ['#f0f0f4','Solid Rocket Boosters'],
-        ].map(([color, label]) => (
-          <div key={label} style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-            <div style={{ width:'10px', height:'10px', borderRadius:'50%', background:color, flexShrink:0 }} />
-            <span style={{ fontSize:'12px', lineHeight:'16px', color:'#a1a1aa' }}>{label}</span>
-          </div>
-        ))}
-      </div>
-      <div style={{ fontSize:'12px', color:'#71717a', marginTop:'16px', paddingTop:'14px',
-        borderTop:'1px solid rgba(255,255,255,0.06)', lineHeight:'1.6' }}>
-        Drawn true-to-scale: the altitude grid matches the rocket's real size, and
-        the camera dollies out as it climbs. At 1× the launch runs in real time.
-        Spent stages tumble away as they separate.
-      </div>
-    </React.Fragment>
+    <SimLegend title="SLS Block 1 stack" dot items={[
+      ['#cf3b2a','Launch Abort System'],
+      ['#dfe3e8','Orion (crew + ESM)'],
+      ['#c8ccd2','ICPS, RL-10'],
+      ['#d97a32','Core stage, 4× RS-25'],
+      ['#f0f0f4','Solid Rocket Boosters'],
+    ]}>
+      Drawn true-to-scale: the altitude grid matches the rocket's real size, and
+      the camera dollies out as it climbs. At 1× the launch runs in real time.
+      Spent stages tumble away as they separate.
+    </SimLegend>
   ) : (
-    <TrailLegend items={[
+    <SimLegend title="Trail colors" items={[
       ['#ff9428','SRB phase'],
       ['#ffd040','Core stage'],
       ['#38aaff','Parking orbit'],

@@ -5,28 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantum Arrow of Time — William Seward</title>
   <meta name="description" content="Interactive visualizations of arXiv:2503.13615: a feedback Hamiltonian that stretches, erases or inverts the quantum arrow of time, and a measurement-powered quantum engine." />
+  <meta name="theme-color" content="#D3E4CB" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" />
   <link rel="stylesheet" href="/components/base.css" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { fontFamily: {
-      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-    } } } };
-  </script>
+  <script src="/components/theme.js"></script>
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
 </head>
-<body class="bg-zinc-50 font-sans text-zinc-900">
+<body class="bg-white font-sans text-ink">
   <nav id="navbar"></nav>
   <div id="root"></div>
-  <footer id="footer" data-flush></footer>
+  <footer id="footer"></footer>
 
   <script type="text/babel" src="/components/navbar.js"></script>
   <script type="text/babel" src="/components/ui.js"></script>
@@ -34,47 +30,29 @@
   <script type="text/babel" src="trajectory-viewer.js"></script>
   <script type="text/babel" src="engine.js"></script>
   <script type="text/babel">
-    ReactDOM.createRoot(document.getElementById('root')).render(
+    renderPage(
       <LabPage
-        lab="quantum"
-        parent
+        parent="/quantum/"
         title="Reshaping the Quantum Arrow of Time"
         description={
           <>
-            Quantum measurements create an arrow of time: monitored systems tend to evolve
-            in a statistically preferred direction. This paper shows that a specially engineered
-            feedback Hamiltonian H<sub>fback</sub> can tune this asymmetry at will — stretching,
-            erasing, or even inverting the arrow of time. The same framework powers a quantum
-            engine that extracts work from the measurement process itself.
-          </>
-        }
-        meta={
-          <>
-            <span>3 visualizations</span>
-            <span>
-              Based on{' '}
-              <a
-                href="https://arxiv.org/abs/2503.13615"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={LAB_UI.link}
-              >
-                arXiv:2503.13615
-              </a>
-              {' '}— Hamed Mohammady, Elias Zapusek, Florian Meier, Florentin Reiter (2025)
-            </span>
+            <p>
+              Quantum measurements create an arrow of time: monitored systems tend to evolve
+              in a statistically preferred direction. A specially engineered feedback Hamiltonian
+              H<sub>fback</sub> can tune this asymmetry at will, stretching, erasing, or even
+              inverting the arrow of time. The same framework powers a quantum engine that
+              extracts work from the measurement process itself.
+            </p>
+            <p className="mt-4 text-base">
+              Based on <a href="https://arxiv.org/abs/2503.13615" {...OUTSIDE} className={TEXT_LINK}>arXiv:2503.13615</a> by
+              Hamed Mohammady, Elias Zapusek, Florian Meier, and Florentin Reiter (2025).
+            </p>
           </>
         }
       >
-        <VizSection index={1}>
-          <ArrowHistogram />
-        </VizSection>
-        <VizSection index={2}>
-          <TrajectoryViewer />
-        </VizSection>
-        <VizSection index={3}>
-          <MeasurementEngine />
-        </VizSection>
+        <VizSection><ArrowHistogram /></VizSection>
+        <VizSection><TrajectoryViewer /></VizSection>
+        <VizSection><MeasurementEngine /></VizSection>
       </LabPage>
     );
   </script>

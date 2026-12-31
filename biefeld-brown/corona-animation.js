@@ -63,7 +63,7 @@ function CoronaAnimation() {
       s.frame++;
 
       // Clear
-      ctx.fillStyle = '#0a0a1a';
+      ctx.fillStyle = '#06231A';
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
       // ---- Draw electric field lines (background, subtle) ----
@@ -114,9 +114,9 @@ function CoronaAnimation() {
       }
 
       // ---- Collector plate ----
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = '#174434';
       ctx.fillRect(PLATE_X - 6, 40, 12, CANVAS_H - 80);
-      ctx.strokeStyle = '#475569';
+      ctx.strokeStyle = '#3E6F5A';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(PLATE_X - 6, 40, 12, CANVAS_H - 80);
       // Plate glow (negative)
@@ -182,7 +182,7 @@ function CoronaAnimation() {
         // N₂ label
         if (n.radius > 6 && showLabels) {
           ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
-          ctx.font = '7px monospace';
+          ctx.font = '7px Archivo, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('N₂', n.x, n.y + 3);
         }
@@ -239,7 +239,7 @@ function CoronaAnimation() {
         // + label
         if (showLabels) {
           ctx.fillStyle = '#1a1a1a';
-          ctx.font = 'bold 7px sans-serif';
+          ctx.font = '600 7px Archivo, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('+', ion.x, ion.y + 3);
         }
@@ -270,7 +270,7 @@ function CoronaAnimation() {
         ctx.restore();
         if (showLabels) {
           ctx.fillStyle = '#22c55e';
-          ctx.font = 'bold 11px sans-serif';
+          ctx.font = '600 11px Archivo, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('THRUST', arrowX - thrustMag / 2, MID_Y - 12);
         }
@@ -295,7 +295,7 @@ function CoronaAnimation() {
         ctx.closePath();
         ctx.fill();
         ctx.fillStyle = '#93c5fd';
-        ctx.font = '10px sans-serif';
+        ctx.font = '10px Archivo, sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText('ionic wind →', 185, CANVAS_H - 47);
         ctx.restore();
@@ -304,7 +304,7 @@ function CoronaAnimation() {
       // ---- Labels ----
       if (showLabels) {
         ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 11px sans-serif';
+        ctx.font = '600 11px Archivo, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('+ HV', WIRE_X, 32);
         ctx.fillText('Emitter', WIRE_X, 22);
@@ -312,9 +312,9 @@ function CoronaAnimation() {
         ctx.fillText('Collector', PLATE_X, 22);
         ctx.fillText('(−)', PLATE_X, 32);
         ctx.fillStyle = '#f59e0b';
-        ctx.font = '10px sans-serif';
+        ctx.font = '10px Archivo, sans-serif';
         ctx.fillText('Ion (+)', WIRE_X + 45, MID_Y - 25);
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#A9C7B2';
         ctx.fillText('Air mol.', 250, MID_Y + 30);
       }
 
@@ -350,7 +350,7 @@ function CoronaAnimation() {
             React.createElement('div', { className: 'min-w-0' },
               React.createElement('canvas', {
                 ref: canvasRef, width: CANVAS_W, height: CANVAS_H,
-                className: 'mx-auto w-full rounded-xl ring-1 ring-zinc-900/10', style: { maxWidth: CANVAS_W + 'px', display: 'block' }
+                className: 'w-full rounded', style: { maxWidth: CANVAS_W + 'px', display: 'block' }
               })
             ),
 
@@ -359,21 +359,21 @@ function CoronaAnimation() {
               React.createElement('label', { className: LAB_UI.field },
                 React.createElement('span', { className: LAB_UI.fieldLabel },
                   'Voltage',
-                  React.createElement('span', { className: 'font-mono text-xs text-yellow-600' }, voltage + ' kV')
+                  React.createElement('span', { className: LAB_UI.value }, voltage + ' kV')
                 ),
                 React.createElement('input', {
                   type: 'range', min: '0', max: '40', step: '1', value: voltage,
                   onChange: function(e) { setVoltage(Number(e.target.value)); },
                   className: LAB_UI.range
                 }),
-                voltage < V_onset ? React.createElement('span', { className: 'text-red-500 text-xs' }, '(below onset ~7 kV)') : null
+                voltage < V_onset ? React.createElement('span', { className: LAB_UI.caption }, '(below onset ~7 kV)') : null
               ),
               React.createElement('div', { className: 'flex items-center gap-4' },
                 React.createElement('button', {
                   onClick: function() { setRunning(!running); },
                   className: LAB_UI.btn + ' flex-1'
                 }, running ? 'Pause' : 'Resume'),
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showLabels, onChange: function() { setShowLabels(!showLabels); }, className: LAB_UI.check }),
                   'Labels'
                 )
@@ -382,26 +382,26 @@ function CoronaAnimation() {
           ),
 
           // Live physics readout
-          React.createElement('div', { className: 'mt-6 grid grid-cols-2 gap-3 md:grid-cols-4' },
+          React.createElement('div', { className: 'mt-6 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-4' },
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Applied Voltage'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-yellow-600' }, voltage + ' kV')
+              React.createElement('div', { className: LAB_UI.statValue }, voltage + ' kV')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Corona Current'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-purple-600' },
+              React.createElement('div', { className: LAB_UI.statValue },
                 voltage < V_onset ? '0 mA' : I_mA.toFixed(2) + ' mA'
               )
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'EHD Thrust'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-green-600' },
+              React.createElement('div', { className: LAB_UI.statValue },
                 voltage < V_onset ? '0 mN' : T_mN.toFixed(1) + ' mN'
               )
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Status'),
-              React.createElement('div', { className: 'mt-1 text-sm font-semibold ' + (voltage < V_onset ? 'text-red-500' : 'text-green-600') },
+              React.createElement('div', { className: LAB_UI.statValue },
                 voltage < V_onset ? 'Below corona onset' :
                 voltage < 15 ? 'Weak corona' :
                 voltage < 25 ? 'Active corona' : 'Strong corona'

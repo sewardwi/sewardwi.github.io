@@ -152,7 +152,7 @@ function HamiltonianDecomposition() {
       var rd = Math.round(100 + 155 * Math.abs(norm));
       return 'rgb(' + rd + ', 30, 60)';
     }
-    return '#1f2937';
+    return '#174434';
   };
 
   return (
@@ -196,13 +196,13 @@ function HamiltonianDecomposition() {
 
               // LEFT: Matrix heatmap
               React.createElement('div', null,
-                React.createElement('div', { className: LAB_UI.label },
+                React.createElement('div', { className: LAB_UI.labelOnDark },
                   activeTermIdx >= 0 ? ('Term: ' + data.terms[activeTermIdx].coeff.toFixed(4) + ' × ' + data.terms[activeTermIdx].label) : 'Full Hamiltonian Matrix'
                 ),
                 React.createElement('svg', {
                   width: matW + 20, height: matW + 20,
                   viewBox: '0 0 ' + (matW + 20) + ' ' + (matW + 20),
-                  className: 'mt-2 block h-auto max-w-full font-mono'
+                  className: 'mt-2 block h-auto max-w-full tabular-nums'
                 },
                   // Matrix cells
                   (activeMatrix || fullMatrix).map(function(row, r) {
@@ -224,22 +224,22 @@ function HamiltonianDecomposition() {
                       return React.createElement('text', {
                         key: 'v-' + r + '-' + c,
                         x: 10 + c * cellSize + cellSize / 2, y: 10 + r * cellSize + cellSize / 2 + 3,
-                        fill: '#e5e7eb', fontSize: '8', textAnchor: 'middle'
+                        fill: '#EEF5EA', fontSize: '8', textAnchor: 'middle'
                       }, val.toFixed(2));
                     });
                   }) : null
                 ),
                 // Color legend
-                React.createElement('div', { className: 'flex items-center gap-3 mt-2 text-xs text-zinc-500' },
-                  React.createElement('span', { style: { color: 'rgb(185, 30, 60)' } }, '■ Negative'),
-                  React.createElement('span', { style: { color: '#374151' } }, '■ Zero'),
-                  React.createElement('span', { style: { color: 'rgb(30, 200, 80)' } }, '■ Positive')
+                React.createElement('div', { className: 'flex items-center gap-3 mt-2 text-[13px] text-ghost' },
+                  React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: 'rgb(220, 30, 60)' } }), 'Negative'),
+                  React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: '#174434' } }), 'Zero'),
+                  React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: 'rgb(30, 200, 80)' } }), 'Positive')
                 )
               ),
 
               // RIGHT: Term list + commuting groups
               React.createElement('div', { className: 'min-w-0 flex-1' },
-                React.createElement('div', { className: LAB_UI.label }, 'Pauli Term Decomposition'),
+                React.createElement('div', { className: LAB_UI.labelOnDark }, 'Pauli Term Decomposition'),
                 React.createElement('div', { className: 'mt-2 space-y-1' },
                   data.terms.map(function(term, i) {
                     var group = data.groups[term.group];
@@ -247,8 +247,8 @@ function HamiltonianDecomposition() {
                     var isRevealed = animStep >= i || animStep === -1;
                     return React.createElement('div', {
                       key: 'term-' + i,
-                      className: 'flex items-center gap-2 px-2 py-1 rounded-md cursor-pointer transition-all ' +
-                        (isActive ? 'bg-white/[0.06] ring-1 ring-indigo-400' : 'hover:bg-white/[0.04]') +
+                      className: 'flex items-center gap-2 px-2 py-1 rounded cursor-pointer ' +
+                        (isActive ? 'bg-white/[0.06] ring-1 ring-pad' : 'hover:bg-white/[0.04]') +
                         (isRevealed ? '' : ' opacity-20'),
                       onMouseEnter: function() { if (!animPlaying) setActiveTermIdx(i); },
                       onMouseLeave: function() { if (!animPlaying) setActiveTermIdx(-1); },
@@ -257,15 +257,15 @@ function HamiltonianDecomposition() {
                         className: 'w-3 h-3 rounded-sm flex-shrink-0',
                         style: { backgroundColor: group.color }
                       }),
-                      React.createElement('span', { className: 'font-mono text-xs text-zinc-300 w-16' }, term.label),
-                      React.createElement('span', { className: 'font-mono text-xs text-zinc-500' }, term.coeff.toFixed(4)),
-                      isActive ? React.createElement('span', { className: 'text-xs text-indigo-400 ml-2' }, '←') : null
+                      React.createElement('span', { className: 'tabular-nums text-mist w-16' }, term.label),
+                      React.createElement('span', { className: 'tabular-nums text-ghost' }, term.coeff.toFixed(4)),
+                      isActive ? React.createElement('span', { className: 'ml-2 text-pad' }, '←') : null
                     );
                   })
                 ),
 
                 // Commuting groups
-                React.createElement('div', { className: LAB_UI.label + ' mt-5' }, 'Commuting Groups (QWC)'),
+                React.createElement('div', { className: LAB_UI.labelOnDark + ' mt-5' }, 'Commuting Groups (QWC)'),
                 React.createElement('div', { className: 'mt-2 space-y-2' },
                   data.groups.map(function(group, gi) {
                     return React.createElement('div', {
@@ -277,19 +277,19 @@ function HamiltonianDecomposition() {
                         style: { backgroundColor: group.color }
                       }),
                       React.createElement('div', null,
-                        React.createElement('div', { className: 'text-xs text-zinc-300 font-medium' },
+                        React.createElement('div', { className: 'text-[13px] text-mist font-medium' },
                           group.label + ' (' + group.indices.length + ' terms)'
                         ),
-                        React.createElement('div', { className: 'text-xs text-zinc-500' }, group.desc)
+                        React.createElement('div', { className: 'text-[13px] text-ghost' }, group.desc)
                       )
                     );
                   })
                 ),
 
-                React.createElement('div', { className: 'mt-4 rounded-lg bg-white/[0.05] px-3 py-2 ring-1 ring-inset ring-white/[0.06]' },
-                  React.createElement('div', { className: 'text-xs text-zinc-400' },
+                React.createElement('div', { className: 'mt-4 rounded bg-white/[0.06] px-3 py-2' },
+                  React.createElement('div', { className: 'text-[13px] text-pad' },
                     'Total measurement circuits needed: ',
-                    React.createElement('span', { className: 'text-indigo-400 font-bold' }, data.groups.length),
+                    React.createElement('span', { className: 'font-bold text-white' }, data.groups.length),
                     ' (vs. ', data.terms.length, ' without grouping)'
                   )
                 )

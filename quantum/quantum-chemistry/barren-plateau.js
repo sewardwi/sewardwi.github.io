@@ -128,11 +128,9 @@ function BarrenPlateau() {
 
   var gradToColor = function(v) {
     var norm = Math.min(v / maxGrad, 1);
-    // Green (high gradient) to dark red (low/zero gradient)
-    var r = Math.round(40 + 180 * (1 - norm));
-    var g = Math.round(40 + 200 * norm);
-    var b = Math.round(30 + 20 * norm);
-    return 'rgb(' + r + ',' + g + ',' + b + ')';
+    // Dark (no gradient to follow) to pale pad green (a strong one)
+    var mix = function(low, high) { return Math.round(low + (high - low) * norm); };
+    return 'rgb(' + mix(15, 211) + ',' + mix(58, 228) + ',' + mix(43, 203) + ')';
   };
 
   // Variance for display
@@ -181,7 +179,7 @@ function BarrenPlateau() {
                 className: LAB_UI.range
               })
             ),
-            React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+            React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
               React.createElement('input', { type: 'checkbox', checked: showPath, onChange: function() { setShowPath(!showPath); }, className: LAB_UI.check }),
               'Show optimizer path'
             ),
@@ -202,11 +200,11 @@ function BarrenPlateau() {
             // Heatmap
             React.createElement('div', { className: LAB_UI.dark },
               React.createElement('div', { className: 'mx-auto max-w-[460px]' },
-                React.createElement('div', { className: LAB_UI.label },
-                  'Gradient Magnitude ', React.createElement('span', { className: 'normal-case' }, '(θ₁ vs θ₂)')
+                React.createElement('div', { className: LAB_UI.labelOnDark },
+                  'Gradient Magnitude (θ₁ vs θ₂)'
                 ),
                 // crispEdges on the cell rects: scaled down on small screens they'd otherwise show hairline seams.
-                React.createElement('svg', { width: svgW, height: svgH, viewBox: '0 0 ' + svgW + ' ' + svgH, className: 'mt-2 block h-auto w-full font-mono [&>rect]:[shape-rendering:crispEdges]' },
+                React.createElement('svg', { width: svgW, height: svgH, viewBox: '0 0 ' + svgW + ' ' + svgH, className: 'mt-2 block h-auto w-full tabular-nums [&>rect]:[shape-rendering:crispEdges]' },
 
                   // Heatmap cells
                   grid.map(function(row, r) {
@@ -240,11 +238,11 @@ function BarrenPlateau() {
                         x1: 40 + path[i-1].x * cellSize + cellSize / 2,
                         y1: 10 + path[i-1].y * cellSize + cellSize / 2,
                         x2: px, y2: py,
-                        stroke: '#e5e7eb', strokeWidth: 1.5, opacity: 0.6
+                        stroke: '#EEF5EA', strokeWidth: 1.5, opacity: 0.6
                       }) : null,
                       React.createElement('circle', {
                         cx: px, cy: py, r: isLast ? 5 : 2.5,
-                        fill: isLast ? '#ef4444' : '#e5e7eb', opacity: isLast ? 1 : 0.6
+                        fill: isLast ? '#ef4444' : '#EEF5EA', opacity: isLast ? 1 : 0.6
                       })
                     );
                   }) : null,
@@ -252,20 +250,20 @@ function BarrenPlateau() {
                   // Axis labels
                   React.createElement('text', {
                     x: 40 + heatW / 2, y: svgH - 5,
-                    fill: '#9ca3af', fontSize: '10', textAnchor: 'middle'
+                    fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle'
                   }, 'θ₁'),
                   React.createElement('text', {
                     x: 10, y: 10 + heatH / 2,
-                    fill: '#9ca3af', fontSize: '10', textAnchor: 'middle',
+                    fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle',
                     transform: 'rotate(-90, 10, ' + (10 + heatH / 2) + ')'
                   }, 'θ₂')
                 ),
 
                 // Color scale
-                React.createElement('div', { className: 'flex items-center gap-2 mt-2 text-xs text-zinc-500' },
+                React.createElement('div', { className: 'flex items-center gap-2 mt-2 text-[13px] text-ghost' },
                   React.createElement('span', null, '|∇E| :'),
                   React.createElement('div', {
-                    style: { width: '100px', height: '12px', background: 'linear-gradient(to right, rgb(220,40,30), rgb(120,120,30), rgb(40,240,50))', borderRadius: '2px' }
+                    style: { width: '100px', height: '12px', background: 'linear-gradient(to right, rgb(15,58,43), rgb(211,228,203))', borderRadius: '2px' }
                   }),
                   React.createElement('span', null, 'Low → High')
                 )
@@ -275,9 +273,9 @@ function BarrenPlateau() {
             // Sidebar: variance chart + readouts
             React.createElement('div', { className: 'flex flex-col gap-4' },
               React.createElement('div', { className: LAB_UI.dark },
-                React.createElement('div', { className: LAB_UI.label }, 'Gradient Variance vs Qubit Count'),
-                React.createElement('svg', { width: 250, height: 160, viewBox: '0 0 250 160', className: 'mt-2 block h-auto w-full max-w-[250px] font-mono' },
-                  React.createElement('rect', { x: 40, y: 10, width: 190, height: 110, fill: '#111827', rx: 4 }),
+                React.createElement('div', { className: LAB_UI.labelOnDark }, 'Gradient Variance vs Qubit Count'),
+                React.createElement('svg', { width: 250, height: 160, viewBox: '0 0 250 160', className: 'mt-2 block h-auto w-full max-w-[250px] tabular-nums' },
+                  React.createElement('rect', { x: 40, y: 10, width: 190, height: 110, fill: '#0A2E22', rx: 4 }),
 
                   QUBIT_COUNTS.map(function(n, i) {
                     var barWidth = 30;
@@ -289,15 +287,15 @@ function BarrenPlateau() {
                     return React.createElement('g', { key: 'bar-' + n },
                       React.createElement('rect', {
                         x: x, y: y, width: barWidth, height: barHeight,
-                        fill: isSelected ? '#818cf8' : '#4b5563', rx: 3
+                        fill: isSelected ? '#818cf8' : '#3E6F5A', rx: 3
                       }),
                       React.createElement('text', {
                         x: x + barWidth / 2, y: y - 5,
-                        fill: '#9ca3af', fontSize: '8', textAnchor: 'middle'
+                        fill: '#A9C7B2', fontSize: '8', textAnchor: 'middle'
                       }, variances[i].toExponential(1)),
                       React.createElement('text', {
                         x: x + barWidth / 2, y: 140,
-                        fill: '#d1d5db', fontSize: '10', textAnchor: 'middle'
+                        fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle'
                       }, n + 'q')
                     );
                   })
@@ -305,10 +303,10 @@ function BarrenPlateau() {
               ),
 
               // Info cards
-              React.createElement('div', { className: 'grid gap-3 sm:grid-cols-3 md:grid-cols-1' },
+              React.createElement('div', { className: 'grid gap-x-8 gap-y-5 sm:grid-cols-3 md:grid-cols-1' },
                 React.createElement('div', { className: LAB_UI.stat },
                   React.createElement('div', { className: LAB_UI.statLabel }, 'Gradient Variance'),
-                  React.createElement('div', { className: 'mt-1 font-mono text-sm ' + (nQubits <= 8 ? 'text-green-600' : 'text-red-500') },
+                  React.createElement('div', { className: LAB_UI.statValue },
                     totalVar.toExponential(3)
                   )
                 ),
@@ -321,7 +319,7 @@ function BarrenPlateau() {
                 ),
                 React.createElement('div', { className: LAB_UI.stat },
                   React.createElement('div', { className: LAB_UI.statLabel }, 'Trainability'),
-                  React.createElement('div', { className: 'mt-1 font-mono text-sm ' + (nQubits <= 4 ? 'text-green-600' : nQubits <= 8 ? 'text-yellow-600' : 'text-red-600') },
+                  React.createElement('div', { className: LAB_UI.statValue },
                     nQubits <= 4 ? 'Good — clear gradient signal' :
                     nQubits <= 8 ? 'Degraded — convergence slows' :
                     'Barren plateau — exponentially flat'

@@ -900,8 +900,8 @@ function drawRefuelScene(ctx, W, H, t) {
     ctx.beginPath(); ctx.arc(cx - BW - 4, bodyTopY + 22, 2 + pn * 1.5, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(cx + BW + 4, bodyTopY + 22, 2 + pn * 1.5, 0, Math.PI * 2); ctx.fill();
     // Labels
-    ctx.fillStyle = 'rgba(200,210,225,0.6)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-    ctx.fillText('TANKER', cx - 18, joinY + 188 * s + 12);
+    ctx.fillStyle = 'rgba(200,210,225,0.6)'; ctx.font = "9px Archivo, sans-serif";
+    ctx.fillText('Tanker', cx - 14, joinY + 188 * s + 12);
   } else if (approach) {
     // Next tanker climbing from Earth toward the depot
     const bob = (Math.sin(flick * 0.6) + 1) / 2;
@@ -909,55 +909,55 @@ function drawRefuelScene(ctx, W, H, t) {
     ctx.save(); ctx.translate(tx, ty); ctx.scale(0.34, 0.34);
     drawShip(ctx, { variant: 'tanker', burning: true, flick });
     ctx.restore();
-    ctx.fillStyle = 'rgba(175,192,212,0.7)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+    ctx.fillStyle = 'rgba(175,192,212,0.7)'; ctx.font = "9px Archivo, sans-serif";
     ctx.fillText('tanker inbound', tx - 32, ty + 30);
   }
 
-  ctx.fillStyle = 'rgba(200,210,225,0.6)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('HLS DEPOT', cx - 26, noseTopY - 6);
+  ctx.fillStyle = 'rgba(200,210,225,0.6)'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('HLS depot', cx - 20, noseTopY - 6);
 
   // ── Readout panel ──
   const px = 14, py = 14;
   drawScenePanel(ctx, px, py, 232, 150);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('ALTITUDE', px + 14, py + 22);
-  ctx.fillText('VELOCITY', px + 126, py + 22);
-  ctx.fillStyle = '#60a5fa'; ctx.font = "500 19px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Altitude', px + 14, py + 22);
+  ctx.fillText('Velocity', px + 126, py + 22);
+  ctx.fillStyle = '#60a5fa'; ctx.font = "500 19px Archivo, sans-serif";
   ctx.fillText('300 km', px + 14, py + 42);
-  ctx.fillStyle = '#34d399'; ctx.font = "500 19px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#34d399'; ctx.font = "500 19px Archivo, sans-serif";
   ctx.fillText('7.73', px + 126, py + 42);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
   ctx.fillText('km/s', px + 170, py + 42);
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.moveTo(px + 12, py + 54); ctx.lineTo(px + 220, py + 54); ctx.stroke();
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('ORBITAL REFUELING', px + 14, py + 70);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Orbital refueling', px + 14, py + 70);
 
   let statusMain, statusSub;
-  if (docked)        { statusMain = `Tanker ${tankerNum} of ~${N_TANKERS} docked`;            statusSub = 'Cryo methalox transfer · aft-to-aft'; }
-  else if (prog >= 1){ statusMain = 'Refueling complete';                                    statusSub = 'Full load · preparing for TLI'; }
-  else if (campaign) { statusMain = `Tanker ${Math.min(N_TANKERS, tankerNum + 1)} inbound`;  statusSub = 'Previous tanker departing · depot venting'; }
-  else               { statusMain = 'Awaiting tanker fleet';                                 statusSub = 'Depot holding attitude · sun-shaded'; }
-  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace"; ctx.fillText(statusMain, px + 14, py + 88);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";  ctx.fillText(statusSub, px + 14, py + 102);
-  ctx.fillStyle = '#a1a1aa'; ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+  if (docked)        { statusMain = `Tanker ${tankerNum} of ~${N_TANKERS} docked`;            statusSub = 'Cryo methalox transfer, aft-to-aft'; }
+  else if (prog >= 1){ statusMain = 'Refueling complete';                                    statusSub = 'Full load, preparing for TLI'; }
+  else if (campaign) { statusMain = `Tanker ${Math.min(N_TANKERS, tankerNum + 1)} inbound`;  statusSub = 'Previous tanker departing, depot venting'; }
+  else               { statusMain = 'Awaiting tanker fleet';                                 statusSub = 'Depot holding attitude, sun-shaded'; }
+  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px Archivo, sans-serif"; ctx.fillText(statusMain, px + 14, py + 88);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";  ctx.fillText(statusSub, px + 14, py + 102);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "10px Archivo, sans-serif";
   ctx.fillText(`Depot load: ${Math.round(fillFrac * PROP_SHIP)} / ${PROP_SHIP} t`, px + 14, py + 122);
   ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(px + 14, py + 130, 204, 7);
   ctx.fillStyle = '#50c8ff'; ctx.fillRect(px + 14, py + 130, 204 * fillFrac, 7);
 
-  ctx.fillStyle = 'rgba(180,190,210,0.55)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('LOW EARTH ORBIT · ~300 km', 14, H - 12);
+  ctx.fillStyle = 'rgba(180,190,210,0.55)'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Low Earth orbit, ~300 km', 14, H - 12);
 
   // ── Flashes ──
   const flash = (lbl, a, color) => {
-    ctx.font = "500 16px 'Geist Mono', ui-monospace, monospace"; ctx.textAlign = 'center';
+    ctx.font = "500 16px Archivo, sans-serif"; ctx.textAlign = 'center';
     ctx.fillStyle = `${color},${a.toFixed(2)})`;
     ctx.fillText(lbl, W / 2, 40); ctx.textAlign = 'left';
   };
   if (t < T_LEO_INSERT + 600)
-    flash('✦ DEPOT IN LEO — AWAITING TANKER FLEET', 1 - (t - T_LEO_INSERT) / 600, 'rgba(150,200,255');
+    flash('Depot in LEO, awaiting the tanker fleet', 1 - (t - T_LEO_INSERT) / 600, 'rgba(150,200,255');
   else if (t >= T_REFUEL_DONE && t < T_REFUEL_DONE + 1800)
-    flash('✦ REFUELING COMPLETE — FULL METHALOX LOAD', 1 - (t - T_REFUEL_DONE) / 1800, 'rgba(120,230,180');
+    flash('Refueling complete, full methalox load', 1 - (t - T_REFUEL_DONE) / 1800, 'rgba(120,230,180');
 }
 
 // ── Lunar surface state (altitude above Moon, speed, sub-phase) ───────────────
@@ -1024,7 +1024,7 @@ function drawLunarTape(ctx, W, H, a2y, rocketY) {
   const tapeX = W - 64;
   ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(tapeX, 0); ctx.lineTo(tapeX, H); ctx.stroke();
-  ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+  ctx.font = "10px Archivo, sans-serif";
   for (const [a, lbl] of [[0, 'Surface'], [1, '1 km'], [5, '5 km'], [10, '10 km'], [25, '25 km']]) {
     const y = a2y(a);
     if (y < 12 || y > H - 4) continue;
@@ -1107,42 +1107,42 @@ function drawLunarSurfaceScene(ctx, W, H, t) {
   // ── Readout panel ──
   const px = 14, py = 14;
   drawScenePanel(ctx, px, py, 228, 132);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('ALT (LUNAR)', px + 14, py + 22);
-  ctx.fillText('VELOCITY', px + 128, py + 22);
-  ctx.fillStyle = '#9aa6ff'; ctx.font = "500 18px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Altitude (lunar)', px + 14, py + 22);
+  ctx.fillText('Velocity', px + 128, py + 22);
+  ctx.fillStyle = '#9aa6ff'; ctx.font = "500 18px Archivo, sans-serif";
   ctx.fillText(fmtAltKm(st.altMoon), px + 14, py + 42);
-  ctx.fillStyle = '#34d399'; ctx.font = "500 18px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#34d399'; ctx.font = "500 18px Archivo, sans-serif";
   ctx.fillText(st.vel.toFixed(2), px + 128, py + 42);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
   ctx.fillText('km/s', px + 170, py + 42);
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.moveTo(px + 12, py + 54); ctx.lineTo(px + 216, py + 54); ctx.stroke();
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText(st.phase === 'descent' ? 'POWERED DESCENT'
-             : st.phase === 'surface' ? 'SURFACE OPERATIONS' : 'LUNAR ASCENT', px + 14, py + 70);
-  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText(st.phase === 'descent' ? 'Powered descent'
+             : st.phase === 'surface' ? 'Surface operations' : 'Lunar ascent', px + 14, py + 70);
+  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px Archivo, sans-serif";
   ctx.fillText('Starship HLS', px + 14, py + 88);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText(st.phase === 'descent' ? 'High-mounted thrusters · low regolith'
-             : st.phase === 'surface' ? 'Crew elevator deployed · EVA'
-             : '6 Raptors · climbing to NRHO', px + 14, py + 102);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText(st.phase === 'descent' ? 'High-mounted thrusters, low regolith'
+             : st.phase === 'surface' ? 'Crew elevator deployed, EVA'
+             : '6 Raptors, climbing to NRHO', px + 14, py + 102);
   if (st.phase === 'surface') {
     const days = (t - T_LANDING) / 86400;
-    ctx.fillStyle = '#a1a1aa'; ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+    ctx.fillStyle = '#a1a1aa'; ctx.font = "10px Archivo, sans-serif";
     ctx.fillText(`Surface time: ${days.toFixed(1)} d (planned 6.5+)`, px + 14, py + 122);
   }
-  ctx.fillStyle = 'rgba(180,190,210,0.55)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('LUNAR SOUTH POLE · Shackleton region', 14, H - 12);
+  ctx.fillStyle = 'rgba(180,190,210,0.55)'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Lunar south pole, Shackleton region', 14, H - 12);
 
   // ── Flashes ──
-  for (const [ft, lbl, win] of [[T_LANDING, 'LUNAR TOUCHDOWN', 4320],
-                                [T_SURFACE_END, 'LUNAR ASCENT — LIFTOFF', 4320]]) {
+  for (const [ft, lbl, win] of [[T_LANDING, 'Lunar touchdown', 4320],
+                                [T_SURFACE_END, 'Lunar ascent liftoff', 4320]]) {
     const dt = t - ft;
     if (dt >= 0 && dt < win) {
-      ctx.font = "500 16px 'Geist Mono', ui-monospace, monospace"; ctx.textAlign = 'center';
+      ctx.font = "500 16px Archivo, sans-serif"; ctx.textAlign = 'center';
       ctx.fillStyle = `rgba(255,255,255,${(1 - dt / win).toFixed(2)})`;
-      ctx.fillText(`✦ ${lbl}`, W / 2, 40); ctx.textAlign = 'left';
+      ctx.fillText(lbl, W / 2, 40); ctx.textAlign = 'left';
     }
   }
 }
@@ -1162,11 +1162,11 @@ function drawCislunarScene(ctx, W, H, t) {
   ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(earth.x, earth.y, earth.r, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = 'rgba(220,235,245,0.18)';
   ctx.beginPath(); ctx.ellipse(earth.x - 4, earth.y + 3, earth.r * 0.6, earth.r * 0.3, 0.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(150,180,235,0.5)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace"; ctx.fillText('EARTH', earth.x - 16, earth.y + earth.r + 14);
+  ctx.fillStyle = 'rgba(150,180,235,0.5)'; ctx.font = "9px Archivo, sans-serif"; ctx.fillText('Earth', earth.x - 11, earth.y + earth.r + 14);
   const mg = ctx.createRadialGradient(moon.x - 6, moon.y - 6, 2, moon.x, moon.y, moon.r);
   mg.addColorStop(0, '#e2ded4'); mg.addColorStop(0.6, '#a09890'); mg.addColorStop(1, '#3a3a3a');
   ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(moon.x, moon.y, moon.r, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(200,205,215,0.5)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace"; ctx.fillText('MOON', moon.x - 14, moon.y + moon.r + 14);
+  ctx.fillStyle = 'rgba(200,205,215,0.5)'; ctx.font = "9px Archivo, sans-serif"; ctx.fillText('Moon', moon.x - 12, moon.y + moon.r + 14);
 
   // Trans-lunar arc (Earth → Moon)
   const ctrl = { x: W * 0.5, y: H * 0.16 };
@@ -1196,55 +1196,55 @@ function drawCislunarScene(ctx, W, H, t) {
     craftX = bez(p, earth.x + earth.r, ctrl.x, moon.x - moon.r);
     craftY = bez(p, earth.y, ctrl.y, moon.y);
     burning = t < T_TLI_END;
-    phaseLabel = burning ? 'TRANS-LUNAR INJECTION' : 'CISLUNAR COAST';
-    sub = burning ? 'ΔV ≈ 3.1 km/s · departing LEO' : '~5-day coast to the Moon';
+    phaseLabel = burning ? 'Trans-lunar injection' : 'Cislunar coast';
+    sub = burning ? 'ΔV ≈ 3.1 km/s, departing LEO' : '~5-day coast to the Moon';
   } else {
     const base = t > T_NRHO_RV ? T_NRHO_RV : T_LOI;
     const ang  = -Math.PI / 2 + (t - base) / NRHO_PERIOD * Math.PI * 2;
     craftX = moon.x + 30 * Math.cos(ang);
     craftY = (moon.y - 6) + 46 * Math.sin(ang);
-    if (t > T_NRHO_RV)     { phaseLabel = 'NRHO — RENDEZVOUS COMPLETE'; sub = 'HLS holds in NRHO for reuse'; }
-    else if (t >= T_DOI)   { phaseLabel = 'DESCENT ORBIT COAST';        sub = 'Coasting to 15 km perilune'; }
-    else                   { phaseLabel = 'NRHO LOITER';                sub = 'Awaiting Orion crew · 9:2 resonant halo'; }
+    if (t > T_NRHO_RV)     { phaseLabel = 'NRHO, rendezvous complete'; sub = 'HLS holds in NRHO for reuse'; }
+    else if (t >= T_DOI)   { phaseLabel = 'Descent orbit coast';        sub = 'Coasting to 15 km perilune'; }
+    else                   { phaseLabel = 'NRHO loiter';                sub = 'Awaiting Orion crew, 9:2 resonant halo'; }
   }
 
   // Craft (small HLS) + plume during a burn
   ctx.save(); ctx.translate(craftX, craftY); ctx.scale(0.16, 0.16);
   drawShip(ctx, { variant: 'hls', burning, flick });
   ctx.restore();
-  ctx.fillStyle = 'rgba(180,220,255,0.7)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = 'rgba(180,220,255,0.7)'; ctx.font = "9px Archivo, sans-serif";
   ctx.fillText('HLS', craftX + 9, craftY - 7);
 
   // Readout panel
   const px = 14, py = 14;
   drawScenePanel(ctx, px, py, 236, 118);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('FROM EARTH', px + 14, py + 22);
-  ctx.fillText('VELOCITY', px + 134, py + 22);
-  ctx.fillStyle = '#60a5fa'; ctx.font = "500 17px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('From Earth', px + 14, py + 22);
+  ctx.fillText('Velocity', px + 134, py + 22);
+  ctx.fillStyle = '#60a5fa'; ctx.font = "500 17px Archivo, sans-serif";
   ctx.fillText(fmtAltKm(alt), px + 14, py + 42);
-  ctx.fillStyle = '#34d399'; ctx.font = "500 17px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#34d399'; ctx.font = "500 17px Archivo, sans-serif";
   ctx.fillText(vel.toFixed(2), px + 134, py + 42);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace"; ctx.fillText('km/s', px + 178, py + 42);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif"; ctx.fillText('km/s', px + 178, py + 42);
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.moveTo(px + 12, py + 54); ctx.lineTo(px + 224, py + 54); ctx.stroke();
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace"; ctx.fillText(phaseLabel, px + 14, py + 70);
-  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace"; ctx.fillText('Starship HLS', px + 14, py + 88);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace"; ctx.fillText(sub, px + 14, py + 104);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif"; ctx.fillText(phaseLabel, px + 14, py + 70);
+  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px Archivo, sans-serif"; ctx.fillText('Starship HLS', px + 14, py + 88);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif"; ctx.fillText(sub, px + 14, py + 104);
 
-  ctx.fillStyle = 'rgba(180,190,210,0.55)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('CISLUNAR SPACE · Earth–Moon transit', 14, H - 12);
+  ctx.fillStyle = 'rgba(180,190,210,0.55)'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Cislunar space, Earth–Moon transit', 14, H - 12);
 
   // Flashes
-  for (const [ft, lbl, win] of [[T_TLI, 'TLI BURN', 600],
-                                [T_LOI, 'NRHO INSERTION', 4320],
-                                [T_DOI, 'DESCENT ORBIT INSERTION', 4320],
-                                [T_NRHO_RV, 'NRHO RENDEZVOUS', 4320]]) {
+  for (const [ft, lbl, win] of [[T_TLI, 'TLI burn', 600],
+                                [T_LOI, 'NRHO insertion', 4320],
+                                [T_DOI, 'Descent orbit insertion', 4320],
+                                [T_NRHO_RV, 'NRHO rendezvous', 4320]]) {
     const dt = t - ft;
     if (dt >= 0 && dt < win) {
-      ctx.font = "500 16px 'Geist Mono', ui-monospace, monospace"; ctx.textAlign = 'center';
+      ctx.font = "500 16px Archivo, sans-serif"; ctx.textAlign = 'center';
       ctx.fillStyle = `rgba(255,255,255,${(1 - dt / win).toFixed(2)})`;
-      ctx.fillText(`✦ ${lbl}`, W / 2, 40); ctx.textAlign = 'left';
+      ctx.fillText(lbl, W / 2, 40); ctx.textAlign = 'left';
     }
   }
 }
@@ -1321,7 +1321,7 @@ function drawShipAscentView(ctx, W, H, t, opts) {
   const tapeX = W - 70;
   ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(tapeX, 0); ctx.lineTo(tapeX, H); ctx.stroke();
-  ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+  ctx.font = "10px Archivo, sans-serif";
   const niceStep = (span) => {
     const raw = span / 7;
     const mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -1455,24 +1455,24 @@ function drawShipAscentView(ctx, W, H, t, opts) {
   else ctx.rect(panelX, panelY, 218, 158);
   ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('ALTITUDE', panelX + 14, panelY + 22);
-  ctx.fillText('VELOCITY', panelX + 116, panelY + 22);
-  ctx.fillStyle = '#60a5fa'; ctx.font = "500 19px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Altitude', panelX + 14, panelY + 22);
+  ctx.fillText('Velocity', panelX + 116, panelY + 22);
+  ctx.fillStyle = '#60a5fa'; ctx.font = "500 19px Archivo, sans-serif";
   ctx.fillText(fmtAlt(alt), panelX + 14, panelY + 42);
-  ctx.fillStyle = '#34d399'; ctx.font = "500 19px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#34d399'; ctx.font = "500 19px Archivo, sans-serif";
   ctx.fillText(vel.toFixed(2), panelX + 116, panelY + 42);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
   ctx.fillText('km/s', panelX + 164, panelY + 42);
 
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.moveTo(panelX+12, panelY+54); ctx.lineTo(panelX+206, panelY+54); ctx.stroke();
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('VEHICLE STACK', panelX + 14, panelY + 70);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Vehicle stack', panelX + 14, panelY + 70);
 
   const CONFIG = [
     { label: 'Starship (HLS)',  color: '#c8ccd2', goneAt: null,        note: '6 Raptors' },
-    { label: 'Super Heavy',     color: '#90929a', goneAt: T_HOT_STAGE, note: '33 Raptors · hot-stage sep' },
+    { label: 'Super Heavy',     color: '#90929a', goneAt: T_HOT_STAGE, note: '33 Raptors, hot-stage sep' },
   ];
   let ry = panelY + 86;
   for (const c of CONFIG) {
@@ -1480,7 +1480,7 @@ function drawShipAscentView(ctx, W, H, t, opts) {
     ctx.globalAlpha = gone ? 0.34 : 1;
     ctx.fillStyle = c.color;
     ctx.beginPath(); ctx.arc(panelX+19, ry-3, 4, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = gone ? '#71717a' : '#e4e4e7'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
+    ctx.fillStyle = gone ? '#71717a' : '#e4e4e7'; ctx.font = "11px Archivo, sans-serif";
     ctx.fillText(c.label, panelX+30, ry);
     if (gone) {
       ctx.strokeStyle = '#71717a';
@@ -1489,7 +1489,7 @@ function drawShipAscentView(ctx, W, H, t, opts) {
       ctx.lineTo(panelX+30 + ctx.measureText(c.label).width, ry-4);
       ctx.stroke();
     }
-    ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+    ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
     ctx.fillText(c.note, panelX+30, ry + 13);
     ctx.globalAlpha = 1;
     ry += 28;
@@ -1497,25 +1497,25 @@ function drawShipAscentView(ctx, W, H, t, opts) {
 
   // ── Event flashes ─────────────────────────────────────────────────────────
   const FLASH = [
-    [T_MAXQ,          'MAX-Q',              60],
-    [T_HOT_STAGE,     'HOT STAGING',        90],
-    [T_BOOSTER_CATCH, 'MECHAZILLA CATCH',   420],
-    [T_SHIP_MECO,     'SHIP MECO',          180],
-    [T_LEO_INSERT,    'LEO INSERTION',      600],
-    [T_TLI,           'TLI BURN',           600],
-    [T_LOI,           'NRHO INSERTION',     4320],
-    [T_LANDING,       'LUNAR LANDING',      4320],
-    [T_SURFACE_END,   'LUNAR ASCENT',       4320],
+    [T_MAXQ,          'Max-Q',              60],
+    [T_HOT_STAGE,     'Hot staging',        90],
+    [T_BOOSTER_CATCH, 'Mechazilla catch',   420],
+    [T_SHIP_MECO,     'Ship MECO',          180],
+    [T_LEO_INSERT,    'LEO insertion',      600],
+    [T_TLI,           'TLI burn',           600],
+    [T_LOI,           'NRHO insertion',     4320],
+    [T_LANDING,       'Lunar landing',      4320],
+    [T_SURFACE_END,   'Lunar ascent',       4320],
   ];
-  if (!noFlash) for (const [ft, lbl, win] of FLASH) {
-    const dt = t - ft;
-    if (dt >= 0 && dt < win) {
-      ctx.font = "500 16px 'Geist Mono', ui-monospace, monospace";
-      ctx.fillStyle = `rgba(255,255,255,${(1 - dt/win).toFixed(2)})`;
-      ctx.textAlign = 'center';
-      ctx.fillText(`✦ ${lbl}`, W / 2, 40);
-      ctx.textAlign = 'left';
-    }
+  // Only the newest one: the catch is still fading out when the ship cuts off.
+  const now = !noFlash && FLASH.filter(([ft, , win]) => t >= ft && t < ft + win).pop();
+  if (now) {
+    const [ft, lbl, win] = now;
+    ctx.font = "500 16px Archivo, sans-serif";
+    ctx.fillStyle = `rgba(255,255,255,${(1 - (t - ft) / win).toFixed(2)})`;
+    ctx.textAlign = 'center';
+    ctx.fillText(lbl, W / 2, 40);
+    ctx.textAlign = 'left';
   }
 }
 
@@ -1609,7 +1609,7 @@ function drawBoosterReturnView(ctx, W, H, t, opts) {
   const tapeX = W - 64;
   ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(tapeX, 0); ctx.lineTo(tapeX, H); ctx.stroke();
-  ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+  ctx.font = "10px Archivo, sans-serif";
   for (const [a, lbl] of [[0.5, '500 m'], [1, '1 km'], [5, '5 km'], [20, '20 km'], [50, '50 km'], [80, '80 km']]) {
     const y = baseY(a);
     if (y < 10 || y > H - 4) continue;
@@ -1659,30 +1659,30 @@ function drawBoosterReturnView(ctx, W, H, t, opts) {
   // Readout panel
   const px = 14, py = 14;
   drawScenePanel(ctx, px, py, 210, 126);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('ALTITUDE', px + 14, py + 22);
-  ctx.fillText('VELOCITY', px + 112, py + 22);
-  ctx.fillStyle = '#ff8a3c'; ctx.font = "500 17px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('Altitude', px + 14, py + 22);
+  ctx.fillText('Velocity', px + 112, py + 22);
+  ctx.fillStyle = '#ff8a3c'; ctx.font = "500 17px Archivo, sans-serif";
   ctx.fillText(fmtAltKm(st.alt), px + 14, py + 42);
-  ctx.fillStyle = '#34d399'; ctx.font = "500 17px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#34d399'; ctx.font = "500 17px Archivo, sans-serif";
   ctx.fillText(st.vel.toFixed(2), px + 112, py + 42);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace"; ctx.fillText('km/s', px + 156, py + 42);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif"; ctx.fillText('km/s', px + 156, py + 42);
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.beginPath(); ctx.moveTo(px + 12, py + 54); ctx.lineTo(px + 198, py + 54); ctx.stroke();
-  const PL = { flip: 'FLIP MANEUVER', boostback: 'BOOSTBACK BURN', descent: 'DESCENT · GRID FINS', landing: 'LANDING BURN', caught: 'CAUGHT ✓' };
-  ctx.fillStyle = st.phase === 'caught' ? '#34d399' : '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+  const PL = { flip: 'Flip maneuver', boostback: 'Boostback burn', descent: 'Descent, grid fins', landing: 'Landing burn', caught: 'Caught ✓' };
+  ctx.fillStyle = st.phase === 'caught' ? '#34d399' : '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
   ctx.fillText(PL[st.phase], px + 14, py + 70);
-  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
+  ctx.fillStyle = '#e4e4e7'; ctx.font = "11px Archivo, sans-serif";
   ctx.fillText('Super Heavy', px + 14, py + 88);
-  ctx.fillStyle = '#71717a'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
-  ctx.fillText('33 Raptors · tower catch, no legs', px + 14, py + 104);
+  ctx.fillStyle = '#a1a1aa'; ctx.font = "9px Archivo, sans-serif";
+  ctx.fillText('33 Raptors, tower catch, no legs', px + 14, py + 104);
 
   // Flash
   const dtc = t - T_BOOSTER_CATCH;
   if (!noFlash && dtc >= 0 && dtc < 420) {
-    ctx.font = "500 15px 'Geist Mono', ui-monospace, monospace"; ctx.textAlign = 'center';
+    ctx.font = "500 15px Archivo, sans-serif"; ctx.textAlign = 'center';
     ctx.fillStyle = `rgba(120,230,160,${(1 - dtc / 420).toFixed(2)})`;
-    ctx.fillText('✦ MECHAZILLA CATCH', W / 2, 38); ctx.textAlign = 'left';
+    ctx.fillText('Mechazilla catch', W / 2, 38); ctx.textAlign = 'left';
   }
 }
 
@@ -1717,26 +1717,26 @@ function drawBoosterSplitView(ctx, W, H, t) {
 
   // Divider + labels
   ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(halfW - 1, 0, 2, H);
-  ctx.font = "500 10px 'Geist Mono', ui-monospace, monospace"; ctx.textAlign = 'center';
+  ctx.font = "500 10px Archivo, sans-serif"; ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(200,210,225,0.7)';
   if (tb < BOTH) {
-    ctx.fillText('HOT STAGING — STARSHIP + SUPER HEAVY', W / 2, H - 14);
+    for (const x of [halfW * 0.5, halfW + rW * 0.5]) ctx.fillText('Starship and Super Heavy', x, H - 14);
   } else {
-    ctx.fillText('STARSHIP — ASCENT', halfW * 0.5, H - 14);
-    ctx.fillText('SUPER HEAVY — RETURN', halfW + rW * 0.5, H - 14);
+    ctx.fillText('Starship, ascent', halfW * 0.5, H - 14);
+    ctx.fillText('Super Heavy, return', halfW + rW * 0.5, H - 14);
   }
 
   // Combined event banner — centred over the divider, clear of both panels
   let banner = null, col = null;
   if (t >= T_BOOSTER_CATCH && t < T_BOOSTER_CATCH + 18) {
-    banner = '✦ MECHAZILLA CATCH'; col = `rgba(120,230,160,${(1 - (t - T_BOOSTER_CATCH) / 18).toFixed(2)})`;
+    banner = 'Mechazilla catch'; col = `rgba(120,230,160,${(1 - (t - T_BOOSTER_CATCH) / 18).toFixed(2)})`;
   } else if (t >= T_BOOSTER_BOOST - 6 && t <= 236) {
-    banner = 'BOOSTBACK BURN'; col = 'rgba(255,170,80,0.9)';
+    banner = 'Boostback burn'; col = 'rgba(255,170,80,0.9)';
   } else if (t >= T_HOT_STAGE && t < T_HOT_STAGE + 26) {
-    banner = '✦ HOT STAGING'; col = `rgba(255,255,255,${(1 - (t - T_HOT_STAGE) / 26).toFixed(2)})`;
+    banner = 'Hot staging'; col = `rgba(255,255,255,${(1 - (t - T_HOT_STAGE) / 26).toFixed(2)})`;
   }
   if (banner) {
-    ctx.font = "500 16px 'Geist Mono', ui-monospace, monospace";
+    ctx.font = "500 16px Archivo, sans-serif";
     ctx.fillStyle = col;
     ctx.fillText(banner, W / 2, 196);   // over the divider, below both panels
   }
@@ -1836,7 +1836,7 @@ function StarshipSimulation() {
       const apo  = sc(pt.moon.x + NRHO_R_APO * Math.cos(pt.moon.angle),
                       pt.moon.y + NRHO_R_APO * Math.sin(pt.moon.angle));
       ctx.fillStyle = 'rgba(150,200,255,0.4)';
-      ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+      ctx.font = "9px Archivo, sans-serif";
       ctx.fillText('perilune (3200 km)', peri.sx + 5, peri.sy);
       ctx.fillText('apolune (70,000 km)', apo.sx - 110, apo.sy);
     }
@@ -1859,7 +1859,7 @@ function StarshipSimulation() {
         const bs = sc(bp.x, bp.y);
         ctx.beginPath(); ctx.arc(bs.sx, bs.sy, 4, 0, Math.PI*2);
         ctx.fillStyle = '#ff8030'; ctx.fill();
-        ctx.fillStyle = 'rgba(255,180,80,0.8)'; ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+        ctx.fillStyle = 'rgba(255,180,80,0.8)'; ctx.font = "10px Archivo, sans-serif";
         ctx.fillText('Super Heavy', bs.sx + 6, bs.sy - 3);
       }
     }
@@ -1918,45 +1918,45 @@ function StarshipSimulation() {
       let mainLabel;
       if (alt < 1500) mainLabel = `Earth alt: ${Math.round(alt)} km`;
       else            mainLabel = `${Math.round(dist).toLocaleString()} km from Earth`;
-      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = "11px 'Geist Mono', ui-monospace, monospace";
+      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = "11px Archivo, sans-serif";
       ctx.fillText(mainLabel, vs.sx + 11, vs.sy - 8);
 
       if (view !== 'ascent' && distMoon < 200000) {
         const moonLabel = altMoon < 1 ? 'On lunar surface' :
                           altMoon < 100 ? `Lunar alt: ${altMoon.toFixed(1)} km` :
                           `${Math.round(altMoon).toLocaleString()} km above Moon`;
-        ctx.fillStyle = 'rgba(180,210,255,0.75)'; ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+        ctx.fillStyle = 'rgba(180,210,255,0.75)'; ctx.font = "10px Archivo, sans-serif";
         ctx.fillText(moonLabel, vs.sx + 11, vs.sy + 6);
       }
 
       // HLS label
-      ctx.fillStyle = 'rgba(180,220,255,0.6)'; ctx.font = "9px 'Geist Mono', ui-monospace, monospace";
+      ctx.fillStyle = 'rgba(180,220,255,0.6)'; ctx.font = "9px Archivo, sans-serif";
       ctx.fillText('HLS', vs.sx - 22, vs.sy + 4);
     }
 
     // Event flashes
     const flashes = [
-      { t: T_HOT_STAGE,     label: '✦ HOT STAGING',       color: '#ffaa50' },
-      { t: T_BOOSTER_CATCH, label: '✦ MECHAZILLA CATCH',  color: '#ff8030' },
-      { t: T_TLI,           label: '✦ TLI BURN',          color: '#cc55ff' },
-      { t: T_LOI,           label: '✦ NRHO INSERTION',    color: '#80c0ff' },
-      { t: T_LANDING,       label: '✦ LUNAR LANDING',     color: '#80ffaa' },
-      { t: T_SURFACE_END,   label: '✦ LUNAR ASCENT',      color: '#50ffaa' },
-      { t: T_NRHO_RV,       label: '✦ NRHO RENDEZVOUS',   color: '#a0a0ff' },
+      { t: T_HOT_STAGE,     label: 'Hot staging',       color: '#ffaa50' },
+      { t: T_BOOSTER_CATCH, label: 'Mechazilla catch',  color: '#ff8030' },
+      { t: T_TLI,           label: 'TLI burn',          color: '#cc55ff' },
+      { t: T_LOI,           label: 'NRHO insertion',    color: '#80c0ff' },
+      { t: T_LANDING,       label: 'Lunar landing',     color: '#80ffaa' },
+      { t: T_SURFACE_END,   label: 'Lunar ascent',      color: '#50ffaa' },
+      { t: T_NRHO_RV,       label: 'NRHO rendezvous',   color: '#a0a0ff' },
     ];
     for (const fl of flashes) {
       const dt = Math.abs(pt.t - fl.t);
       const window = fl.t < 1000 ? 60 : fl.t < 86400 ? 600 : 14400;
       if (dt < window) {
         const alpha = (1 - dt / window).toFixed(2);
-        ctx.font = "500 14px 'Geist Mono', ui-monospace, monospace";
+        ctx.font = "500 14px Archivo, sans-serif";
         ctx.fillStyle = `rgba(255,255,255,${alpha})`;
-        ctx.fillText(fl.label, ox - 90, 44);
+        ctx.textAlign = 'center'; ctx.fillText(fl.label, W / 2, 44); ctx.textAlign = 'left';
       }
     }
 
     // Corner info
-    ctx.font = "10px 'Geist Mono', ui-monospace, monospace"; ctx.fillStyle = 'rgba(120,120,140,0.6)';
+    ctx.font = "10px Archivo, sans-serif"; ctx.fillStyle = 'rgba(120,120,140,0.6)';
     const viewLabel = view === 'ascent' ? '±20,000 km (Earth)' : view === 'cislunar' ? '±460,000 km (Cislunar)' : '±90,000 km (Lunar)';
     ctx.fillText(viewLabel, 10, H - 10);
 
@@ -1969,7 +1969,7 @@ function StarshipSimulation() {
       ctx.fillRect(bx, by, barW, barH);
       ctx.fillStyle = '#50ffaa';
       ctx.fillRect(bx, by, barW * prog, barH);
-      ctx.font = "10px 'Geist Mono', ui-monospace, monospace";
+      ctx.font = "10px Archivo, sans-serif";
       ctx.fillStyle = 'rgba(200,220,200,0.85)';
       ctx.fillText(`Refuel: ${Math.round(prog * 100)}% (${Math.round(prog * PROP_SHIP)} / ${PROP_SHIP} t methalox)`, bx, by - 4);
     }
@@ -1977,32 +1977,20 @@ function StarshipSimulation() {
   }, [trajectory]);
 
   const legend = (view) => view === 'rocket' ? (
-    <React.Fragment>
-      <div style={eyebrow}>Starship Stack</div>
-      <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
-        {[
-          ['#c8ccd2','Starship (HLS) — 6 Raptors'],
-          ['#90929a','Super Heavy — 33 Raptors'],
-        ].map(([color, label]) => (
-          <div key={label} style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-            <div style={{ width:'10px', height:'10px', borderRadius:'50%', background:color, flexShrink:0 }} />
-            <span style={{ fontSize:'12px', lineHeight:'16px', color:'#a1a1aa' }}>{label}</span>
-          </div>
-        ))}
-      </div>
-      <div style={{ fontSize:'12px', color:'#71717a', marginTop:'16px', paddingTop:'14px',
-        borderTop:'1px solid rgba(255,255,255,0.06)', lineHeight:'1.6' }}>
-        A continuous mission story — use the phase buttons below to jump between
-        acts. Launch is true-to-scale; at hot staging (~T+2:42) the view splits
-        to follow the ship's climb (left) and the booster's flyback + Mechazilla
-        catch (right) side by side. Then the LEO depot during tanker refueling
-        (aft-to-aft cryo transfer), the Earth–Moon cislunar coast and NRHO
-        insertion, and the lunar south pole for powered descent, crew-elevator
-        surface ops, and liftoff back to NRHO.
-      </div>
-    </React.Fragment>
+    <SimLegend title="Starship stack" dot items={[
+      ['#c8ccd2','Starship (HLS), 6 Raptors'],
+      ['#90929a','Super Heavy, 33 Raptors'],
+    ]}>
+      A continuous mission story: use the phase buttons to jump between
+      acts. Launch is true-to-scale; at hot staging (~T+2:42) the view splits
+      to follow the ship's climb (left) and the booster's flyback + Mechazilla
+      catch (right) side by side. Then the LEO depot during tanker refueling
+      (aft-to-aft cryo transfer), the Earth–Moon cislunar coast and NRHO
+      insertion, and the lunar south pole for powered descent, crew-elevator
+      surface ops, and liftoff back to NRHO.
+    </SimLegend>
   ) : (
-    <TrailLegend items={[
+    <SimLegend title="Trail colors" items={[
       ['#ff7030','Super Heavy ascent'],
       ['#ffc040','Starship ascent'],
       ['#40aaff','LEO + refueling'],
@@ -2040,61 +2028,57 @@ function StarshipSimulation() {
 // on the propellant it lifts itself.
 function DeltaVLadder() {
   const BURNS = [
-    { label: 'Launch → LEO',        dv: 9.4,  who: 'Booster + Ship', color: '#ff7030' },
-    { label: 'LEO → TLI',           dv: 3.1,  who: 'HLS · refueled', color: '#a855f7' },
-    { label: 'TLI → NRHO',          dv: 0.45, who: 'HLS',            color: '#60a5fa' },
-    { label: 'DOI (descent orbit)', dv: 0.05, who: 'HLS',            color: '#60a5fa' },
-    { label: 'Powered descent',     dv: 2.0,  who: 'HLS',            color: '#34d399' },
-    { label: 'Lunar ascent',        dv: 1.9,  who: 'HLS',            color: '#fbbf24' },
-    { label: 'NRHO rendezvous',     dv: 0.5,  who: 'HLS',            color: '#60a5fa' },
+    { label: 'Launch to LEO',       dv: 9.4,  who: 'Booster + Ship' },
+    { label: 'LEO to TLI',          dv: 3.1,  who: 'HLS, refueled' },
+    { label: 'TLI to NRHO',         dv: 0.45, who: 'HLS' },
+    { label: 'DOI (descent orbit)', dv: 0.05, who: 'HLS' },
+    { label: 'Powered descent',     dv: 2.0,  who: 'HLS' },
+    { label: 'Lunar ascent',        dv: 1.9,  who: 'HLS' },
+    { label: 'NRHO rendezvous',     dv: 0.5,  who: 'HLS' },
   ];
   const MAX = 9.4;
-  const mono = "'Geist Mono', ui-monospace, monospace";
   return (
-    <Section title="ΔV Budget — why it must refuel to leave LEO">
-      <p style={{ color:'#a1a1aa', fontSize:'14px', lineHeight:'1.65', marginBottom:'24px', maxWidth:'760px' }}>
+    <div>
+      <h2 className={LAB_UI.title}>ΔV budget: why it must refuel to leave LEO</h2>
+      <p className={LAB_UI.lead}>
         Each bar is the velocity change for one maneuver (km/s). The full stack spends ~9.4 km/s just
-        reaching orbit — a reusable Starship has nothing left for the Moon. Refueling in LEO refills the
+        reaching orbit, so a reusable Starship has nothing left for the Moon. Refueling in LEO refills the
         tanks so HLS can spend another ~8 km/s on the round trip.
       </p>
-      <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
+      <div className="mt-8 grid gap-2.5 text-sm">
         {BURNS.map((b, i) => (
           <React.Fragment key={b.label}>
             {i === 1 && (
-              <div style={{ display:'flex', alignItems:'center', gap:'10px', padding:'4px 0' }}>
-                <div style={{ flex:1, height:'1px', background:'rgba(52,211,153,0.35)' }} />
-                <span className="sm:whitespace-nowrap" style={{ fontFamily:mono, fontSize:'11px', lineHeight:'16px', color:'#34d399', textAlign:'center' }}>⛽ refuel in LEO — tanks back to full (~1,200 t)</span>
-                <div style={{ flex:1, height:'1px', background:'rgba(52,211,153,0.35)' }} />
-              </div>
+              <p className="my-2 border-t-2 border-pad pt-2 text-moss">Refuel in LEO: tanks back to full (~1,200 t)</p>
             )}
-            <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
-              <div className="w-[108px] sm:w-[140px]" style={{ textAlign:'right', flexShrink:0 }}>
-                <div style={{ fontSize:'13px', lineHeight:'18px', color:'#e4e4e7' }}>{b.label}</div>
-                <div className="sm:hidden" style={{ fontFamily:mono, fontSize:'10px', lineHeight:'14px', color:'#71717a', marginTop:'2px' }}>{b.who}</div>
+            <div className="flex items-center gap-3">
+              <div className="w-[108px] shrink-0 sm:w-[150px]">
+                <p>{b.label}</p>
+                <p className="text-[13px] text-moss sm:hidden">{b.who}</p>
               </div>
-              <div style={{ flex:1, minWidth:0, height:'14px', background:'rgba(255,255,255,0.04)', borderRadius:'9999px', overflow:'hidden' }}>
-                <div style={{ width:((b.dv / MAX) * 100) + '%', height:'100%', background:b.color, opacity:0.9, minWidth:'2px', borderRadius:'9999px' }} />
+              <div className="min-w-0 flex-1">
+                <div className="h-4 min-w-[2px] rounded-r bg-ink" style={{ width: (b.dv / MAX) * 100 + '%' }} />
               </div>
-              <div style={{ width:'40px', fontFamily:mono, fontSize:'13px', color:'#f4f4f5', textAlign:'right', flexShrink:0, fontVariantNumeric:'tabular-nums' }}>{b.dv.toFixed(2)}</div>
-              <div className="hidden sm:block" style={{ width:'112px', fontFamily:mono, fontSize:'11px', color:'#71717a', flexShrink:0 }}>{b.who}</div>
+              <p className="w-10 shrink-0 text-right font-semibold tabular-nums">{b.dv.toFixed(2)}</p>
+              <p className="hidden w-28 shrink-0 text-moss sm:block">{b.who}</p>
             </div>
           </React.Fragment>
         ))}
       </div>
-      <div style={{ marginTop:'24px', display:'flex', gap:'10px', flexWrap:'wrap' }}>
+      <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-4">
         {[
           ['HLS ΔV after LEO', '~8.0 km/s'],
           ['Raptor vacuum ISP', '380 s'],
           ['Mass ratio needed', '≈ 8.6×'],
           ['Propellant for ~100 t dry', '~1,200 t'],
         ].map(([k, v]) => (
-          <div key={k} style={{ flex:'1 1 130px', padding:'12px 14px', background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'12px' }}>
-            <div style={{ fontFamily:mono, fontSize:'10.5px', lineHeight:'15px', color:'#71717a', textTransform:'uppercase', letterSpacing:'0.12em' }}>{k}</div>
-            <div style={{ fontFamily:mono, fontSize:'17px', lineHeight:'24px', fontWeight:500, color:'#f4f4f5', marginTop:'6px' }}>{v}</div>
+          <div key={k} className={LAB_UI.stat}>
+            <dt className={LAB_UI.statLabel}>{k}</dt>
+            <dd className={LAB_UI.statValue}>{v}</dd>
           </div>
         ))}
-      </div>
-    </Section>
+      </dl>
+    </div>
   );
 }
 
@@ -2103,93 +2087,67 @@ function DeltaVLadder() {
 function RefuelingInfographic() {
   const N = 14, PER = 100, NEED = 1200;
   const CH4_H = 26, H2_H = Math.round(CH4_H * (422 / 71));  // equal-mass tank heights (px)
-  const mono = "'Geist Mono', ui-monospace, monospace";
+  const strong = 'font-semibold text-ink';
+  const tank = (name, density, height) => (
+    <div className="w-20 text-sm">
+      <div className="w-14 rounded bg-ink" style={{ height }} />
+      <p className="mt-2 font-semibold">{name}</p>
+      <p className="text-[13px] text-moss">{density} kg/m³</p>
+    </div>
+  );
   return (
-    <Section title="Orbital Refueling — why ~14 flights, and why methalox">
-      <div style={{ display:'grid', gridTemplateColumns:'minmax(0,1fr) auto', gap:'28px', alignItems:'center' }}>
+    <div>
+      <h2 className={LAB_UI.title}>Orbital refueling: why ~14 flights, and why methalox</h2>
+      <div className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2">
         <div>
-          <div style={{ display:'flex', flexWrap:'wrap', gap:'5px', marginBottom:'16px', maxWidth:'330px' }}>
-            {Array.from({ length: N }).map((_, i) => (
-              <div key={i} style={{ width:'15px', height:'34px', borderRadius:'4px 4px 2px 2px',
-                background:'linear-gradient(180deg,#d4d8de,#9aa0a8)', position:'relative' }}>
-                <div style={{ position:'absolute', top:'-5px', left:'50%', transform:'translateX(-50%)',
-                  width:0, height:0, borderLeft:'4px solid transparent', borderRight:'4px solid transparent', borderBottom:'5px solid #c8ccd2' }} />
-                <div style={{ position:'absolute', bottom:'2px', left:'50%', transform:'translateX(-50%)', width:'7px', height:'4px', background:'rgba(120,160,255,0.85)', borderRadius:'1px' }} />
-              </div>
-            ))}
+          {/* One ship per tanker flight, beside the depot they fill. */}
+          <div className="flex h-[155px] items-end gap-6">
+            <div className="relative h-full w-[72px] shrink-0 overflow-hidden rounded bg-ink">
+              {Array.from({ length: N - 1 }).map((_, i) => (
+                <div key={i} className="absolute inset-x-0 h-px bg-white/25" style={{ bottom: ((i + 1) / N) * 100 + '%' }} />
+              ))}
+            </div>
+            <div className="grid max-w-[210px] grid-cols-7 gap-2">
+              {Array.from({ length: N }).map((_, i) => (
+                <svg key={i} viewBox="0 0 15 40" className="w-full" aria-hidden="true">
+                  <path d="M7.5 0C12 4 14 9 14 14V40H1V14C1 9 3 4 7.5 0Z" fill="#9DBF98" />
+                </svg>
+              ))}
+            </div>
           </div>
-          <p style={{ color:'#a1a1aa', fontSize:'14px', lineHeight:'1.65', maxWidth:'480px' }}>
-            A <strong style={{ color:'#f4f4f5', fontWeight:600 }}>fully reusable</strong> Starship lifts only ~{PER} t to
-            LEO — keeping propellant to fly home costs payload. HLS needs
-            <strong style={{ color:'#f4f4f5', fontWeight:600 }}> ~{NEED} t</strong> waiting in orbit to reach the Moon, land,
+          <p className="mt-4 text-lg font-semibold tabular-nums">{PER} t × ~{N} flights ≈ {NEED} t in the LEO depot</p>
+          <p className="mt-2 max-w-[34rem] text-pretty leading-relaxed text-moss">
+            A <strong className={strong}>fully reusable</strong> Starship lifts only ~{PER} t to
+            LEO, because keeping propellant to fly home costs payload. HLS needs
+            <strong className={strong}> ~{NEED} t</strong> waiting in orbit to reach the Moon, land,
             and return. A depot Starship aggregates it over the campaign; HLS docks once.
           </p>
-          <div style={{ marginTop:'14px', fontSize:'17px', lineHeight:'24px', fontFamily:mono, fontWeight:500, color:'#50c8ff' }}>
-            {PER} t × ~{N} flights ≈ {NEED} t
-          </div>
         </div>
-        <div style={{ textAlign:'center' }}>
-          <div style={{ position:'relative', width:'72px', height:'160px', margin:'0 auto',
-            border:'2px solid rgba(255,255,255,0.2)', borderRadius:'12px', overflow:'hidden', background:'rgba(255,255,255,0.03)' }}>
-            <div style={{ position:'absolute', left:0, right:0, bottom:0, top:0,
-              background:'linear-gradient(180deg, rgba(80,200,255,0.5), rgba(42,127,208,0.6))' }} />
-            {Array.from({ length: N - 1 }).map((_, i) => (
-              <div key={i} style={{ position:'absolute', left:0, right:0, bottom:(((i + 1) / N) * 100) + '%', height:'1px', background:'rgba(255,255,255,0.16)' }} />
-            ))}
-            <div style={{ position:'absolute', top:'5px', left:0, right:0, textAlign:'center', fontSize:'11px', fontFamily:mono, fontWeight:500, color:'#eaf5ff' }}>{NEED} t</div>
-          </div>
-          <div style={{ fontFamily:mono, fontSize:'10.5px', lineHeight:'15px', color:'#71717a', textTransform:'uppercase', letterSpacing:'0.12em', marginTop:'10px' }}>LEO depot</div>
+        <div>
+          <div className="flex items-end gap-6">{tank('LH₂', 71, H2_H)}{tank('LCH₄', 422, CH4_H)}</div>
+          <p className="mt-4 text-lg font-semibold">Same propellant mass</p>
+          <p className="mt-2 max-w-[34rem] text-pretty leading-relaxed text-moss">
+            Methalox is ~6× denser than liquid hydrogen, so it packs into a fraction of the volume: smaller,
+            lighter tanks and far less boil-off in orbit. It also doesn't embrittle steel and is makeable on
+            Mars (Sabatier). The whole architecture is downstream of this choice.
+          </p>
         </div>
       </div>
-
-      <div style={{ marginTop:'24px', paddingTop:'24px', borderTop:'1px solid rgba(255,255,255,0.08)',
-        display:'flex', gap:'28px', alignItems:'flex-end', flexWrap:'wrap' }}>
-        <div style={{ display:'flex', gap:'24px', alignItems:'flex-end' }}>
-          <div style={{ textAlign:'center' }}>
-            <div style={{ width:'56px', height:H2_H + 'px', margin:'0 auto', border:'2px solid rgba(150,190,255,0.35)', borderRadius:'8px',
-              background:'linear-gradient(180deg, rgba(150,190,255,0.35), rgba(110,150,230,0.2))' }} />
-            <div style={{ fontFamily:mono, fontSize:'12px', lineHeight:'16px', color:'#e4e4e7', marginTop:'8px' }}>LH₂</div>
-            <div style={{ fontFamily:mono, fontSize:'10.5px', lineHeight:'15px', color:'#71717a', marginTop:'2px' }}>71 kg/m³</div>
-          </div>
-          <div style={{ textAlign:'center' }}>
-            <div style={{ width:'56px', height:CH4_H + 'px', margin:'0 auto', border:'2px solid rgba(80,200,255,0.4)', borderRadius:'8px',
-              background:'linear-gradient(180deg, rgba(80,200,255,0.55), rgba(42,127,208,0.6))' }} />
-            <div style={{ fontFamily:mono, fontSize:'12px', lineHeight:'16px', color:'#e4e4e7', marginTop:'8px' }}>LCH₄</div>
-            <div style={{ fontFamily:mono, fontSize:'10.5px', lineHeight:'15px', color:'#71717a', marginTop:'2px' }}>422 kg/m³</div>
-          </div>
-        </div>
-        <p style={{ flex:'1 1 260px', color:'#a1a1aa', fontSize:'13px', lineHeight:'1.65', minWidth:'240px' }}>
-          <strong style={{ color:'#f4f4f5', fontWeight:600 }}>Same propellant mass.</strong> Methalox is ~6× denser than
-          liquid hydrogen, so it packs into a fraction of the volume → smaller, lighter tanks and far less
-          boil-off in orbit. It also doesn't embrittle steel and is makeable on Mars (Sabatier) — the whole
-          architecture is downstream of this choice.
-        </p>
-      </div>
-    </Section>
+    </div>
   );
 }
 
-// ════════════════════════════════════════════════════════════════════════════
-// PAGE ROOT
-// ════════════════════════════════════════════════════════════════════════════
-function StarshipLunarPage() {
+function SimulationNote() {
   return (
     <div>
-      <StarshipSimulation />
-      <DeltaVLadder />
-      <RefuelingInfographic />
-
-      <div style={{
-        marginTop:'16px', padding:'18px 20px', fontSize:'13px', color:'#71717a', lineHeight:'1.65',
-        background:'transparent', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'16px',
-      }}>
-        <strong style={{ color:'#a1a1aa', fontWeight:500 }}>Note on the simulation:</strong> The trajectory uses
-        analytical Keplerian mechanics with patched-conic at the lunar SOI. NRHO is rendered as a
-        Moon-centered ellipse rotated to track the Earth-Moon line — in reality NRHO is a polar 3-body
+      <h2 className={LAB_UI.title}>Note on the simulation</h2>
+      <p className={LAB_UI.lead}>
+        The trajectory uses analytical Keplerian mechanics with patched-conic at the lunar SOI. NRHO is rendered as a
+        Moon-centered ellipse rotated to track the Earth-Moon line. In reality NRHO is a polar 3-body
         orbit that doesn't lie in the lunar orbital plane; the 2D projection here is geometrically
         suggestive rather than literal. Tanker counts, ΔV figures, and orbital parameters reflect
         publicly disclosed SpaceX and NASA Artemis III architecture documents.
-      </div>
+      </p>
     </div>
   );
 }

@@ -280,7 +280,7 @@
   // ---- Render -------------------------------------------------------------
   function render(ctx) {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0b1220';
+    ctx.fillStyle = '#06231A';
     ctx.fillRect(0, 0, W, H);
 
     // ground line
@@ -470,8 +470,8 @@
       const on = !(window.Recorder && window.Recorder.isArmed());
       window.Recorder.arm(on);
       recordBtn.textContent = on ? 'Recording… (stop)' : 'Record';
-      recordBtn.classList.toggle('bg-red-600', on);
-      recordBtn.classList.toggle('text-white', on);
+      for (const c of ['bg-pad', 'hover:bg-ghost']) recordBtn.classList.toggle(c, !on);
+      for (const c of ['bg-red-600', 'text-white']) recordBtn.classList.toggle(c, on);
       refreshStats();
     });
     downloadBtn.addEventListener('click', () => {

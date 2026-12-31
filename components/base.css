@@ -1,5 +1,4 @@
-/* Shared styles for every page except the AI turret game: base pages (home,
-   about, section landing pages, project pages) and the lab pages. */
+/* Shared styles for every page. Colors and the typeface are in theme.js. */
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -9,39 +8,15 @@ html {
 }
 html, body { overscroll-behavior: none; }
 
-::selection { background: rgba(99, 102, 241, 0.18); }
+::selection { background: #D3E4CB; }
 
-/* Hairline grid used behind illustrations and page headers. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(24, 24, 27, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.055) 1px, transparent 1px);
-  background-size: 20px 20px;
-  background-position: center;
-}
-.bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 20px 20px;
-  background-position: center;
-}
+/* Archivo's wide cut, for headings and names of things. */
+.wide { font-stretch: 125%; }
 
-/* Sliders on lab pages take the lab's accent (LabPage sets --lab-accent). */
-.lab-range {
-  width: 100%;
-  accent-color: var(--lab-accent, #18181b);
-  cursor: pointer;
-}
+/* On the headers the selection color would vanish into the background. */
+.bg-pad ::selection { background: #9DBF98; }
 
-.mask-radial {
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-          mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-}
-.mask-fade-l {
-  -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 70%);
-          mask-image: linear-gradient(to left, #000 10%, transparent 70%);
-}
+:focus-visible { outline: 2px solid #0B3B2A; outline-offset: 3px; }
 
 /* Home hero: one screen tall less the nav bar (56px + 1px hairline) that sits
    right below it, so on load the bar rests on the bottom edge of the viewport
@@ -51,20 +26,6 @@ html, body { overscroll-behavior: none; }
   min-height: calc(100svh - 3.5rem - 1px);
 }
 
-/* Entrance animation for content rendered by React after load. */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
-@keyframes soft-pulse {
-  0%, 100% { opacity: 0.9; }
-  50%      { opacity: 0.35; }
-}
-.soft-pulse { animation: soft-pulse 2.4s ease-in-out infinite; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .soft-pulse { animation: none; }
 }

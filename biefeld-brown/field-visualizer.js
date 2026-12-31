@@ -46,7 +46,7 @@ function FieldVisualizer() {
     var ctx = canvas.getContext('2d');
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0a0a1a';
+    ctx.fillStyle = '#06231A';
     ctx.fillRect(0, 0, W, H);
 
     var wireV = voltage; // use kV as scaled units
@@ -179,15 +179,15 @@ function FieldVisualizer() {
     }
 
     // ---- Grounded plate ----
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = '#2A5A47';
     ctx.fillRect(0, PLATE_Y, W, H - PLATE_Y);
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#3E6F5A';
     ctx.fillRect(0, PLATE_Y, W, 4);
 
     // Plate ground symbols
     for (var gi = 0; gi < 8; gi++) {
       var gsx = 50 + gi * 90;
-      ctx.strokeStyle = '#64748b';
+      ctx.strokeStyle = '#86AB96';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(gsx, PLATE_Y + 4);
@@ -200,8 +200,8 @@ function FieldVisualizer() {
       ctx.lineTo(gsx + 2, PLATE_Y + 22);
       ctx.stroke();
     }
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '11px sans-serif';
+    ctx.fillStyle = '#A9C7B2';
+    ctx.font = '11px Archivo, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('Collector (Ground, −)', 10, PLATE_Y - 8);
 
@@ -215,26 +215,26 @@ function FieldVisualizer() {
 
     // Wire label
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 11px sans-serif';
+    ctx.font = '600 11px Archivo, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Emitter Wire (+' + voltage + ' kV)', wireX, wireY - 14);
 
     // ---- Legend ----
-    ctx.fillStyle = 'rgba(15,23,42,0.7)';
+    ctx.fillStyle = 'rgba(6,35,26,0.8)';
     ctx.fillRect(8, 8, 170, 58);
     ctx.fillStyle = '#fbbf24';
-    ctx.font = '9px sans-serif';
+    ctx.font = '9px Archivo, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('─ ─  Ion trajectories', 16, 22);
     ctx.fillStyle = '#818cf8';
     ctx.fillText('→  Electric field vectors', 16, 36);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#A9C7B2';
     ctx.fillText('◯  Equipotential lines', 16, 50);
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#86AB96';
     ctx.fillText('     Yellow = +V, Blue = 0', 16, 62);
 
     // ---- Gap annotation ----
-    ctx.strokeStyle = '#6b7280';
+    ctx.strokeStyle = '#86AB96';
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
@@ -242,8 +242,8 @@ function FieldVisualizer() {
     ctx.lineTo(W - 30, PLATE_Y);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '10px sans-serif';
+    ctx.fillStyle = '#A9C7B2';
+    ctx.font = '10px Archivo, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(Math.round(gapPx / 10) + ' mm gap', W - 30, (wireY + PLATE_Y) / 2);
 
@@ -265,7 +265,7 @@ function FieldVisualizer() {
             React.createElement('div', { className: 'min-w-0' },
               React.createElement('canvas', {
                 ref: canvasRef, width: W, height: H,
-                className: 'mx-auto w-full rounded-xl ring-1 ring-zinc-900/10', style: { maxWidth: W + 'px', display: 'block' }
+                className: 'w-full rounded', style: { maxWidth: W + 'px', display: 'block' }
               })
             ),
 
@@ -274,7 +274,7 @@ function FieldVisualizer() {
               React.createElement('label', { className: LAB_UI.field },
                 React.createElement('span', { className: LAB_UI.fieldLabel },
                   'Voltage',
-                  React.createElement('span', { className: 'font-mono text-xs text-yellow-600' }, voltage + ' kV')
+                  React.createElement('span', { className: LAB_UI.value }, voltage + ' kV')
                 ),
                 React.createElement('input', {
                   type: 'range', min: '5', max: '50', step: '1', value: voltage,
@@ -285,7 +285,7 @@ function FieldVisualizer() {
               React.createElement('label', { className: LAB_UI.field },
                 React.createElement('span', { className: LAB_UI.fieldLabel },
                   'Gap',
-                  React.createElement('span', { className: 'font-mono text-xs text-blue-600' }, Math.round(gapPx / 10) + ' mm')
+                  React.createElement('span', { className: LAB_UI.value }, Math.round(gapPx / 10) + ' mm')
                 ),
                 React.createElement('input', {
                   type: 'range', min: '80', max: '280', step: '5', value: gapPx,
@@ -294,15 +294,15 @@ function FieldVisualizer() {
                 })
               ),
               React.createElement('div', { className: 'flex flex-col gap-2.5' },
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showField, onChange: function() { setShowField(!showField); }, className: LAB_UI.check }),
                   'Field vectors'
                 ),
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showPotential, onChange: function() { setShowPotential(!showPotential); }, className: LAB_UI.check }),
                   'Equipotentials'
                 ),
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showTrajectories, onChange: function() { setShowTrajectories(!showTrajectories); }, className: LAB_UI.check }),
                   'Ion paths'
                 )
@@ -311,8 +311,8 @@ function FieldVisualizer() {
           ),
 
           // Field strength callout
-          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-zinc-600' },
-            React.createElement('span', { className: 'font-semibold text-zinc-900' }, 'Corona threshold: '),
+          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-moss' },
+            React.createElement('span', { className: 'font-semibold text-ink' }, 'Corona threshold: '),
             'Air ionizes when the electric field exceeds ~3\u00d710\u2076 V/m. Near a 50\u03bcm wire, the field is amplified by a factor of ~ln(d/r) \u2248 ' +
             Math.log(gapPx / 0.5).toFixed(1) +
             ' compared to a parallel-plate capacitor. At ' + voltage + ' kV with ' + Math.round(gapPx/10) + ' mm gap, ',

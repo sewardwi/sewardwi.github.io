@@ -67,32 +67,32 @@ function H2Dissociation() {
         React.createElement('div', { className: LAB_UI.stage },
 
           React.createElement('div', { className: LAB_UI.dark },
-            React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[700px]' },
+            React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[900px]' },
 
               // Plot background
-              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
 
               // Grid lines
               [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].map(function(d) {
                 var x = toX(d);
                 return React.createElement('g', { key: 'gx-' + d },
-                  React.createElement('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#1f2937', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: x, y: H - pad.bottom + 18, fill: '#9ca3af', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
+                  React.createElement('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#174434', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: x, y: H - pad.bottom + 18, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
                 );
               }),
               [-1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4].map(function(e) {
                 var y = toY(e);
                 return React.createElement('g', { key: 'gy-' + e },
-                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#1f2937', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#9ca3af', fontSize: '10', textAnchor: 'end' }, e.toFixed(1))
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#174434', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#A9C7B2', fontSize: '10', textAnchor: 'end' }, e.toFixed(1))
                 );
               }),
 
               // Axis labels
-              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#d1d5db', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
               React.createElement('text', {
                 x: 14, y: pad.top + plotH / 2,
-                fill: '#d1d5db', fontSize: '12', textAnchor: 'middle',
+                fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle',
                 transform: 'rotate(-90, 14, ' + (pad.top + plotH / 2) + ')'
               }, 'Energy (Hartree)'),
 
@@ -110,11 +110,11 @@ function H2Dissociation() {
               // Equilibrium label
               React.createElement('line', {
                 x1: eqX, y1: pad.top, x2: eqX, y2: pad.top + plotH,
-                stroke: '#6b7280', strokeWidth: 1, strokeDasharray: '3,3'
+                stroke: '#86AB96', strokeWidth: 1, strokeDasharray: '3,3'
               }),
               React.createElement('text', {
                 x: eqX + 4, y: pad.top + plotH - 5,
-                fill: '#9ca3af', fontSize: '9'
+                fill: '#A9C7B2', fontSize: '9'
               }, 'Eq. (0.74 Å)'),
 
               // Curves
@@ -125,7 +125,7 @@ function H2Dissociation() {
               // Vertical marker at current bond distance
               React.createElement('line', {
                 x1: toX(bondDist), y1: pad.top, x2: toX(bondDist), y2: pad.top + plotH,
-                stroke: '#e5e7eb', strokeWidth: 1.5, strokeDasharray: '4,2'
+                stroke: '#EEF5EA', strokeWidth: 1.5, strokeDasharray: '4,2'
               }),
 
               // Energy dots on marker line
@@ -159,17 +159,17 @@ function H2Dissociation() {
 
             // Curve toggles (swatches match the plotted series)
             React.createElement('div', { className: 'flex flex-wrap gap-x-5 gap-y-2' },
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                 React.createElement('input', { type: 'checkbox', checked: showHF, onChange: function() { setShowHF(!showHF); }, className: LAB_UI.check }),
                 React.createElement('span', { className: 'w-4 border-t-2', style: { borderColor: '#f59e0b' } }),
                 'Hartree-Fock'
               ),
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                 React.createElement('input', { type: 'checkbox', checked: showFCI, onChange: function() { setShowFCI(!showFCI); }, className: LAB_UI.check }),
                 React.createElement('span', { className: 'w-4 border-t-2', style: { borderColor: '#22c55e' } }),
                 'FCI (Exact)'
               ),
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                 React.createElement('input', { type: 'checkbox', checked: showVQE, onChange: function() { setShowVQE(!showVQE); }, className: LAB_UI.check }),
                 React.createElement('span', { className: 'w-4 border-t-2 border-dashed', style: { borderColor: '#06b6d4' } }),
                 'VQE'
@@ -178,22 +178,22 @@ function H2Dissociation() {
           ),
 
           // Info panel
-          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-3 md:grid-cols-4' },
+          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-4' },
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'HF Energy'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-yellow-600' }, hfEnergy.toFixed(4) + ' Ha')
+              React.createElement('div', { className: LAB_UI.statValue }, hfEnergy.toFixed(4) + ' Ha')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'FCI Energy'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-green-600' }, fciEnergy.toFixed(4) + ' Ha')
+              React.createElement('div', { className: LAB_UI.statValue }, fciEnergy.toFixed(4) + ' Ha')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Correlation Gap'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-red-500' }, correlationGap.toFixed(2) + ' mHa')
+              React.createElement('div', { className: LAB_UI.statValue }, correlationGap.toFixed(2) + ' mHa')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'VQE Error'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-cyan-600' }, vqeError.toFixed(2) + ' mHa')
+              React.createElement('div', { className: LAB_UI.statValue }, vqeError.toFixed(2) + ' mHa')
             )
           )
         )

@@ -122,33 +122,32 @@ function MeasurementEngine() {
               React.createElement('div', { className: LAB_UI.dark },
                 React.createElement('svg', {
                   width: W, height: H, viewBox: '0 0 ' + W + ' ' + H,
-                  className: 'mx-auto block h-auto w-full max-w-[680px]',
-                  style: { fontFamily: "'Geist Mono', ui-monospace, monospace" }
+                  className: 'mx-auto block h-auto w-full'
                 },
-                  React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0f172a', rx: 4 }),
+                  React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
 
                   // Grid lines
                   [0, 0.25, 0.5, 0.75, 1.0].map(function(t) {
                     return React.createElement('g', { key: 'gx-' + t },
-                      React.createElement('line', { x1: toX(t), y1: pad.top, x2: toX(t), y2: pad.top + plotH, stroke: '#1e293b' }),
-                      React.createElement('text', { x: toX(t), y: H - pad.bottom + 18, fill: '#9ca3af', fontSize: '10', textAnchor: 'middle' }, t.toFixed(2) + 'T')
+                      React.createElement('line', { x1: toX(t), y1: pad.top, x2: toX(t), y2: pad.top + plotH, stroke: '#174434' }),
+                      React.createElement('text', { x: toX(t), y: H - pad.bottom + 18, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, t.toFixed(2) + 'T')
                     );
                   }),
 
                   // Y axis
                   [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0].filter(function(v) { return v >= yMin && v <= yMax; }).map(function(v) {
                     return React.createElement('g', { key: 'gy-' + v },
-                      React.createElement('line', { x1: pad.left, y1: toY(v), x2: pad.left + plotW, y2: toY(v), stroke: '#1e293b' }),
-                      React.createElement('text', { x: pad.left - 5, y: toY(v) + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, v.toFixed(1))
+                      React.createElement('line', { x1: pad.left, y1: toY(v), x2: pad.left + plotW, y2: toY(v), stroke: '#174434' }),
+                      React.createElement('text', { x: pad.left - 5, y: toY(v) + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, v.toFixed(1))
                     );
                   }),
 
                   // Zero line
-                  React.createElement('line', { x1: pad.left, y1: toY(0), x2: pad.left + plotW, y2: toY(0), stroke: '#4b5563', strokeDasharray: '4,3' }),
+                  React.createElement('line', { x1: pad.left, y1: toY(0), x2: pad.left + plotW, y2: toY(0), stroke: '#3E6F5A', strokeDasharray: '4,3' }),
 
                   // "No feedback" measurement pump curve (gray reference)
-                  React.createElement('path', { d: pumpPath, fill: 'none', stroke: '#374151', strokeWidth: 1.5, strokeDasharray: '6,4' }),
-                  React.createElement('text', { x: pad.left + plotW - 5, y: toY(ENERGY_PUMP[N_PTS - 1]) - 6, fill: '#4b5563', fontSize: '9', textAnchor: 'end' }, 'no feedback'),
+                  React.createElement('path', { d: pumpPath, fill: 'none', stroke: '#2A5A47', strokeWidth: 1.5, strokeDasharray: '6,4' }),
+                  React.createElement('text', { x: pad.left + plotW - 5, y: toY(ENERGY_PUMP[N_PTS - 1]) - 6, fill: '#3E6F5A', fontSize: '9', textAnchor: 'end' }, 'no feedback'),
 
                   // Scenario curves
                   scenarios.map(function(sc, i) {
@@ -161,16 +160,16 @@ function MeasurementEngine() {
                   }),
 
                   // Axis labels
-                  React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#d1d5db', fontSize: '11', textAnchor: 'middle' }, 'Time t'),
+                  React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle' }, 'Time t'),
                   React.createElement('text', {
-                    x: 12, y: pad.top + plotH / 2, fill: '#d1d5db', fontSize: '11', textAnchor: 'middle',
+                    x: 12, y: pad.top + plotH / 2, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle',
                     transform: 'rotate(-90,12,' + (pad.top + plotH / 2) + ')'
                   }, 'Energy (normalized)')
                 )
               ),
 
               // Line style legend
-              showEnergy && showWork ? React.createElement('div', { className: 'mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-zinc-500' },
+              showEnergy && showWork ? React.createElement('div', { className: 'mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-moss' },
                 React.createElement('span', null, '\u2014\u2014\u2014  \u27e8H\u27e9\u209c (internal energy with feedback)'),
                 React.createElement('span', null, '- - -  W\u209c (work output)')
               ) : null
@@ -179,11 +178,11 @@ function MeasurementEngine() {
             // Controls
             React.createElement('aside', { className: 'flex flex-col gap-6' },
               React.createElement('div', { className: 'flex flex-col gap-2.5' },
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showEnergy, onChange: function() { setShowEnergy(!showEnergy); }, className: LAB_UI.check }),
                   'Internal energy \u27e8H\u27e9\u209c'
                 ),
-                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-600' },
+                React.createElement('label', { className: 'flex items-center gap-2 text-sm text-moss' },
                   React.createElement('input', { type: 'checkbox', checked: showWork, onChange: function() { setShowWork(!showWork); }, className: LAB_UI.check }),
                   'Work output W\u209c'
                 )
@@ -209,18 +208,18 @@ function MeasurementEngine() {
                   var isSelected = selected === i || selected === null;
                   return React.createElement('div', {
                     key: i,
-                    className: 'flex items-center gap-2.5 cursor-pointer px-2.5 py-1.5 rounded-lg transition-colors ' +
-                      (selected === i ? 'bg-zinc-100' : 'hover:bg-zinc-50'),
+                    className: 'flex items-center gap-2.5 cursor-pointer px-2.5 py-1.5 rounded ' +
+                      (selected === i ? 'bg-pad' : 'hover:bg-mist'),
                     onClick: function() { setSelected(selected === i ? null : i); }
                   },
                     React.createElement('div', { className: 'w-5 h-1 rounded', style: { backgroundColor: sc.color, opacity: isSelected ? 1 : 0.3 } }),
-                    React.createElement('span', { className: isSelected ? 'text-zinc-700' : 'text-zinc-400' }, sc.label)
+                    React.createElement('span', { className: isSelected ? 'text-ink' : 'text-moss' }, sc.label)
                   );
                 })
               ),
 
               // Selected scenario description
-              selected !== null ? React.createElement('div', { className: LAB_UI.inset + ' text-sm leading-relaxed text-zinc-700' },
+              selected !== null ? React.createElement('div', { className: LAB_UI.inset + ' text-sm leading-relaxed text-ink' },
                 React.createElement('span', { className: 'font-semibold', style: { color: ENGINE_SCENARIOS[selected].color } },
                   ENGINE_SCENARIOS[selected].label + ': '
                 ),
@@ -230,8 +229,8 @@ function MeasurementEngine() {
           ),
 
           // Key physics callout
-          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-zinc-600' },
-            React.createElement('span', { className: 'font-semibold text-zinc-900' }, 'Engine mechanism: '),
+          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-moss' },
+            React.createElement('span', { className: 'font-semibold text-ink' }, 'Engine mechanism: '),
             'Measurement pumps energy into \u27e8H\u27e9 at rate d\u27e8H\u27e9/dt = (r\u209c/\u03c4) cov(A, H). ',
             'The feedback Hamiltonian with \u03a7 = \u22121 extracts work W\u209c = \u2212\u27e8H\u27e9\u2080/(2\u03c4) \u00b7 T. ',
             'Crucially, this works under realistic conditions: the engine remains functional even at \u03b7 = 0.5 and \u03c4_delay = 0.2T.'

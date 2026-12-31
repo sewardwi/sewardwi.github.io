@@ -4,60 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Anti-Aircraft Turret — William Seward</title>
+  <meta name="description" content="Fly a plane against a turret that has to lead its shots, with a learned trajectory predictor and a CNN that tracks the plane from pixels." />
+  <meta name="theme-color" content="#D3E4CB" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="/components/theme.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <style>
-    html, body { overscroll-behavior: none; }
-    #game { width: 100%; max-width: 960px; height: auto; aspect-ratio: 960 / 600;
-            background: #0b1220; border-radius: 10px; touch-action: none; }
-  </style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-white font-sans text-ink">
   <nav id="navbar"></nav>
-  <script type="text/babel" src="/components/navbar.js"></script>
+  <div id="header" class="min-h-[20rem] bg-pad"></div>
 
-  <main class="max-w-4xl mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold mb-2">AI Anti-Aircraft Turret</h1>
-    <p class="text-gray-600 mb-6">
-      Fly the plane; the turret tries to shoot it down. With finite bullet speed and a
-      bounded slew rate, the turret has to <em>lead</em> the target. Phase 1: playable game +
-      an analytic intercept turret reading perfect state. Later phases add a vision model
-      (CNN over the canvas) and a learned trajectory predictor.
-    </p>
+  <!-- Plain HTML, not React: the game scripts look these elements up by id. The
+       classes are LAB_UI's btn, btnSecondary and label from components/ui.js. -->
+  <main class="mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16">
+    <!-- As wide as the page, but never taller than the space under the nav bar. -->
+    <canvas id="game" class="block aspect-[960/600] w-full max-w-[calc((100svh-6rem)*1.6)] touch-none rounded bg-deep"></canvas>
 
-    <div class="flex flex-wrap gap-2 mb-3">
-      <button id="toggle-mode"
-        class="px-3 py-1.5 rounded bg-blue-600 text-white text-sm hover:bg-blue-700">Turret: AI</button>
-      <button id="toggle-source"
-        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Predictor: Const-vel</button>
-      <button id="toggle-perception"
-        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Perception: Oracle</button>
-      <button id="toggle-overlay"
-        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Overlays: On</button>
-      <button id="toggle-record"
-        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Record</button>
-      <button id="download-data"
-        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Download</button>
-      <button id="reset-stats"
-        class="px-3 py-1.5 rounded bg-gray-200 text-sm hover:bg-gray-300">Reset stats</button>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button id="toggle-mode" class="rounded bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-black">Turret: AI</button>
+      <button id="toggle-source" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Predictor: Const-vel</button>
+      <button id="toggle-perception" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Perception: Oracle</button>
+      <button id="toggle-overlay" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Overlays: On</button>
+      <button id="toggle-record" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Record</button>
+      <button id="download-data" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Download</button>
+      <button id="reset-stats" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Reset stats</button>
     </div>
 
-    <canvas id="game"></canvas>
+    <p id="stats" class="mt-4 whitespace-pre-wrap text-sm tabular-nums"></p>
 
-    <p id="stats" class="mt-3 font-mono text-sm text-gray-700"></p>
-
-    <div class="mt-4 text-sm text-gray-600 space-y-1">
-      <p><span class="font-semibold">Fly:</span> Arrow keys / WASD — left·right turn, up·down throttle.</p>
-      <p><span class="font-semibold">Manual turret:</span> aim with the mouse, hold to fire.</p>
-      <p><span class="font-semibold">AI turret:</span> a pink ✕ marks the predicted intercept point; the dashed pink curve is the learned predicted path.</p>
-      <p><span class="font-semibold">Predictor:</span> <em>Const-vel</em> is the analytic baseline. <em>Learned</em> uses the ONNX model from <code>training/</code> (falls back to const-vel until you train &amp; export one).</p>
-      <p><span class="font-semibold">Perception:</span> <em>Oracle</em> reads the plane's true position. <em>Vision</em> instead regresses it from pixels with a CNN (green ring = estimate); the stats show the live tracking error vs. the oracle.</p>
-      <p><span class="font-semibold">Record → Download:</span> capture your flight as a JSON session to train the predictor on real maneuvering.</p>
-    </div>
+    <dl class="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <dt class="wide font-semibold">Fly</dt>
+        <dd class="mt-1.5 text-pretty leading-relaxed text-moss">Arrow keys or WASD: left and right turn, up and down throttle.</dd>
+      </div>
+      <div>
+        <dt class="wide font-semibold">Manual turret</dt>
+        <dd class="mt-1.5 text-pretty leading-relaxed text-moss">Aim with the mouse, hold to fire.</dd>
+      </div>
+      <div>
+        <dt class="wide font-semibold">AI turret</dt>
+        <dd class="mt-1.5 text-pretty leading-relaxed text-moss">A pink ✕ marks the predicted intercept point. The dashed pink curve is the learned predicted path.</dd>
+      </div>
+      <div>
+        <dt class="wide font-semibold">Predictor</dt>
+        <dd class="mt-1.5 text-pretty leading-relaxed text-moss"><em>Const-vel</em> is the analytic baseline. <em>Learned</em> uses the ONNX model from <code class="font-sans">training/</code>, and falls back to const-vel until you train and export one.</dd>
+      </div>
+      <div>
+        <dt class="wide font-semibold">Perception</dt>
+        <dd class="mt-1.5 text-pretty leading-relaxed text-moss"><em>Oracle</em> reads the plane’s true position. <em>Vision</em> instead regresses it from pixels with a CNN (the green ring is its estimate), and the stats show the live tracking error against the oracle.</dd>
+      </div>
+      <div>
+        <dt class="wide font-semibold">Record, then Download</dt>
+        <dd class="mt-1.5 text-pretty leading-relaxed text-moss">Capture your flight as a JSON session to train the predictor on real maneuvering.</dd>
+      </div>
+    </dl>
   </main>
+
+  <script type="text/babel" src="/components/navbar.js"></script>
+  <script type="text/babel" src="/components/ui.js"></script>
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('header')).render(
+      <PageHeader
+        title="AI Anti-Aircraft Turret"
+        description={
+          <>
+            Fly the plane; the turret tries to shoot it down. With finite bullet speed and a bounded slew rate, the
+            turret has to <em>lead</em> the target. It can aim with an analytic intercept or a learned trajectory
+            predictor, and see the plane through perfect state or a CNN over the pixels.
+          </>
+        }
+      />
+    );
+  </script>
 
   <!-- onnxruntime-web for in-browser inference of the learned predictor. -->
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>

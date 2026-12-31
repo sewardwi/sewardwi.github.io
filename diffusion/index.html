@@ -5,28 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diffusion Models — William Seward</title>
   <meta name="description" content="Interactive visualizations exploring how diffusion models generate data by learning to reverse a gradual noising process." />
+  <meta name="theme-color" content="#D3E4CB" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" />
   <link rel="stylesheet" href="/components/base.css" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { fontFamily: {
-      sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-      mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-    } } } };
-  </script>
+  <script src="/components/theme.js"></script>
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
 </head>
-<body class="bg-zinc-50 font-sans text-zinc-900">
+<body class="bg-white font-sans text-ink">
   <nav id="navbar"></nav>
   <div id="root"></div>
-  <footer id="footer" data-flush></footer>
+  <footer id="footer"></footer>
 
   <script type="text/babel" src="/components/navbar.js"></script>
   <script type="text/babel" src="/components/ui.js"></script>
@@ -34,28 +30,16 @@
   <script type="text/babel" src="score-field.js"></script>
   <script type="text/babel" src="noise-schedule.js"></script>
   <script type="text/babel">
-    function DiffusionPage() {
-      return (
-        <LabPage
-          lab="diffusion"
-          title="Diffusion Models"
-          description="Interactive visualizations exploring how diffusion models generate data by learning to reverse a gradual noising process — the core idea behind DALL-E, Stable Diffusion, and modern generative AI."
-          meta="3 visualizations"
-        >
-          <VizSection index={1}>
-            <ForwardReverse />
-          </VizSection>
-          <VizSection index={2}>
-            <ScoreField />
-          </VizSection>
-          <VizSection index={3}>
-            <NoiseSchedule />
-          </VizSection>
-        </LabPage>
-      );
-    }
-
-    ReactDOM.createRoot(document.getElementById('root')).render(<DiffusionPage />);
+    renderPage(
+      <LabPage
+        title="Diffusion Models"
+        description="How diffusion models generate data by learning to reverse a gradual noising process, the core idea behind DALL-E, Stable Diffusion, and modern generative AI."
+      >
+        <VizSection><ForwardReverse /></VizSection>
+        <VizSection><ScoreField /></VizSection>
+        <VizSection><NoiseSchedule /></VizSection>
+      </LabPage>
+    );
   </script>
   <script type="text/babel" src="/components/footer.js"></script>
 

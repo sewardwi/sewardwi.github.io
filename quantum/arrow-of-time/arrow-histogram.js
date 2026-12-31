@@ -77,8 +77,8 @@ function ArrowHistogram() {
   var maxBin = Math.max.apply(null, bins) || 1;
 
   // SVG chart dimensions
-  var W = 680, H = 280;
-  var pad = { left: 50, right: 20, top: 20, bottom: 40 };
+  var W = 680, H = 300;
+  var pad = { left: 50, right: 20, top: 40, bottom: 40 };
   var plotW = W - pad.left - pad.right;
   var plotH = H - pad.top - pad.bottom;
 
@@ -116,17 +116,17 @@ function ArrowHistogram() {
             React.createElement('div', { className: LAB_UI.dark },
               React.createElement('svg', {
                 width: W, height: H, viewBox: '0 0 ' + W + ' ' + H,
-                className: 'mx-auto block h-auto w-full max-w-[680px]',
-                style: { fontFamily: "'Geist Mono', ui-monospace, monospace" }
+                className: 'mx-auto block h-auto w-full'
               },
-                React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0f172a', rx: 4 }),
+                React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
 
                 // Zero line
                 React.createElement('line', {
                   x1: toX(0), y1: pad.top, x2: toX(0), y2: pad.top + plotH,
-                  stroke: '#4b5563', strokeWidth: 1.5, strokeDasharray: '4,3'
+                  stroke: '#3E6F5A', strokeWidth: 1.5, strokeDasharray: '4,3'
                 }),
-                React.createElement('text', { x: toX(0) + 3, y: pad.top + 12, fill: '#6b7280', fontSize: '9' }, '\u2190 backward | forward \u2192'),
+                React.createElement('text', { x: toX(0) - 6, y: pad.top - 7, fill: '#A9C7B2', fontSize: '11', textAnchor: 'end' }, 'backward'),
+                React.createElement('text', { x: toX(0) + 6, y: pad.top - 7, fill: '#A9C7B2', fontSize: '11' }, 'forward'),
 
                 // Mean line
                 mean !== 0 ? React.createElement('line', {
@@ -134,9 +134,9 @@ function ArrowHistogram() {
                   stroke: arrowColor, strokeWidth: 2, strokeDasharray: '6,3'
                 }) : null,
                 React.createElement('text', {
-                  x: toX(mean) + 4, y: pad.top + 24,
-                  fill: arrowColor, fontSize: '9'
-                }, 'mean=' + mean.toFixed(2)),
+                  x: toX(mean), y: 14,
+                  fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle'
+                }, 'mean ' + mean.toFixed(2)),
 
                 // Histogram bars
                 bins.map(function(count, i) {
@@ -155,21 +155,21 @@ function ArrowHistogram() {
                 // Gaussian overlay
                 sampleCount > 0 ? React.createElement('path', {
                   d: gaussPath.join(' '), fill: 'none',
-                  stroke: '#f8fafc', strokeWidth: 2, opacity: 0.9
+                  stroke: '#EEF5EA', strokeWidth: 2, opacity: 0.9
                 }) : null,
 
                 // X-axis ticks
                 [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map(function(v) {
                   return React.createElement('g', { key: 'xt-' + v },
-                    React.createElement('line', { x1: toX(v), y1: pad.top + plotH, x2: toX(v), y2: pad.top + plotH + 4, stroke: '#6b7280' }),
-                    React.createElement('text', { x: toX(v), y: H - pad.bottom + 14, fill: '#9ca3af', fontSize: '10', textAnchor: 'middle' }, v)
+                    React.createElement('line', { x1: toX(v), y1: pad.top + plotH, x2: toX(v), y2: pad.top + plotH + 4, stroke: '#86AB96' }),
+                    React.createElement('text', { x: toX(v), y: H - pad.bottom + 14, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, v)
                   );
                 }),
 
                 // X-axis label
                 React.createElement('text', {
                   x: pad.left + plotW / 2, y: H - 5,
-                  fill: '#d1d5db', fontSize: '11', textAnchor: 'middle'
+                  fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle'
                 }, 'ln \u211e\u2093   (arrow of time quantifier)')
               )
             ),
@@ -180,14 +180,14 @@ function ArrowHistogram() {
               React.createElement('label', { className: LAB_UI.field },
                 React.createElement('span', { className: LAB_UI.fieldLabel },
                   'Feedback parameter',
-                  React.createElement('span', { className: 'font-mono text-xs text-indigo-700' }, '\u03a7 = ' + chiLabel)
+                  React.createElement('span', { className: LAB_UI.value }, '\u03a7 = ' + chiLabel)
                 ),
                 React.createElement('input', {
                   type: 'range', min: '-4', max: '1', step: '0.1', value: chi,
                   onChange: function(e) { setChi(Number(e.target.value)); },
                   className: LAB_UI.range
                 }),
-                React.createElement('span', { className: 'flex justify-between gap-2 text-[11px] text-zinc-400' },
+                React.createElement('span', { className: 'flex justify-between gap-2 text-xs text-moss' },
                   React.createElement('span', null, '\u03a7 = \u22124 (backward)'),
                   React.createElement('span', null, '\u22123 (sym)'),
                   React.createElement('span', null, '\u03a7 = 1 (forward)')
@@ -195,12 +195,9 @@ function ArrowHistogram() {
               ),
 
               // Arrow direction
-              React.createElement('div', null,
-                React.createElement('p', { className: LAB_UI.label }, 'Arrow Direction'),
-                React.createElement('div', {
-                  className: 'mt-2 inline-flex rounded-full px-3 py-1.5 text-sm font-semibold text-white',
-                  style: { backgroundColor: arrowColor }
-                },
+              React.createElement('div', { className: LAB_UI.stat },
+                React.createElement('p', { className: LAB_UI.statLabel }, 'Arrow Direction'),
+                React.createElement('div', { className: LAB_UI.statValue },
                   arrowDir === 'forward' ? '\u25b6 Time Flows Forward' :
                   arrowDir === 'backward' ? '\u25c4 Time Runs Backward' :
                   '\u29d6 Time-Symmetric'
@@ -221,34 +218,34 @@ function ArrowHistogram() {
 
               React.createElement('div', { className: LAB_UI.stat },
                 React.createElement('p', { className: LAB_UI.statLabel }, 'Trajectories'),
-                React.createElement('p', { className: 'mt-1 font-mono text-lg text-zinc-900' }, sampleCount.toLocaleString())
+                React.createElement('p', { className: 'mt-1 tabular-nums text-lg text-ink' }, sampleCount.toLocaleString())
               )
             )
           ),
 
           // Info panel
-          React.createElement('div', { className: 'mt-6 grid grid-cols-2 gap-3 md:grid-cols-4' },
+          React.createElement('div', { className: 'mt-6 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-4' },
             React.createElement('div', { className: LAB_UI.stat },
-              React.createElement('div', { className: 'text-xs text-zinc-500' }, '\u03a7 parameter'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-indigo-700' }, chiLabel)
+              React.createElement('div', { className: 'text-[13px] text-moss' }, '\u03a7 parameter'),
+              React.createElement('div', { className: LAB_UI.statValue }, chiLabel)
             ),
             React.createElement('div', { className: LAB_UI.stat },
-              React.createElement('div', { className: 'text-xs text-zinc-500' }, 'Mean \u27e8ln \u211e\u2093\u27e9'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold', style: { color: arrowColor } }, mean.toFixed(3))
+              React.createElement('div', { className: 'text-[13px] text-moss' }, 'Mean \u27e8ln \u211e\u2093\u27e9'),
+              React.createElement('div', { className: LAB_UI.statValue }, mean.toFixed(3))
             ),
             React.createElement('div', { className: LAB_UI.stat },
-              React.createElement('div', { className: 'text-xs text-zinc-500' }, 'Forward arrow (ln\u211e > 0)'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-green-600' }, forwardFrac.toFixed(1) + '%')
+              React.createElement('div', { className: 'text-[13px] text-moss' }, 'Forward arrow (ln\u211e > 0)'),
+              React.createElement('div', { className: LAB_UI.statValue }, forwardFrac.toFixed(1) + '%')
             ),
             React.createElement('div', { className: LAB_UI.stat },
-              React.createElement('div', { className: 'text-xs text-zinc-500' }, 'Backward arrow (ln\u211e < 0)'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm font-semibold text-red-600' }, backwardFrac.toFixed(1) + '%')
+              React.createElement('div', { className: 'text-[13px] text-moss' }, 'Backward arrow (ln\u211e < 0)'),
+              React.createElement('div', { className: LAB_UI.statValue }, backwardFrac.toFixed(1) + '%')
             )
           ),
 
           // Key insight callout
-          React.createElement('div', { className: LAB_UI.inset + ' mt-4 text-sm leading-relaxed text-zinc-600' },
-            React.createElement('span', { className: 'font-semibold text-zinc-900' }, 'Key result: '),
+          React.createElement('div', { className: LAB_UI.inset + ' mt-4 text-sm leading-relaxed text-moss' },
+            React.createElement('span', { className: 'font-semibold text-ink' }, 'Key result: '),
             '\u27e8ln \u211e\u2093\u27e9 \u2248 (T/2\u03c4)(3 + \u03a7). ',
             'At \u03a7 = \u22123 the arrow vanishes — forward and backward trajectories are indistinguishable. ',
             'At \u03a7 = \u22124 the arrow inverts: backward-in-time dynamics become more likely than forward ones.'

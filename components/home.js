@@ -1,13 +1,14 @@
 /*
- * Home page. Edit PROJECTS_* / HOME_LABS below to change what's shown.
+ * Home page. Edit PLAYABLE, PAPER, REPOS, EARLY_REPOS and HOME_LABS below to
+ * change what's shown.
  * The pictures are real frames from the labs and a figure from the paper, in
- * /images/home/. Colors and type are set in index.html.
+ * /images/home/. Colors and type are set in components/theme.js.
  */
 
 const PLAYABLE = {
   title: 'AI Anti-Aircraft Turret',
   href: '/anti-aircraft/',
-  image: 'turret', alt: 'The turret firing a curved line of shots toward the plane’s predicted position.',
+  image: 'turret', alt: 'The turret aiming at a marked point ahead of the plane, its earlier shots strung out in a curve.',
   description:
     'You fly the plane, and the turret has to lead its shots to hit you. A model trained on flight paths ' +
     'predicts where you’ll be, and a CNN can track you from the rendered pixels alone.',
@@ -90,7 +91,7 @@ const HOME_LABS = [
   },
   {
     title: 'Langton’s Ant', href: '/langtons-ant/', image: 'langtons-ant',
-    alt: 'A chaotic patch of black and white cells with a regular diagonal track leaving it.',
+    alt: 'A chaotic patch of filled cells with regular diagonal tracks leaving it, and the red ant at the end of one.',
     description: 'The same ant as above, on an empty grid. After about 10,000 steps of chaos it starts building a road.',
   },
 ];
@@ -313,8 +314,6 @@ function Hero() {
 
 /* ---------- projects and labs ---------- */
 
-const outside = { target: '_blank', rel: 'noopener noreferrer' };
-
 // Neighbors in a row share this height, which keeps wide frames at the 1.83:1
 // (and narrow ones at the 1.28:1) their images are cropped to.
 const FRAME_HEIGHT = 'md:h-[clamp(222px,27vw,345px)]';
@@ -346,17 +345,13 @@ function RepoList({ title, repos }) {
       <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-9">
         {repos.map(r => (
           <li key={r.href}>
-            <a href={r.href} {...outside} className="font-semibold underline decoration-ghost decoration-2 underline-offset-4 hover:decoration-ink">{r.title}</a>
+            <a href={r.href} {...OUTSIDE} className={TEXT_LINK}>{r.title}</a>
             <p className="mt-1.5 text-pretty leading-relaxed text-moss">{r.description}</p>
           </li>
         ))}
       </ul>
     </div>
   );
-}
-
-function SectionTitle({ children }) {
-  return <h2 className="wide text-4xl font-extrabold tracking-[-0.02em] sm:text-6xl">{children}</h2>;
 }
 
 // Everything below the nav bar.

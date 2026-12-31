@@ -118,8 +118,7 @@ function NoiseSchedule() {
   }
 
   // Labels drawn inside the chart use the site's mono face.
-  var figureFont = "'Geist Mono', ui-monospace, monospace";
-  var strongClass = 'font-medium text-zinc-900';
+  var strongClass = 'font-medium text-ink';
 
   return (
     React.createElement('div', null,
@@ -152,17 +151,17 @@ function NoiseSchedule() {
               )
             ),
             React.createElement('div', { className: 'flex flex-wrap items-center gap-x-6 gap-y-2 pb-2' },
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-700' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-ink' },
                 React.createElement('input', { type: 'checkbox', checked: showLinear, onChange: function() { setShowLinear(!showLinear); }, className: LAB_UI.check }),
                 React.createElement('span', { className: 'h-[3px] w-3.5 rounded-full', style: { backgroundColor: SCHEDULES.linear.color } }),
                 'Linear'
               ),
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-700' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-ink' },
                 React.createElement('input', { type: 'checkbox', checked: showCosine, onChange: function() { setShowCosine(!showCosine); }, className: LAB_UI.check }),
                 React.createElement('span', { className: 'h-[3px] w-3.5 rounded-full', style: { backgroundColor: SCHEDULES.cosine.color } }),
                 'Cosine'
               ),
-              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-zinc-700' },
+              React.createElement('label', { className: 'flex items-center gap-2 text-sm text-ink' },
                 React.createElement('input', { type: 'checkbox', checked: showSigmoid, onChange: function() { setShowSigmoid(!showSigmoid); }, className: LAB_UI.check }),
                 React.createElement('span', { className: 'h-[3px] w-3.5 rounded-full', style: { backgroundColor: SCHEDULES.sigmoid.color } }),
                 'Sigmoid'
@@ -184,15 +183,15 @@ function NoiseSchedule() {
               onMouseLeave: function() { setHoverStep(-1); }
             },
 
-              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
 
               // Grid lines
               [0, 0.25, 0.5, 0.75, 1].map(function(f) {
                 var v = yMin + f * (yMax - yMin);
                 var y = toY(v);
                 return React.createElement('g', { key: 'gy-' + f },
-                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#1f2937', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#9ca3af', fontSize: '9', fontFamily: figureFont, textAnchor: 'end' },
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#174434', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' },
                     chartMode === 'beta' ? v.toFixed(3) : chartMode === 'snr' ? v.toFixed(0) : v.toFixed(2)
                   )
                 );
@@ -204,14 +203,14 @@ function NoiseSchedule() {
                 return React.createElement('text', {
                   key: 'xt-' + t,
                   x: toX(t), y: H - pad.bottom + 18,
-                  fill: '#9ca3af', fontSize: '9', fontFamily: figureFont, textAnchor: 'middle'
+                  fill: '#A9C7B2', fontSize: '9', textAnchor: 'middle'
                 }, t);
               }),
 
               // Axis labels
-              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#d1d5db', fontSize: '11', fontFamily: figureFont, textAnchor: 'middle' }, 'Timestep t'),
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle' }, 'Timestep t'),
               React.createElement('text', {
-                x: 12, y: pad.top + plotH / 2, fill: '#d1d5db', fontSize: '11', fontFamily: figureFont, textAnchor: 'middle',
+                x: 12, y: pad.top + plotH / 2, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle',
                 transform: 'rotate(-90, 12, ' + (pad.top + plotH / 2) + ')'
               }, yLabel),
 
@@ -231,7 +230,7 @@ function NoiseSchedule() {
               // Hover line
               hoverStep >= 0 ? React.createElement('line', {
                 x1: toX(hoverStep), y1: pad.top, x2: toX(hoverStep), y2: pad.top + plotH,
-                stroke: '#e5e7eb', strokeWidth: 1, strokeDasharray: '4,2'
+                stroke: '#EEF5EA', strokeWidth: 1, strokeDasharray: '4,2'
               }) : null,
 
               // Hover dots
@@ -252,7 +251,7 @@ function NoiseSchedule() {
                 var lx = pad.left + 10 + i * 100;
                 return React.createElement('g', { key: 'leg-' + key },
                   React.createElement('rect', { x: lx, y: pad.top + 8, width: 14, height: 3, fill: SCHEDULES[key].color }),
-                  React.createElement('text', { x: lx + 18, y: pad.top + 14, fill: SCHEDULES[key].color, fontSize: '10', fontFamily: figureFont }, SCHEDULES[key].label)
+                  React.createElement('text', { x: lx + 18, y: pad.top + 14, fill: SCHEDULES[key].color, fontSize: '10' }, SCHEDULES[key].label)
                 );
               })
             )
@@ -273,24 +272,24 @@ function NoiseSchedule() {
                   React.createElement('span', { className: 'h-2 w-2 rounded-full', style: { backgroundColor: SCHEDULES[key].color } }),
                   React.createElement('h4', { className: LAB_UI.heading }, SCHEDULES[key].label + ' Schedule')
                 ),
-                React.createElement('div', { className: 'mt-3 space-y-1.5 text-xs text-zinc-600' },
+                React.createElement('div', { className: 'mt-3 space-y-1.5 text-[13px] text-moss' },
                   React.createElement('div', { className: 'flex items-baseline justify-between gap-3' },
                     React.createElement('span', null, 'Signal at t=' + Math.floor(T/2)),
-                    React.createElement('span', { className: 'font-mono font-medium text-zinc-800' }, (midAlpha * 100).toFixed(1) + '%')
+                    React.createElement('span', { className: 'tabular-nums font-medium text-ink' }, (midAlpha * 100).toFixed(1) + '%')
                   ),
                   React.createElement('div', { className: 'flex items-baseline justify-between gap-3' },
                     React.createElement('span', null, '50% signal lost at'),
-                    React.createElement('span', { className: 'font-mono font-medium text-zinc-800' }, 't=' + signal50)
+                    React.createElement('span', { className: 'tabular-nums font-medium text-ink' }, 't=' + signal50)
                   ),
                   React.createElement('div', { className: 'flex items-baseline justify-between gap-3' },
                     React.createElement('span', null, 'Final ᾱ_T'),
-                    React.createElement('span', { className: 'font-mono font-medium text-zinc-800' },
+                    React.createElement('span', { className: 'tabular-nums font-medium text-ink' },
                       (sched.alphaBars[T - 1] * 100).toFixed(3) + '%'
                     )
                   ),
-                  hoverStep >= 0 ? React.createElement('div', { className: 'flex items-baseline justify-between gap-3 border-t border-zinc-900/[0.06] pt-2' },
+                  hoverStep >= 0 ? React.createElement('div', { className: 'flex items-baseline justify-between gap-3 border-t border-pad pt-2' },
                     React.createElement('span', null, 'At t=' + hoverStep),
-                    React.createElement('span', { className: 'font-mono font-medium', style: { color: SCHEDULES[key].color } },
+                    React.createElement('span', { className: 'tabular-nums font-medium', style: { color: SCHEDULES[key].color } },
                       chartMode === 'alphaBar' ? (sched.alphaBars[hoverStep] * 100).toFixed(2) + '%' :
                       chartMode === 'beta' ? sched.betas[hoverStep].toFixed(5) :
                       (Math.log10(sched.alphaBars[hoverStep] / (1 - sched.alphaBars[hoverStep] + 1e-8))).toFixed(2)

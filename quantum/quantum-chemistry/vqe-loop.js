@@ -197,7 +197,7 @@ function VQELoop() {
             React.createElement('div', { className: 'flex flex-col items-center gap-6 md:flex-row md:justify-center md:gap-8' },
 
               // LEFT: Loop diagram
-              React.createElement('svg', { width: loopW, height: loopH, viewBox: '0 0 ' + loopW + ' ' + loopH, className: 'block h-auto w-full max-w-[340px] flex-shrink-0 overflow-visible' },
+              React.createElement('svg', { width: loopW, height: loopH, viewBox: '0 0 ' + loopW + ' ' + loopH, className: 'block h-auto w-full max-w-[460px] flex-shrink-0 overflow-visible' },
                 React.createElement('defs', null,
                   React.createElement('filter', { id: 'glow' },
                     React.createElement('feGaussianBlur', { stdDeviation: '3', result: 'blur' }),
@@ -207,7 +207,7 @@ function VQELoop() {
                     )
                   ),
                   React.createElement('marker', { id: 'arrowGray', markerWidth: '8', markerHeight: '6', refX: '8', refY: '3', orient: 'auto' },
-                    React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#6b7280' })
+                    React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#86AB96' })
                   ),
                   React.createElement('marker', { id: 'arrowActive', markerWidth: '8', markerHeight: '6', refX: '8', refY: '3', orient: 'auto' },
                     React.createElement('polygon', { points: '0,0 8,3 0,6', fill: '#fbbf24' })
@@ -223,7 +223,7 @@ function VQELoop() {
                     return React.createElement('line', {
                       key: 'arrow-' + a.key,
                       x1: a.sx, y1: a.sy, x2: a.ex, y2: a.ey,
-                      stroke: a.active ? '#fbbf24' : '#4b5563',
+                      stroke: a.active ? '#fbbf24' : '#3E6F5A',
                       strokeWidth: a.active ? 3 : 2,
                       markerEnd: a.active ? 'url(#arrowActive)' : 'url(#arrowGray)',
                       filter: a.active ? 'url(#glow)' : undefined
@@ -238,8 +238,8 @@ function VQELoop() {
                     return React.createElement('g', { key: stage.id },
                       React.createElement('rect', {
                         x: pos.x, y: pos.y, width: boxW, height: boxH, rx: 10,
-                        fill: isActive ? stage.color + '33' : '#1f2937',
-                        stroke: isActive ? stage.color : '#4b5563',
+                        fill: isActive ? stage.color + '33' : '#174434',
+                        stroke: isActive ? stage.color : '#3E6F5A',
                         strokeWidth: isActive ? 3 : 1.5,
                         filter: isActive ? 'url(#glow)' : undefined
                       }),
@@ -247,7 +247,7 @@ function VQELoop() {
                         return React.createElement('text', {
                           key: li,
                           x: pos.x + boxW / 2, y: pos.y + boxH / 2 + (li - (lines.length - 1) / 2) * 15,
-                          fill: isActive ? stage.color : '#d1d5db',
+                          fill: isActive ? stage.color : '#D3E4CB',
                           fontSize: '11', fontWeight: isActive ? 'bold' : 'normal',
                           textAnchor: 'middle', dominantBaseline: 'central'
                         }, line);
@@ -257,8 +257,8 @@ function VQELoop() {
                 ),
 
                 // Center label
-                React.createElement('text', { x: loopCX, y: loopCY + 5, fill: '#9ca3af', fontSize: '13', fontWeight: 'bold', textAnchor: 'middle' }, 'VQE'),
-                React.createElement('text', { x: loopCX, y: loopCY + 20, fill: '#6b7280', fontSize: '10', textAnchor: 'middle' }, 'Iter ' + iteration + '/' + maxIter),
+                React.createElement('text', { x: loopCX, y: loopCY + 5, fill: '#A9C7B2', fontSize: '13', fontWeight: 'bold', textAnchor: 'middle' }, 'VQE'),
+                React.createElement('text', { x: loopCX, y: loopCY + 20, fill: '#86AB96', fontSize: '10', textAnchor: 'middle' }, 'Iter ' + iteration + '/' + maxIter),
 
                 // Quantum / Classical labels
                 React.createElement('text', { x: loopCX, y: 10, fill: '#818cf8', fontSize: '9', textAnchor: 'middle', opacity: 0.7 }, '— Quantum Side —'),
@@ -266,20 +266,20 @@ function VQELoop() {
               ),
 
               // RIGHT: Circuit + Convergence stacked
-              React.createElement('div', { className: 'flex w-full max-w-[340px] flex-col gap-5' },
+              React.createElement('div', { className: 'flex w-full max-w-[460px] flex-col gap-5' },
 
                 // Circuit diagram
                 React.createElement('div', null,
-                  React.createElement('div', { className: LAB_UI.label }, 'Ansatz Circuit (iteration ' + iteration + ')'),
+                  React.createElement('div', { className: LAB_UI.labelOnDark }, 'Ansatz Circuit (iteration ' + iteration + ')'),
                   React.createElement('svg', { width: circW, height: circH, viewBox: '0 0 ' + circW + ' ' + circH, className: 'mt-2 block h-auto w-full' },
-                    React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#111827', rx: 6 }),
+                    React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#0A2E22', rx: 6 }),
 
                     // Qubit wires
                     Array.from({ length: nQubits }).map(function(_, qi) {
                       var y = wireY0 + qi * wireSpacing;
                       return React.createElement('g', { key: 'wire-' + qi },
-                        React.createElement('text', { x: 8, y: y + 4, fill: '#9ca3af', fontSize: '10' }, '|0⟩'),
-                        React.createElement('line', { x1: 30, y1: y, x2: circW - 20, y2: y, stroke: '#4b5563', strokeWidth: 1 }),
+                        React.createElement('text', { x: 8, y: y + 4, fill: '#A9C7B2', fontSize: '10' }, '|0⟩'),
+                        React.createElement('line', { x1: 30, y1: y, x2: circW - 20, y2: y, stroke: '#3E6F5A', strokeWidth: 1 }),
                         // Measurement symbol at end
                         React.createElement('rect', { x: circW - 40, y: y - 8, width: 16, height: 16, rx: 2, fill: 'none', stroke: '#60a5fa', strokeWidth: 1 }),
                         React.createElement('text', { x: circW - 32, y: y + 4, fill: '#60a5fa', fontSize: '9', textAnchor: 'middle' }, 'M')
@@ -319,17 +319,17 @@ function VQELoop() {
 
                 // Convergence chart
                 React.createElement('div', null,
-                  React.createElement('div', { className: LAB_UI.label }, 'Energy Convergence'),
-                  React.createElement('svg', { width: chartW, height: chartH, viewBox: '0 0 ' + chartW + ' ' + chartH, className: 'mt-2 block h-auto w-full overflow-visible font-mono' },
-                    React.createElement('rect', { x: chartPad.left, y: chartPad.top, width: plotW, height: plotH, fill: '#111827', rx: 4 }),
+                  React.createElement('div', { className: LAB_UI.labelOnDark }, 'Energy Convergence'),
+                  React.createElement('svg', { width: chartW, height: chartH, viewBox: '0 0 ' + chartW + ' ' + chartH, className: 'mt-2 block h-auto w-full overflow-visible' },
+                    React.createElement('rect', { x: chartPad.left, y: chartPad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
 
                     // Y grid
                     [0, 0.25, 0.5, 0.75, 1].map(function(f) {
                       var e = eMin + f * (eMax - eMin);
                       var y = toChartY(e);
                       return React.createElement('g', { key: 'yg-' + f },
-                        React.createElement('line', { x1: chartPad.left, y1: y, x2: chartPad.left + plotW, y2: y, stroke: '#374151', strokeWidth: 0.5 }),
-                        React.createElement('text', { x: chartPad.left - 4, y: y + 3, fill: '#9ca3af', fontSize: '9', textAnchor: 'end' }, e.toFixed(3))
+                        React.createElement('line', { x1: chartPad.left, y1: y, x2: chartPad.left + plotW, y2: y, stroke: '#2A5A47', strokeWidth: 0.5 }),
+                        React.createElement('text', { x: chartPad.left - 4, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, e.toFixed(3))
                       );
                     }),
 
@@ -354,7 +354,7 @@ function VQELoop() {
                     React.createElement('circle', { cx: toChartX(iteration), cy: toChartY(currentStep.energy), r: 4, fill: '#818cf8' }),
 
                     // X-axis
-                    React.createElement('text', { x: chartPad.left + plotW / 2, y: chartH - 5, fill: '#9ca3af', fontSize: '9', textAnchor: 'middle' }, 'Iteration')
+                    React.createElement('text', { x: chartPad.left + plotW / 2, y: chartH - 5, fill: '#A9C7B2', fontSize: '9', textAnchor: 'middle' }, 'Iteration')
                   )
                 )
               )
@@ -389,24 +389,24 @@ function VQELoop() {
           ),
 
           // Info panel
-          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-3 md:grid-cols-4' },
+          React.createElement('div', { className: 'mt-5 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-4' },
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Current Energy'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-indigo-600' }, currentStep.energy.toFixed(4) + ' Ha')
+              React.createElement('div', { className: LAB_UI.statValue }, currentStep.energy.toFixed(4) + ' Ha')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Exact Ground State'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-green-600' }, data.exactEnergy.toFixed(4) + ' Ha')
+              React.createElement('div', { className: LAB_UI.statValue }, data.exactEnergy.toFixed(4) + ' Ha')
             ),
             React.createElement('div', { className: LAB_UI.stat },
               React.createElement('div', { className: LAB_UI.statLabel }, 'Error'),
-              React.createElement('div', { className: 'mt-1 font-mono text-sm text-red-500' },
+              React.createElement('div', { className: LAB_UI.statValue },
                 (Math.abs(currentStep.energy - data.exactEnergy) * 1000).toFixed(2) + ' mHa'
               )
             ),
             React.createElement('div', { className: LAB_UI.stat },
-              React.createElement('div', { className: LAB_UI.statLabel }, 'Parameters (', React.createElement('span', { className: 'normal-case' }, 'θ'), ')'),
-              React.createElement('div', { className: 'mt-1 font-mono text-xs leading-5 text-zinc-700' },
+              React.createElement('div', { className: LAB_UI.statLabel }, 'Parameters (θ)'),
+              React.createElement('div', { className: LAB_UI.statValue },
                 '[' + currentStep.theta.map(function(t) { return t.toFixed(2); }).join(', ') + ']'
               )
             )

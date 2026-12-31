@@ -183,7 +183,7 @@ function DiscVisualization() {
       <div className="mt-6">
         <div className={LAB_UI.stage}>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
-            <div className="mx-auto w-full max-w-[580px]">
+            <div className="w-full max-w-[580px]">
               <div className={LAB_UI.dark}>
                 <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full">
                   <defs>
@@ -196,7 +196,7 @@ function DiscVisualization() {
                   </defs>
 
                   {/* Airflow direction label */}
-                  <text x={30} y={25} fill="#9ca3af" fontSize="12">Airflow →</text>
+                  <text x={30} y={25} fill="#A9C7B2" fontSize="12">Airflow →</text>
 
                   {/* Streamlines */}
                   {streamlines.map((line, i) => {
@@ -213,7 +213,7 @@ function DiscVisualization() {
                   })}
 
                   {/* Disc body */}
-                  <path d={discPath} fill="#6b7280" stroke="#d1d5db" strokeWidth="2" />
+                  <path d={discPath} fill="#86AB96" stroke="#D3E4CB" strokeWidth="2" />
 
                   {/* Spin indicator */}
                   <g transform={`rotate(${spinPhase}, ${cx}, ${cy})`}>
@@ -270,7 +270,7 @@ function DiscVisualization() {
               </div>
             </div>
 
-            <aside className="mx-auto flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
+            <aside className="flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
               {/* Controls */}
               <label className={LAB_UI.field}>
                 <span className={LAB_UI.fieldLabel}>
@@ -303,22 +303,22 @@ function DiscVisualization() {
               {/* Force readout */}
               <dl className={LAB_UI.inset + ' space-y-2'}>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-sm text-zinc-600">
+                  <dt className="flex items-center gap-2 text-sm text-moss">
                     <span className="h-2 w-2 rounded-full bg-green-500" />Lift
                   </dt>
-                  <dd className="font-mono text-sm text-zinc-900">{liftMag.toFixed(1)} N</dd>
+                  <dd className="tabular-nums text-sm text-ink">{liftMag.toFixed(1)} N</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-sm text-zinc-600">
+                  <dt className="flex items-center gap-2 text-sm text-moss">
                     <span className="h-2 w-2 rounded-full bg-yellow-500" />Drag
                   </dt>
-                  <dd className="font-mono text-sm text-zinc-900">{(dynamicPressure * CD).toFixed(1)} N</dd>
+                  <dd className="tabular-nums text-sm text-ink">{(dynamicPressure * CD).toFixed(1)} N</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-sm text-zinc-600">
+                  <dt className="flex items-center gap-2 text-sm text-moss">
                     <span className="h-2 w-2 rounded-full bg-purple-400" />L/D Ratio
                   </dt>
-                  <dd className="font-mono text-sm text-zinc-900">{(CL / CD).toFixed(1)}</dd>
+                  <dd className="tabular-nums text-sm text-ink">{(CL / CD).toFixed(1)}</dd>
                 </div>
               </dl>
             </aside>

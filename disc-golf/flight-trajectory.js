@@ -214,11 +214,11 @@ function FlightTrajectory() {
     };
 
     // --- TOP-DOWN VIEW ---
-    topCtx.fillStyle = '#111827';
+    topCtx.fillStyle = '#0A2E22';
     topCtx.fillRect(0, 0, canvasW, topH);
 
     // Grid
-    topCtx.strokeStyle = '#1f2937';
+    topCtx.strokeStyle = '#174434';
     topCtx.lineWidth = 1;
     const gridSpacingM = xRange > 80 ? 20 : 10;
     for (let gx = Math.ceil(minX / gridSpacingM) * gridSpacingM; gx <= maxX; gx += gridSpacingM) {
@@ -230,8 +230,8 @@ function FlightTrajectory() {
     }
 
     // Axis labels
-    topCtx.fillStyle = '#6b7280';
-    topCtx.font = '11px sans-serif';
+    topCtx.fillStyle = '#86AB96';
+    topCtx.font = '11px Archivo, sans-serif';
     topCtx.fillText('Top-down view (bird\'s eye)', padding, 16);
     topCtx.fillText('Distance →', canvasW - 80, topH - 8);
     topCtx.save();
@@ -281,16 +281,16 @@ function FlightTrajectory() {
     topCtx.fill();
 
     // Distance label
-    topCtx.fillStyle = '#9ca3af';
-    topCtx.font = '12px sans-serif';
+    topCtx.fillStyle = '#A9C7B2';
+    topCtx.font = '12px Archivo, sans-serif';
     topCtx.fillText(`Distance: ${last.x.toFixed(0)}m (${(last.x * 3.281).toFixed(0)}ft)`, padding, topH - 8);
 
     // --- SIDE VIEW ---
-    sideCtx.fillStyle = '#111827';
+    sideCtx.fillStyle = '#0A2E22';
     sideCtx.fillRect(0, 0, canvasW, sideH);
 
     // Ground line
-    sideCtx.strokeStyle = '#374151';
+    sideCtx.strokeStyle = '#2A5A47';
     sideCtx.lineWidth = 2;
     const groundY = mapSideZ(0);
     sideCtx.beginPath();
@@ -303,8 +303,8 @@ function FlightTrajectory() {
     sideCtx.fillRect(padding, groundY, canvasW - padding * 2, sideH - groundY);
 
     // Labels
-    sideCtx.fillStyle = '#6b7280';
-    sideCtx.font = '11px sans-serif';
+    sideCtx.fillStyle = '#86AB96';
+    sideCtx.font = '11px Archivo, sans-serif';
     sideCtx.fillText('Side view (altitude)', padding, 16);
     sideCtx.fillText('Distance →', canvasW - 80, sideH - 8);
     sideCtx.save();
@@ -344,8 +344,8 @@ function FlightTrajectory() {
     gradient.addColorStop(1, speedColor(0));
     sideCtx.fillStyle = gradient;
     sideCtx.fillRect(legX, legY, legW, 8);
-    sideCtx.fillStyle = '#6b7280';
-    sideCtx.font = '10px sans-serif';
+    sideCtx.fillStyle = '#86AB96';
+    sideCtx.font = '10px Archivo, sans-serif';
     sideCtx.fillText('Fast', legX, legY - 3);
     sideCtx.fillText('Slow', legX + legW - 20, legY - 3);
 
@@ -367,12 +367,12 @@ function FlightTrajectory() {
         <div className={LAB_UI.stage}>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
             {/* Canvases (draw() pins their CSS size inline; the ! classes let them shrink on small screens) */}
-            <div className="mx-auto w-full max-w-[580px] space-y-3">
-              <canvas ref={topCanvasRef} className="block !h-auto !w-full rounded-xl" />
-              <canvas ref={sideCanvasRef} className="block !h-auto !w-full rounded-xl" />
+            <div className="w-full max-w-[580px] space-y-3">
+              <canvas ref={topCanvasRef} className="block !h-auto !w-full rounded" />
+              <canvas ref={sideCanvasRef} className="block !h-auto !w-full rounded" />
             </div>
 
-            <aside className="mx-auto flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
+            <aside className="flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
               {/* Controls */}
               <label className={LAB_UI.field}>
                 <span className={LAB_UI.fieldLabel}>
@@ -421,16 +421,16 @@ function FlightTrajectory() {
               {/* Flight summary */}
               <dl className={LAB_UI.inset + ' space-y-2'}>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-sm text-zinc-600">Max height</dt>
-                  <dd className="font-mono text-sm text-zinc-900">{Math.max(...points.map(p => p.z)).toFixed(1)}m</dd>
+                  <dt className="text-sm text-moss">Max height</dt>
+                  <dd className="tabular-nums text-sm text-ink">{Math.max(...points.map(p => p.z)).toFixed(1)}m</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-sm text-zinc-600">Flight time</dt>
-                  <dd className="font-mono text-sm text-zinc-900">{points[points.length - 1].t.toFixed(1)}s</dd>
+                  <dt className="text-sm text-moss">Flight time</dt>
+                  <dd className="tabular-nums text-sm text-ink">{points[points.length - 1].t.toFixed(1)}s</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-sm text-zinc-600">Lateral drift</dt>
-                  <dd className="font-mono text-sm text-zinc-900">{points[points.length - 1].y.toFixed(1)}m</dd>
+                  <dt className="text-sm text-moss">Lateral drift</dt>
+                  <dd className="tabular-nums text-sm text-ink">{points[points.length - 1].y.toFixed(1)}m</dd>
                 </div>
               </dl>
             </aside>
@@ -527,11 +527,11 @@ function StraightThrowChallenge() {
     const mapY = (y) => canvasH / 2 + (y - (minY + maxY) / 2) * scale;
 
     // Background
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = '#0A2E22';
     ctx.fillRect(0, 0, canvasW, canvasH);
 
     // Target line (straight ahead from release)
-    ctx.strokeStyle = '#374151';
+    ctx.strokeStyle = '#2A5A47';
     ctx.lineWidth = 1;
     ctx.setLineDash([6, 4]);
     const targetY = mapY(0);
@@ -541,14 +541,14 @@ function StraightThrowChallenge() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#4b5563';
-    ctx.font = '10px sans-serif';
-    ctx.fillText('Target line', canvasW - padding - 55, targetY - 5);
+    ctx.fillStyle = '#86AB96';
+    ctx.font = '10px Archivo, sans-serif';
+    ctx.fillText('Target line', padding, targetY - 8);
 
     // Labels
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '11px sans-serif';
-    ctx.fillText('Top-down view — Why straight is hard', padding, 16);
+    ctx.fillStyle = '#86AB96';
+    ctx.font = '11px Archivo, sans-serif';
+    ctx.fillText('Seen from above', padding, 16);
     ctx.fillText('Distance →', canvasW - 80, canvasH - 8);
 
     // Draw variation flights first (behind), then perfect on top
@@ -589,8 +589,8 @@ function StraightThrowChallenge() {
     ));
 
     // Spread stat
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '12px sans-serif';
+    ctx.fillStyle = '#A9C7B2';
+    ctx.font = '12px Archivo, sans-serif';
     ctx.fillText(
       `Landing spread: ${maxDrift.toFixed(1)}m (${(maxDrift * 3.281).toFixed(0)}ft) from perfect`,
       padding, canvasH - 8
@@ -599,7 +599,7 @@ function StraightThrowChallenge() {
     // Legend
     const legendX = canvasW - 170;
     let legendY = 35;
-    ctx.font = '10px sans-serif';
+    ctx.font = '10px Archivo, sans-serif';
     const legendItems = [
       { color: '#22c55e', label: 'Perfect throw' },
       { color: '#f87171', label: `Hyzer ±${(VARIATION_PARAMS[0].range * variationScale).toFixed(0)}°` },
@@ -610,7 +610,7 @@ function StraightThrowChallenge() {
     for (const item of legendItems) {
       ctx.fillStyle = item.color;
       ctx.fillRect(legendX, legendY - 6, 10, 10);
-      ctx.fillStyle = '#9ca3af';
+      ctx.fillStyle = '#A9C7B2';
       ctx.fillText(item.label, legendX + 14, legendY + 3);
       legendY += 16;
     }
@@ -634,11 +634,11 @@ function StraightThrowChallenge() {
         <div className={LAB_UI.stage}>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
             {/* draw() pins the canvas CSS size inline; the ! classes let it shrink on small screens */}
-            <div className="mx-auto w-full max-w-[580px]">
-              <canvas ref={canvasRef} className="block !h-auto !w-full rounded-xl" />
+            <div className="w-full max-w-[580px]">
+              <canvas ref={canvasRef} className="block !h-auto !w-full rounded" />
             </div>
 
-            <aside className="mx-auto flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
+            <aside className="flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
               <label className={LAB_UI.field}>
                 <span className={LAB_UI.fieldLabel}>
                   Error magnitude <span className={LAB_UI.value}>{(variationScale * 100).toFixed(0)}%</span>
