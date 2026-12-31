@@ -2,6 +2,10 @@
 .claude/*
 !.claude/skills/
 !.claude/settings.json
+.claude/skills/impeccable/
+.claude/skills/playwright-cli/
 
 # Local scratch / work-in-progress
 __pycache__
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
