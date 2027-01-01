@@ -214,11 +214,11 @@ function FlightTrajectory() {
     };
 
     // --- TOP-DOWN VIEW ---
-    topCtx.fillStyle = '#0A2E22';
+    topCtx.fillStyle = '#182032';
     topCtx.fillRect(0, 0, canvasW, topH);
 
     // Grid
-    topCtx.strokeStyle = '#174434';
+    topCtx.strokeStyle = '#2B3548';
     topCtx.lineWidth = 1;
     const gridSpacingM = xRange > 80 ? 20 : 10;
     for (let gx = Math.ceil(minX / gridSpacingM) * gridSpacingM; gx <= maxX; gx += gridSpacingM) {
@@ -230,7 +230,7 @@ function FlightTrajectory() {
     }
 
     // Axis labels
-    topCtx.fillStyle = '#86AB96';
+    topCtx.fillStyle = '#9CA3AF';
     topCtx.font = '11px Archivo, sans-serif';
     topCtx.fillText('Top-down view (bird\'s eye)', padding, 16);
     topCtx.fillText('Distance →', canvasW - 80, topH - 8);
@@ -281,16 +281,16 @@ function FlightTrajectory() {
     topCtx.fill();
 
     // Distance label
-    topCtx.fillStyle = '#A9C7B2';
+    topCtx.fillStyle = '#C1C7D0';
     topCtx.font = '12px Archivo, sans-serif';
     topCtx.fillText(`Distance: ${last.x.toFixed(0)}m (${(last.x * 3.281).toFixed(0)}ft)`, padding, topH - 8);
 
     // --- SIDE VIEW ---
-    sideCtx.fillStyle = '#0A2E22';
+    sideCtx.fillStyle = '#182032';
     sideCtx.fillRect(0, 0, canvasW, sideH);
 
     // Ground line
-    sideCtx.strokeStyle = '#2A5A47';
+    sideCtx.strokeStyle = '#3F4A5D';
     sideCtx.lineWidth = 2;
     const groundY = mapSideZ(0);
     sideCtx.beginPath();
@@ -299,11 +299,11 @@ function FlightTrajectory() {
     sideCtx.stroke();
 
     // Ground fill
-    sideCtx.fillStyle = '#1a2e1a';
+    sideCtx.fillStyle = '#2B3548';
     sideCtx.fillRect(padding, groundY, canvasW - padding * 2, sideH - groundY);
 
     // Labels
-    sideCtx.fillStyle = '#86AB96';
+    sideCtx.fillStyle = '#9CA3AF';
     sideCtx.font = '11px Archivo, sans-serif';
     sideCtx.fillText('Side view (altitude)', padding, 16);
     sideCtx.fillText('Distance →', canvasW - 80, sideH - 8);
@@ -344,7 +344,7 @@ function FlightTrajectory() {
     gradient.addColorStop(1, speedColor(0));
     sideCtx.fillStyle = gradient;
     sideCtx.fillRect(legX, legY, legW, 8);
-    sideCtx.fillStyle = '#86AB96';
+    sideCtx.fillStyle = '#9CA3AF';
     sideCtx.font = '10px Archivo, sans-serif';
     sideCtx.fillText('Fast', legX, legY - 3);
     sideCtx.fillText('Slow', legX + legW - 20, legY - 3);
@@ -368,8 +368,8 @@ function FlightTrajectory() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
             {/* Canvases (draw() pins their CSS size inline; the ! classes let them shrink on small screens) */}
             <div className="w-full max-w-[580px] space-y-3">
-              <canvas ref={topCanvasRef} className="block !h-auto !w-full rounded" />
-              <canvas ref={sideCanvasRef} className="block !h-auto !w-full rounded" />
+              <canvas ref={topCanvasRef} className="block !h-auto !w-full rounded-picture" />
+              <canvas ref={sideCanvasRef} className="block !h-auto !w-full rounded-picture" />
             </div>
 
             <aside className="flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">
@@ -527,11 +527,11 @@ function StraightThrowChallenge() {
     const mapY = (y) => canvasH / 2 + (y - (minY + maxY) / 2) * scale;
 
     // Background
-    ctx.fillStyle = '#0A2E22';
+    ctx.fillStyle = '#182032';
     ctx.fillRect(0, 0, canvasW, canvasH);
 
     // Target line (straight ahead from release)
-    ctx.strokeStyle = '#2A5A47';
+    ctx.strokeStyle = '#3F4A5D';
     ctx.lineWidth = 1;
     ctx.setLineDash([6, 4]);
     const targetY = mapY(0);
@@ -541,12 +541,12 @@ function StraightThrowChallenge() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#86AB96';
+    ctx.fillStyle = '#9CA3AF';
     ctx.font = '10px Archivo, sans-serif';
     ctx.fillText('Target line', padding, targetY - 8);
 
     // Labels
-    ctx.fillStyle = '#86AB96';
+    ctx.fillStyle = '#9CA3AF';
     ctx.font = '11px Archivo, sans-serif';
     ctx.fillText('Seen from above', padding, 16);
     ctx.fillText('Distance →', canvasW - 80, canvasH - 8);
@@ -589,7 +589,7 @@ function StraightThrowChallenge() {
     ));
 
     // Spread stat
-    ctx.fillStyle = '#A9C7B2';
+    ctx.fillStyle = '#C1C7D0';
     ctx.font = '12px Archivo, sans-serif';
     ctx.fillText(
       `Landing spread: ${maxDrift.toFixed(1)}m (${(maxDrift * 3.281).toFixed(0)}ft) from perfect`,
@@ -610,7 +610,7 @@ function StraightThrowChallenge() {
     for (const item of legendItems) {
       ctx.fillStyle = item.color;
       ctx.fillRect(legendX, legendY - 6, 10, 10);
-      ctx.fillStyle = '#A9C7B2';
+      ctx.fillStyle = '#C1C7D0';
       ctx.fillText(item.label, legendX + 14, legendY + 3);
       legendY += 16;
     }
@@ -635,7 +635,7 @@ function StraightThrowChallenge() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
             {/* draw() pins the canvas CSS size inline; the ! classes let it shrink on small screens */}
             <div className="w-full max-w-[580px]">
-              <canvas ref={canvasRef} className="block !h-auto !w-full rounded" />
+              <canvas ref={canvasRef} className="block !h-auto !w-full rounded-picture" />
             </div>
 
             <aside className="flex w-full max-w-[580px] flex-col gap-6 lg:max-w-none">

@@ -118,7 +118,7 @@ function drawVehicleDot(ctx, sx, sy, { glow = 18, r = 5, color = '#ffffff' } = {
 function SimLegend({ title, items, dot, children }) {
   return (
     <React.Fragment>
-      <h3 className={LAB_UI.heading}>{title}</h3>
+      <h2 className={LAB_UI.heading}>{title}</h2>
       <ul className="mt-3 space-y-2 text-sm">
         {items.map(([color, label]) => (
           <li key={label} className="flex items-center gap-2.5">
@@ -197,7 +197,7 @@ function RocketrySim({
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded" style={{ background: canvasBg }}>
+      <div className="relative overflow-hidden rounded-picture" style={{ background: canvasBg }}>
         <canvas ref={canvasRef} width={width} height={height} className="block w-full" />
         {!ready && <div className="absolute inset-0 flex items-center justify-center text-pad">Computing trajectory…</div>}
       </div>
@@ -231,17 +231,17 @@ function RocketrySim({
 
       {/* Status */}
       <div className="mt-10 grid gap-x-8 gap-y-2 md:grid-cols-12">
-        <p className="wide whitespace-nowrap text-2xl font-bold tabular-nums md:col-span-4 lg:col-span-3">{fmtMissionTime(tNow)}</p>
+        <p className="whitespace-nowrap text-2xl font-bold tracking-[-0.02em] tabular-nums md:col-span-4 lg:col-span-3">{fmtMissionTime(tNow)}</p>
         <div className="md:col-span-8 lg:col-span-9">
-          <p className="wide text-2xl font-bold">{phase.label}</p>
-          <p className="mt-1.5 max-w-[44rem] text-pretty leading-relaxed text-moss md:min-h-[3.25rem]">{phase.desc}</p>
+          <p className="text-2xl font-bold tracking-[-0.02em]">{phase.label}</p>
+          <p className="mt-1.5 max-w-[34rem] text-pretty leading-relaxed text-moss md:min-h-[3.25rem]">{phase.desc}</p>
         </div>
       </div>
 
       {/* Timeline + legend */}
       <div className={'mt-10 grid gap-x-8 gap-y-8 ' + (legend ? 'md:grid-cols-[minmax(0,1fr)_17rem]' : '')}>
         <div className="min-w-0">
-          <h3 className={LAB_UI.heading}>Jump to</h3>
+          <h2 className={LAB_UI.heading}>Jump to</h2>
           <div className="mt-3 grid gap-x-4 gap-y-0.5 sm:grid-cols-2">
             {phases.map(ph => {
               const active = ph.id === phase.id;

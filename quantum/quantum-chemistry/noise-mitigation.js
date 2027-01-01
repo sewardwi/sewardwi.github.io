@@ -100,13 +100,13 @@ function NoiseMitigation() {
           React.createElement('div', { className: LAB_UI.dark },
             React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[900px]' },
 
-              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#182032', rx: 4 }),
 
               // Grid
               [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].map(function(d) {
                 return React.createElement('g', { key: 'gx-' + d },
-                  React.createElement('line', { x1: toX(d), y1: pad.top, x2: toX(d), y2: pad.top + plotH, stroke: '#174434', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: toX(d), y: H - pad.bottom + 18, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
+                  React.createElement('line', { x1: toX(d), y1: pad.top, x2: toX(d), y2: pad.top + plotH, stroke: '#2B3548', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: toX(d), y: H - pad.bottom + 18, fill: '#C1C7D0', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
                 );
               }),
 
@@ -115,15 +115,15 @@ function NoiseMitigation() {
                 var e = yMin + (i / 7) * (yMax - yMin);
                 var y = toY(e);
                 return React.createElement('g', { key: 'gy-' + i },
-                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#174434', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, e.toFixed(2))
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#2B3548', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#C1C7D0', fontSize: '9', textAnchor: 'end' }, e.toFixed(2))
                 );
               }),
 
               // Axis labels
-              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#E5E7EB', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
               React.createElement('text', {
-                x: 14, y: pad.top + plotH / 2, fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle',
+                x: 14, y: pad.top + plotH / 2, fill: '#E5E7EB', fontSize: '12', textAnchor: 'middle',
                 transform: 'rotate(-90, 14, ' + (pad.top + plotH / 2) + ')'
               }, 'Energy (Hartree)'),
 

@@ -70,29 +70,29 @@ function H2Dissociation() {
             React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'mx-auto block h-auto w-full max-w-[900px]' },
 
               // Plot background
-              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#182032', rx: 4 }),
 
               // Grid lines
               [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].map(function(d) {
                 var x = toX(d);
                 return React.createElement('g', { key: 'gx-' + d },
-                  React.createElement('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#174434', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: x, y: H - pad.bottom + 18, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
+                  React.createElement('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#2B3548', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: x, y: H - pad.bottom + 18, fill: '#C1C7D0', fontSize: '10', textAnchor: 'middle' }, d.toFixed(1))
                 );
               }),
               [-1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4].map(function(e) {
                 var y = toY(e);
                 return React.createElement('g', { key: 'gy-' + e },
-                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#174434', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#A9C7B2', fontSize: '10', textAnchor: 'end' }, e.toFixed(1))
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#2B3548', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#C1C7D0', fontSize: '10', textAnchor: 'end' }, e.toFixed(1))
                 );
               }),
 
               // Axis labels
-              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#E5E7EB', fontSize: '12', textAnchor: 'middle' }, 'Bond Distance (Å)'),
               React.createElement('text', {
                 x: 14, y: pad.top + plotH / 2,
-                fill: '#D3E4CB', fontSize: '12', textAnchor: 'middle',
+                fill: '#E5E7EB', fontSize: '12', textAnchor: 'middle',
                 transform: 'rotate(-90, 14, ' + (pad.top + plotH / 2) + ')'
               }, 'Energy (Hartree)'),
 
@@ -110,11 +110,11 @@ function H2Dissociation() {
               // Equilibrium label
               React.createElement('line', {
                 x1: eqX, y1: pad.top, x2: eqX, y2: pad.top + plotH,
-                stroke: '#86AB96', strokeWidth: 1, strokeDasharray: '3,3'
+                stroke: '#9CA3AF', strokeWidth: 1, strokeDasharray: '3,3'
               }),
               React.createElement('text', {
                 x: eqX + 4, y: pad.top + plotH - 5,
-                fill: '#A9C7B2', fontSize: '9'
+                fill: '#C1C7D0', fontSize: '9'
               }, 'Eq. (0.74 Å)'),
 
               // Curves
@@ -125,7 +125,7 @@ function H2Dissociation() {
               // Vertical marker at current bond distance
               React.createElement('line', {
                 x1: toX(bondDist), y1: pad.top, x2: toX(bondDist), y2: pad.top + plotH,
-                stroke: '#EEF5EA', strokeWidth: 1.5, strokeDasharray: '4,2'
+                stroke: '#F9FAFB', strokeWidth: 1.5, strokeDasharray: '4,2'
               }),
 
               // Energy dots on marker line

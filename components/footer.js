@@ -12,7 +12,7 @@
   function Column({ title, items }) {
     return (
       <div>
-        <p className="wide text-sm font-bold">{title}</p>
+        <p className="text-sm font-bold">{title}</p>
         <ul className="mt-3 space-y-2">
           {items.map(item => (
             <li key={item.href}>
@@ -31,14 +31,14 @@
   function Footer() {
     const toTop = (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 }); // smooth, or not, as set in base.css
     };
     return (
       <div className="bg-pad">
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-14 sm:px-6">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr_auto] md:gap-x-12">
             <div className="col-span-2 max-w-xs md:col-span-1">
-              <a href="/" className="wide text-lg font-extrabold">{S.name}</a>
+              <a href="/" className="text-lg font-bold">{S.name}</a>
               <p className="mt-3 text-pretty text-sm leading-relaxed">
                 Interactive simulations and research across quantum computing,
                 machine learning, and aerospace.

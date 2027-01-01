@@ -56,6 +56,7 @@ function CoronaAnimation() {
     var canvas = canvasRef.current;
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
+    ctx.setTransform(2, 0, 0, 2, 0, 0); // drawn at twice the size, to stay sharp when stretched
 
     function draw() {
       if (!stateRef.current) return;
@@ -63,7 +64,7 @@ function CoronaAnimation() {
       s.frame++;
 
       // Clear
-      ctx.fillStyle = '#06231A';
+      ctx.fillStyle = '#111827';
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
       // ---- Draw electric field lines (background, subtle) ----
@@ -114,9 +115,9 @@ function CoronaAnimation() {
       }
 
       // ---- Collector plate ----
-      ctx.fillStyle = '#174434';
+      ctx.fillStyle = '#2B3548';
       ctx.fillRect(PLATE_X - 6, 40, 12, CANVAS_H - 80);
-      ctx.strokeStyle = '#3E6F5A';
+      ctx.strokeStyle = '#5D687A';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(PLATE_X - 6, 40, 12, CANVAS_H - 80);
       // Plate glow (negative)
@@ -129,7 +130,7 @@ function CoronaAnimation() {
       // ---- Emitter wire ----
       ctx.fillStyle = '#fbbf24';
       ctx.shadowColor = '#f59e0b';
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 16;
       ctx.fillRect(WIRE_X - 3, 40, 6, CANVAS_H - 80);
       ctx.shadowBlur = 0;
 
@@ -254,7 +255,7 @@ function CoronaAnimation() {
         ctx.fillStyle = '#22c55e';
         ctx.lineWidth = 3;
         ctx.shadowColor = '#22c55e';
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 12;
         // Arrow shaft
         ctx.beginPath();
         ctx.moveTo(arrowX, MID_Y);
@@ -314,7 +315,7 @@ function CoronaAnimation() {
         ctx.fillStyle = '#f59e0b';
         ctx.font = '10px Archivo, sans-serif';
         ctx.fillText('Ion (+)', WIRE_X + 45, MID_Y - 25);
-        ctx.fillStyle = '#A9C7B2';
+        ctx.fillStyle = '#C1C7D0';
         ctx.fillText('Air mol.', 250, MID_Y + 30);
       }
 
@@ -349,8 +350,8 @@ function CoronaAnimation() {
           React.createElement('div', { className: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]' },
             React.createElement('div', { className: 'min-w-0' },
               React.createElement('canvas', {
-                ref: canvasRef, width: CANVAS_W, height: CANVAS_H,
-                className: 'w-full rounded', style: { maxWidth: CANVAS_W + 'px', display: 'block' }
+                ref: canvasRef, width: CANVAS_W * 2, height: CANVAS_H * 2,
+                className: 'block w-full rounded-picture'
               })
             ),
 

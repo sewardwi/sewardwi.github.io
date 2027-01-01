@@ -172,22 +172,22 @@ function ThrustCalculator() {
               React.createElement('div', { className: 'flex-1' },
                 React.createElement('div', { className: 'text-[13px] text-pad mb-2' }, 'Current vs Voltage (Townsend law)'),
                 React.createElement('svg', { width: ivW, height: ivH, viewBox: '0 0 ' + ivW + ' ' + ivH, className: 'block h-auto w-full' },
-                  React.createElement('rect', { x: ivPad.left, y: ivPad.top, width: ivPlotW, height: ivPlotH, fill: '#0A2E22', rx: 4 }),
+                  React.createElement('rect', { x: ivPad.left, y: ivPad.top, width: ivPlotW, height: ivPlotH, fill: '#182032', rx: 4 }),
 
                   // Grid
                   [0, 0.25, 0.5, 0.75, 1.0].map(function(f) {
                     var I = f * I_MAX_CHART;
                     var y = toIV_Y(I);
                     return React.createElement('g', { key: 'ig-' + f },
-                      React.createElement('line', { x1: ivPad.left, y1: y, x2: ivPad.left + ivPlotW, y2: y, stroke: '#174434' }),
-                      React.createElement('text', { x: ivPad.left - 4, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, I.toFixed(2))
+                      React.createElement('line', { x1: ivPad.left, y1: y, x2: ivPad.left + ivPlotW, y2: y, stroke: '#2B3548' }),
+                      React.createElement('text', { x: ivPad.left - 4, y: y + 3, fill: '#C1C7D0', fontSize: '9', textAnchor: 'end' }, I.toFixed(2))
                     );
                   }),
 
                   [0, 10, 20, 30, 40].map(function(v) {
                     return React.createElement('g', { key: 'iv-' + v },
-                      React.createElement('line', { x1: toIV_X(v), y1: ivPad.top, x2: toIV_X(v), y2: ivPad.top + ivPlotH, stroke: '#174434' }),
-                      React.createElement('text', { x: toIV_X(v), y: ivH - ivPad.bottom + 14, fill: '#A9C7B2', fontSize: '9', textAnchor: 'middle' }, v)
+                      React.createElement('line', { x1: toIV_X(v), y1: ivPad.top, x2: toIV_X(v), y2: ivPad.top + ivPlotH, stroke: '#2B3548' }),
+                      React.createElement('text', { x: toIV_X(v), y: ivH - ivPad.bottom + 14, fill: '#C1C7D0', fontSize: '9', textAnchor: 'middle' }, v)
                     );
                   }),
 
@@ -207,9 +207,9 @@ function ThrustCalculator() {
                   React.createElement('line', { x1: ivPad.left, y1: ivDotY, x2: ivDotX, y2: ivDotY, stroke: '#f59e0b', strokeWidth: 1, strokeDasharray: '3,2' }),
 
                   // Labels
-                  React.createElement('text', { x: ivPad.left + ivPlotW / 2, y: ivH - 5, fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle' }, 'Voltage (kV)'),
+                  React.createElement('text', { x: ivPad.left + ivPlotW / 2, y: ivH - 5, fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle' }, 'Voltage (kV)'),
                   React.createElement('text', {
-                    x: 12, y: ivPad.top + ivPlotH / 2, fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle',
+                    x: 12, y: ivPad.top + ivPlotH / 2, fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle',
                     transform: 'rotate(-90,12,' + (ivPad.top + ivPlotH / 2) + ')'
                   }, 'Current (mA)')
                 )
@@ -219,21 +219,21 @@ function ThrustCalculator() {
               React.createElement('div', { className: 'flex-1' },
                 React.createElement('div', { className: 'text-[13px] text-pad mb-2' }, 'Thrust vs Voltage'),
                 React.createElement('svg', { width: tvW, height: tvH, viewBox: '0 0 ' + tvW + ' ' + tvH, className: 'block h-auto w-full' },
-                  React.createElement('rect', { x: tvPad.left, y: tvPad.top, width: tvPlotW, height: tvPlotH, fill: '#0A2E22', rx: 4 }),
+                  React.createElement('rect', { x: tvPad.left, y: tvPad.top, width: tvPlotW, height: tvPlotH, fill: '#182032', rx: 4 }),
 
                   [0, 0.25, 0.5, 0.75, 1.0].map(function(f) {
                     var T = f * T_MAX_CHART;
                     var y = toTV_Y(T);
                     return React.createElement('g', { key: 'tg-' + f },
-                      React.createElement('line', { x1: tvPad.left, y1: y, x2: tvPad.left + tvPlotW, y2: y, stroke: '#174434' }),
-                      React.createElement('text', { x: tvPad.left - 4, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, T.toFixed(1))
+                      React.createElement('line', { x1: tvPad.left, y1: y, x2: tvPad.left + tvPlotW, y2: y, stroke: '#2B3548' }),
+                      React.createElement('text', { x: tvPad.left - 4, y: y + 3, fill: '#C1C7D0', fontSize: '9', textAnchor: 'end' }, T.toFixed(1))
                     );
                   }),
 
                   [0, 10, 20, 30, 40].map(function(v) {
                     return React.createElement('g', { key: 'tv-' + v },
-                      React.createElement('line', { x1: toTV_X(v), y1: tvPad.top, x2: toTV_X(v), y2: tvPad.top + tvPlotH, stroke: '#174434' }),
-                      React.createElement('text', { x: toTV_X(v), y: tvH - tvPad.bottom + 14, fill: '#A9C7B2', fontSize: '9', textAnchor: 'middle' }, v)
+                      React.createElement('line', { x1: toTV_X(v), y1: tvPad.top, x2: toTV_X(v), y2: tvPad.top + tvPlotH, stroke: '#2B3548' }),
+                      React.createElement('text', { x: toTV_X(v), y: tvH - tvPad.bottom + 14, fill: '#C1C7D0', fontSize: '9', textAnchor: 'middle' }, v)
                     );
                   }),
 
@@ -253,9 +253,9 @@ function ThrustCalculator() {
                   React.createElement('line', { x1: tvPad.left, y1: tvDotY, x2: tvDotX, y2: tvDotY, stroke: '#f59e0b', strokeWidth: 1, strokeDasharray: '3,2' }),
 
                   // Labels
-                  React.createElement('text', { x: tvPad.left + tvPlotW / 2, y: tvH - 5, fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle' }, 'Voltage (kV)'),
+                  React.createElement('text', { x: tvPad.left + tvPlotW / 2, y: tvH - 5, fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle' }, 'Voltage (kV)'),
                   React.createElement('text', {
-                    x: 12, y: tvPad.top + tvPlotH / 2, fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle',
+                    x: 12, y: tvPad.top + tvPlotH / 2, fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle',
                     transform: 'rotate(-90,12,' + (tvPad.top + tvPlotH / 2) + ')'
                   }, 'Thrust (mN)')
                 )
@@ -269,11 +269,11 @@ function ThrustCalculator() {
               'Thrust Efficiency (mN/W) vs Electrode Gap at ' + voltageKv + ' kV — there\'s an optimal gap for each voltage'
             ),
             React.createElement('svg', { width: effW, height: effH, viewBox: '0 0 ' + effW + ' ' + effH, className: 'block h-auto w-full' },
-              React.createElement('rect', { x: effPad.left, y: effPad.top, width: effPlotW, height: effPlotH, fill: '#0A2E22', rx: 4 }),
+              React.createElement('rect', { x: effPad.left, y: effPad.top, width: effPlotW, height: effPlotH, fill: '#182032', rx: 4 }),
 
               [5, 15, 25, 35, 45, 55].map(function(g) {
                 return React.createElement('g', { key: 'eg-' + g },
-                  React.createElement('text', { x: toEffX(g), y: effH - effPad.bottom + 14, fill: '#A9C7B2', fontSize: '9', textAnchor: 'middle' }, g + 'mm')
+                  React.createElement('text', { x: toEffX(g), y: effH - effPad.bottom + 14, fill: '#C1C7D0', fontSize: '9', textAnchor: 'middle' }, g + 'mm')
                 );
               }),
 
@@ -286,9 +286,9 @@ function ThrustCalculator() {
                 stroke: '#f59e0b', strokeWidth: 1, strokeDasharray: '3,2'
               }),
 
-              React.createElement('text', { x: effPad.left + effPlotW / 2, y: effH - 4, fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle' }, 'Electrode Gap (mm)'),
+              React.createElement('text', { x: effPad.left + effPlotW / 2, y: effH - 4, fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle' }, 'Electrode Gap (mm)'),
               React.createElement('text', {
-                x: 12, y: effPad.top + effPlotH / 2, fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle',
+                x: 12, y: effPad.top + effPlotH / 2, fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle',
                 transform: 'rotate(-90,12,' + (effPad.top + effPlotH / 2) + ')'
               }, 'mN/W')
             )
@@ -316,7 +316,7 @@ function ThrustCalculator() {
             )
           ),
 
-          React.createElement('div', { className: LAB_UI.inset + ' mt-4 text-sm leading-relaxed text-moss' },
+          React.createElement('div', { className: LAB_UI.note + ' mt-4' },
             React.createElement('span', { className: 'font-semibold text-ink' }, 'Key equations: '),
             'Current: I = (9\u03bcb\u03b5/8d\u00b2)\u00b7(V\u2212V\u2080)\u00b2\u00b7L,  ',
             'Thrust: T = I\u00b7d/\u03bcb,  ',

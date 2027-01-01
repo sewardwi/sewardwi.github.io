@@ -152,7 +152,7 @@ function HamiltonianDecomposition() {
       var rd = Math.round(100 + 155 * Math.abs(norm));
       return 'rgb(' + rd + ', 30, 60)';
     }
-    return '#174434';
+    return '#2B3548';
   };
 
   return (
@@ -224,7 +224,7 @@ function HamiltonianDecomposition() {
                       return React.createElement('text', {
                         key: 'v-' + r + '-' + c,
                         x: 10 + c * cellSize + cellSize / 2, y: 10 + r * cellSize + cellSize / 2 + 3,
-                        fill: '#EEF5EA', fontSize: '8', textAnchor: 'middle'
+                        fill: '#F9FAFB', fontSize: '8', textAnchor: 'middle'
                       }, val.toFixed(2));
                     });
                   }) : null
@@ -232,7 +232,7 @@ function HamiltonianDecomposition() {
                 // Color legend
                 React.createElement('div', { className: 'flex items-center gap-3 mt-2 text-[13px] text-ghost' },
                   React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: 'rgb(220, 30, 60)' } }), 'Negative'),
-                  React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: '#174434' } }), 'Zero'),
+                  React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: '#2B3548' } }), 'Zero'),
                   React.createElement('span', { className: 'flex items-center gap-1.5' }, React.createElement('span', { className: 'h-2.5 w-2.5', style: { background: 'rgb(30, 200, 80)' } }), 'Positive')
                 )
               ),

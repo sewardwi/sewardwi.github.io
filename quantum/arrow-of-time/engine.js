@@ -124,30 +124,30 @@ function MeasurementEngine() {
                   width: W, height: H, viewBox: '0 0 ' + W + ' ' + H,
                   className: 'mx-auto block h-auto w-full'
                 },
-                  React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
+                  React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#182032', rx: 4 }),
 
                   // Grid lines
                   [0, 0.25, 0.5, 0.75, 1.0].map(function(t) {
                     return React.createElement('g', { key: 'gx-' + t },
-                      React.createElement('line', { x1: toX(t), y1: pad.top, x2: toX(t), y2: pad.top + plotH, stroke: '#174434' }),
-                      React.createElement('text', { x: toX(t), y: H - pad.bottom + 18, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, t.toFixed(2) + 'T')
+                      React.createElement('line', { x1: toX(t), y1: pad.top, x2: toX(t), y2: pad.top + plotH, stroke: '#2B3548' }),
+                      React.createElement('text', { x: toX(t), y: H - pad.bottom + 18, fill: '#C1C7D0', fontSize: '10', textAnchor: 'middle' }, t.toFixed(2) + 'T')
                     );
                   }),
 
                   // Y axis
                   [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0].filter(function(v) { return v >= yMin && v <= yMax; }).map(function(v) {
                     return React.createElement('g', { key: 'gy-' + v },
-                      React.createElement('line', { x1: pad.left, y1: toY(v), x2: pad.left + plotW, y2: toY(v), stroke: '#174434' }),
-                      React.createElement('text', { x: pad.left - 5, y: toY(v) + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' }, v.toFixed(1))
+                      React.createElement('line', { x1: pad.left, y1: toY(v), x2: pad.left + plotW, y2: toY(v), stroke: '#2B3548' }),
+                      React.createElement('text', { x: pad.left - 5, y: toY(v) + 3, fill: '#C1C7D0', fontSize: '9', textAnchor: 'end' }, v.toFixed(1))
                     );
                   }),
 
                   // Zero line
-                  React.createElement('line', { x1: pad.left, y1: toY(0), x2: pad.left + plotW, y2: toY(0), stroke: '#3E6F5A', strokeDasharray: '4,3' }),
+                  React.createElement('line', { x1: pad.left, y1: toY(0), x2: pad.left + plotW, y2: toY(0), stroke: '#5D687A', strokeDasharray: '4,3' }),
 
                   // "No feedback" measurement pump curve (gray reference)
-                  React.createElement('path', { d: pumpPath, fill: 'none', stroke: '#2A5A47', strokeWidth: 1.5, strokeDasharray: '6,4' }),
-                  React.createElement('text', { x: pad.left + plotW - 5, y: toY(ENERGY_PUMP[N_PTS - 1]) - 6, fill: '#3E6F5A', fontSize: '9', textAnchor: 'end' }, 'no feedback'),
+                  React.createElement('path', { d: pumpPath, fill: 'none', stroke: '#3F4A5D', strokeWidth: 1.5, strokeDasharray: '6,4' }),
+                  React.createElement('text', { x: pad.left + plotW - 5, y: toY(ENERGY_PUMP[N_PTS - 1]) - 6, fill: '#5D687A', fontSize: '9', textAnchor: 'end' }, 'no feedback'),
 
                   // Scenario curves
                   scenarios.map(function(sc, i) {
@@ -160,9 +160,9 @@ function MeasurementEngine() {
                   }),
 
                   // Axis labels
-                  React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle' }, 'Time t'),
+                  React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#E5E7EB', fontSize: '11', textAnchor: 'middle' }, 'Time t'),
                   React.createElement('text', {
-                    x: 12, y: pad.top + plotH / 2, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle',
+                    x: 12, y: pad.top + plotH / 2, fill: '#E5E7EB', fontSize: '11', textAnchor: 'middle',
                     transform: 'rotate(-90,12,' + (pad.top + plotH / 2) + ')'
                   }, 'Energy (normalized)')
                 )
@@ -229,7 +229,7 @@ function MeasurementEngine() {
           ),
 
           // Key physics callout
-          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-moss' },
+          React.createElement('div', { className: LAB_UI.note + ' mt-6' },
             React.createElement('span', { className: 'font-semibold text-ink' }, 'Engine mechanism: '),
             'Measurement pumps energy into \u27e8H\u27e9 at rate d\u27e8H\u27e9/dt = (r\u209c/\u03c4) cov(A, H). ',
             'The feedback Hamiltonian with \u03a7 = \u22121 extracts work W\u209c = \u2212\u27e8H\u27e9\u2080/(2\u03c4) \u00b7 T. ',

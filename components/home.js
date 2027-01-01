@@ -1,8 +1,7 @@
 /*
  * Home page. Edit FEATURED, REPOS, EARLY_REPOS and HOME_LABS below to change
  * what's shown. The pictures are real frames from the labs and projects and a
- * figure from the paper, all 1.83:1 except the figure. The home page's colors
- * are set in index.html; every other page takes them from components/theme.js.
+ * figure from the paper, all 1.83:1 except the figure.
  */
 
 // The three on the first screen. `figure` is for a figure from a paper: shown
@@ -20,7 +19,7 @@ const FEATURED = [
   },
   {
     title: 'AI Anti-Aircraft Turret', href: '/anti-aircraft/', image: '/images/home/turret.webp',
-    alt: 'The turret aiming at a marked point on the curved path it predicts for the plane, its earlier shots strung out behind.',
+    alt: 'The turret aiming at a marked point on the curved path it predicts for the plane, its shots on their way.',
     description: 'Fly the plane while the turret leads its shots. Switch on a trained model to predict your path.',
   },
 ];
@@ -94,7 +93,7 @@ const HOME_LABS = [
 
 const ANT_STEPS = 6000;
 const ANT_COLS = 140, ANT_ROWS = 62; // the grid; its squares grow with the page
-const ANT_COLORS = { ink: '#111827', ghost: '#D1D5DB', ant: '#2563EB' }; // as in index.html
+const ANT_COLORS = { ink: '#111827', ghost: '#D1D5DB', ant: '#2563EB' }; // as in theme.js
 const DIR_X = [0, 1, 0, -1], DIR_Y = [-1, 0, 1, 0]; // up, right, down, left
 
 // The name drawn as squares: 1 where a letter covers at least half the square.
@@ -290,28 +289,13 @@ function AntName() {
 
 /* ---------- pieces ---------- */
 
-const BUTTON = 'inline-flex items-center rounded bg-ink px-5 py-2.5 font-semibold text-white hover:bg-black';
-const HEADING = 'text-balance text-3xl font-bold tracking-[-0.02em]';
-
-// A real frame with its title and a sentence or two under it.
-function Work({ item, large, lazy }) {
-  return (
-    <a href={item.href} className="group block">
-      <img src={item.image} alt={item.alt} loading={lazy ? 'lazy' : undefined}
-        className={`aspect-[1.83] w-full rounded-[10px] ${item.figure ? 'border border-ghost bg-white object-contain p-2' : 'object-cover'}`} />
-      <h3 className={`mt-4 font-semibold decoration-2 underline-offset-4 group-hover:underline ${large ? 'text-xl' : 'text-lg'}`}>{item.title}</h3>
-      <p className="mt-1 max-w-[34rem] text-pretty leading-normal text-moss">{item.description}</p>
-    </a>
-  );
-}
-
 function RepoList({ title, repos }) {
   return (
     <div>
       {title && <h3 className="mb-3 text-lg font-semibold">{title}</h3>}
-      <ul className="border-t border-[#E5E7EB]">
+      <ul className="border-t border-rule">
         {repos.map(r => (
-          <li key={r.href} className="grid gap-x-8 gap-y-1 border-b border-[#E5E7EB] py-4 sm:grid-cols-[15rem_1fr]">
+          <li key={r.href} className="grid gap-x-8 gap-y-1 border-b border-rule py-4 sm:grid-cols-[15rem_1fr]">
             <a href={r.href} {...OUTSIDE} className={TEXT_LINK + ' justify-self-start self-start'}>{r.title}</a>
             <p className="text-pretty leading-normal text-moss">{r.description}</p>
           </li>
@@ -365,7 +349,7 @@ function HomePage() {
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
       <section className="grid gap-x-8 gap-y-8 pt-20 sm:pt-24 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 className={HEADING}>More projects</h2>
+          <SectionTitle>More projects</SectionTitle>
           <p className="mt-3 text-lg leading-relaxed text-moss">The code for these is on GitHub.</p>
         </div>
         <div className="grid gap-12 lg:col-span-8">
@@ -375,7 +359,7 @@ function HomePage() {
       </section>
 
       <section id="labs" className="scroll-mt-14 pt-24 sm:pt-32">
-        <h2 className={HEADING}>Labs</h2>
+        <SectionTitle>Labs</SectionTitle>
         <p className="mt-3 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
           Simulations of things I wanted to understand. They all run in your browser.
         </p>
@@ -387,7 +371,7 @@ function HomePage() {
       </section>
 
       <section className="grid gap-x-8 gap-y-6 pb-24 pt-24 sm:pb-32 sm:pt-32 lg:grid-cols-12">
-        <h2 className={HEADING + ' lg:col-span-4'}>Background</h2>
+        <div className="lg:col-span-4"><SectionTitle>Background</SectionTitle></div>
         <div className="lg:col-span-8">
           <p className="max-w-[38rem] text-pretty text-lg leading-relaxed">
             Before Keysight, I wrote software at Simply Business, Silicon Labs, and the Baltimore Orioles. My B.S. is in

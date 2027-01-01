@@ -130,7 +130,7 @@ function BarrenPlateau() {
     var norm = Math.min(v / maxGrad, 1);
     // Dark (no gradient to follow) to pale pad green (a strong one)
     var mix = function(low, high) { return Math.round(low + (high - low) * norm); };
-    return 'rgb(' + mix(15, 211) + ',' + mix(58, 228) + ',' + mix(43, 203) + ')';
+    return 'rgb(' + mix(31, 229) + ',' + mix(41, 231) + ',' + mix(55, 235) + ')';
   };
 
   // Variance for display
@@ -238,11 +238,11 @@ function BarrenPlateau() {
                         x1: 40 + path[i-1].x * cellSize + cellSize / 2,
                         y1: 10 + path[i-1].y * cellSize + cellSize / 2,
                         x2: px, y2: py,
-                        stroke: '#EEF5EA', strokeWidth: 1.5, opacity: 0.6
+                        stroke: '#F9FAFB', strokeWidth: 1.5, opacity: 0.6
                       }) : null,
                       React.createElement('circle', {
                         cx: px, cy: py, r: isLast ? 5 : 2.5,
-                        fill: isLast ? '#ef4444' : '#EEF5EA', opacity: isLast ? 1 : 0.6
+                        fill: isLast ? '#ef4444' : '#F9FAFB', opacity: isLast ? 1 : 0.6
                       })
                     );
                   }) : null,
@@ -250,11 +250,11 @@ function BarrenPlateau() {
                   // Axis labels
                   React.createElement('text', {
                     x: 40 + heatW / 2, y: svgH - 5,
-                    fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle'
+                    fill: '#C1C7D0', fontSize: '10', textAnchor: 'middle'
                   }, 'θ₁'),
                   React.createElement('text', {
                     x: 10, y: 10 + heatH / 2,
-                    fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle',
+                    fill: '#C1C7D0', fontSize: '10', textAnchor: 'middle',
                     transform: 'rotate(-90, 10, ' + (10 + heatH / 2) + ')'
                   }, 'θ₂')
                 ),
@@ -263,7 +263,7 @@ function BarrenPlateau() {
                 React.createElement('div', { className: 'flex items-center gap-2 mt-2 text-[13px] text-ghost' },
                   React.createElement('span', null, '|∇E| :'),
                   React.createElement('div', {
-                    style: { width: '100px', height: '12px', background: 'linear-gradient(to right, rgb(15,58,43), rgb(211,228,203))', borderRadius: '2px' }
+                    style: { width: '100px', height: '12px', background: 'linear-gradient(to right, rgb(31,41,55), rgb(229,231,235))', borderRadius: '2px' }
                   }),
                   React.createElement('span', null, 'Low → High')
                 )
@@ -275,7 +275,7 @@ function BarrenPlateau() {
               React.createElement('div', { className: LAB_UI.dark },
                 React.createElement('div', { className: LAB_UI.labelOnDark }, 'Gradient Variance vs Qubit Count'),
                 React.createElement('svg', { width: 250, height: 160, viewBox: '0 0 250 160', className: 'mt-2 block h-auto w-full max-w-[250px] tabular-nums' },
-                  React.createElement('rect', { x: 40, y: 10, width: 190, height: 110, fill: '#0A2E22', rx: 4 }),
+                  React.createElement('rect', { x: 40, y: 10, width: 190, height: 110, fill: '#182032', rx: 4 }),
 
                   QUBIT_COUNTS.map(function(n, i) {
                     var barWidth = 30;
@@ -287,15 +287,15 @@ function BarrenPlateau() {
                     return React.createElement('g', { key: 'bar-' + n },
                       React.createElement('rect', {
                         x: x, y: y, width: barWidth, height: barHeight,
-                        fill: isSelected ? '#818cf8' : '#3E6F5A', rx: 3
+                        fill: isSelected ? '#818cf8' : '#5D687A', rx: 3
                       }),
                       React.createElement('text', {
                         x: x + barWidth / 2, y: y - 5,
-                        fill: '#A9C7B2', fontSize: '8', textAnchor: 'middle'
+                        fill: '#C1C7D0', fontSize: '8', textAnchor: 'middle'
                       }, variances[i].toExponential(1)),
                       React.createElement('text', {
                         x: x + barWidth / 2, y: 140,
-                        fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle'
+                        fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle'
                       }, n + 'q')
                     );
                   })

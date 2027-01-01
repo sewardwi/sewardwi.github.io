@@ -1,6 +1,6 @@
 ---
-name: "William Seward: homepage"
-description: "A plain white portfolio page in gray and one blue, where the pictures are real frames and the ant is the only thing that moves by itself."
+name: "William Seward"
+description: "A plain white portfolio in gray and one blue, where the pictures are real frames and the simulations are the only things that move."
 colors:
   white: "#FFFFFF"
   ink: "#111827"
@@ -11,6 +11,10 @@ colors:
   pad: "#F3F4F6"
   mist: "#F3F4F6"
   ant: "#2563EB"
+  deep: "#111827"
+  plot: "#182032"
+  plot-grid: "#2B3548"
+  plot-text: "#C1C7D0"
   selection: "#DBEAFE"
   selection-on-pad: "#BFDBFE"
 typography:
@@ -117,6 +121,20 @@ components:
   picture:
     rounded: "{rounded.picture}"
     width: "100%"
+  button-secondary:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.DEFAULT}"
+    padding: "8px 16px"
+  panel:
+    backgroundColor: "{colors.mist}"
+    rounded: "{rounded.DEFAULT}"
+    padding: "20px"
+  figure-dark:
+    backgroundColor: "{colors.deep}"
+    textColor: "{colors.plot-text}"
+    rounded: "{rounded.picture}"
+    padding: "16px"
   picture-figure:
     backgroundColor: "{colors.white}"
     rounded: "{rounded.picture}"
@@ -151,9 +169,9 @@ components:
     textColor: "{colors.ink}"
 ---
 
-# Design System: William Seward, homepage
+# Design System: William Seward
 
-> **Scope: the homepage only.** This file describes `index.html` and `components/home.js`, plus the shared nav and footer as they appear there. Every other page (About, the labs, the project pages) uses the green system, which is current and is documented under "Design" in `CLAUDE.md`. When working on any of those pages, follow `CLAUDE.md` and take nothing from this file.
+> **Scope: every page.** The look began on the homepage and now covers About, the labs and the project pages. Colors, corners and type are set once, in `components/theme.js` and `components/base.css`; shared pieces are in `components/ui.js`. `CLAUDE.md` says how each kind of page is built.
 
 ## Overview
 
@@ -163,36 +181,42 @@ This is an engineer's portfolio in its familiar form, done carefully: a white pa
 
 The page has one unusual thing, and the plainness is what leaves room for it. William's name is drawn in squares and Langton's ant walks over it, changing it square by square, then walks exactly backward until the name is whole again. The ant has the page's only accent color and its only self-starting motion.
 
-The other color on the page comes from the pictures, which are real frames of simulations, a game, a report and a figure from a paper. They keep their own colors, including the dark green grounds of the labs. The page rejects slogans, floods of color and decoration.
+The other color on the page comes from the pictures, which are real frames of simulations, a game, a report and a figure from a paper. They keep the colors of the figures they show. The site rejects slogans, floods of color and decoration.
 
 **Key Characteristics:**
 - White ground, one near-black, one secondary gray, one blue.
 - One typeface, Archivo, at its normal width.
 - Real frames with rounded corners, with the title and text set directly on the page below.
 - Flat: no shadows, and thin gray rules where a boundary is needed.
-- One thing moves by itself, and the visitor can pause it, scrub it and restart it anywhere.
+- Chrome never moves by itself. The ant does on the homepage, and simulations do in the labs, each with its own pause.
 
 ## Colors
 
-Cool grays on white, with a single saturated blue. The names are the site's shared Tailwind names. The homepage gives them its own values in `index.html`, right after `components/theme.js`.
+Cool grays on white, with a single saturated blue. The names are the Tailwind names set in `components/theme.js`.
 
 ### Primary
-- **Ant Blue** (`ant`, #2563EB): squares the ant has filled outside the letters, the completed part of its slider and the slider's thumb ring, and the focus ring. Nothing else on the page is painted with it.
+- **Ant Blue** (`ant`, #2563EB): squares the ant has filled outside the letters, the completed part of its slider and the slider's thumb ring, and the focus ring. Outside figures, nothing else on the site is painted with it except the ant's square in the favicon. Inside a figure, blue is a data color like any other.
 
 ### Neutral
 - **White** (#FFFFFF): the page, the nav bar, menus, and the ground behind a paper figure.
 - **Ink** (`ink`, #111827): text, the main button, the letters of the name and the ring that marks the ant. The main button goes to black (#000000) on hover.
 - **Slate Text** (`moss`, #4B5563): secondary text such as the introduction, descriptions, captions and the step count.
 - **Edge Gray** (`ghost`, #D1D5DB): borders of the play button, menus and paper figure, link underlines, the rest of the slider track, and letter squares the ant has erased.
-- **Rule Gray** (#E5E7EB): the lines above and below the nav bar and between repositories. It has no Tailwind name; it is written as a literal value in `index.html` and `components/home.js`.
-- **Pale Gray** (`pad` and `mist`, both #F3F4F6): `pad` is the footer band and the current or open nav item; `mist` is the hover state. They share a value here and stay separate names because the shared nav and footer use both.
+- **Rule Gray** (`rule`, #E5E7EB): the lines around the nav bar, between rows, and above each readout.
+- **Pale Gray** (`pad` and `mist`, both #F3F4F6): `pad` is the footer band and the current or open nav item; `mist` is panels, light figures and the hover state. They share a value and stay separate names because they do different jobs.
 
-Selected text has a pale blue ground: #DBEAFE on white, #BFDBFE on the footer.
+Selected text has a pale blue ground: #DBEAFE on white, #BFDBFE on gray.
+
+### Figures
+Canvases and SVGs can't use Tailwind names, so their grays are written out.
+- **Dark:** ground #111827 (`deep`), plot area #182032, grid #2B3548, stronger lines #3F4A5D and #5D687A, dim text #9CA3AF, text #C1C7D0, bright text #E5E7EB.
+- **Light:** ground #F3F4F6, lines from #DDE0E5 to #6B7280, text #4B5563.
+- **Data:** color carries meaning (a series, an axis, a sign) and is chosen per figure. The rocketry sims are drawn in their own natural colors.
 
 ### Named Rules
 **The Blue Belongs to the Ant Rule.** Blue is for the ant, its trail, its slider and focus. Links, buttons and headings are ink.
 
-**The Same Names Rule.** Change the homepage's colors by changing values under the shared Tailwind names in `index.html`. The nav and footer then follow without edits, and `components/theme.js` stays as it is for the other pages. `home.js` keeps a copy of `ink`, `ghost` and `ant` in `ANT_COLORS` for the canvas, so change both together.
+**The One Place Rule.** Change a color in `components/theme.js` and every page follows. Two things keep copies: `ANT_COLORS` in `home.js`, for the ant's canvas, and the figure grays above.
 
 ## Typography
 
@@ -201,31 +225,34 @@ Selected text has a pale blue ground: #DBEAFE on white, #BFDBFE on the footer.
 **Character:** One sturdy grotesque does everything. Hierarchy comes from size, weight and the step from ink to slate text. Headings are tightened slightly (-0.02em) and nothing is set in capitals.
 
 ### Hierarchy
-- **Display** (700, 2.75rem, 1.1): the one-line introduction at the top. Below 640px it is 2.1rem. Word spacing is opened by 0.04em to offset the tight tracking.
-- **Headline** (700, 1.875rem, 1.2): section headings, "More projects", "Labs" and "Background".
+- **Display** (700, 2.75rem, 1.1): the title at the top of every page, and the homepage's one-line introduction. Below 640px it is 2.1rem. Word spacing is opened by 0.04em to offset the tight tracking.
+- **Headline** (700, 1.875rem, 1.2): section headings, and the name of each visualization in a lab (1.5rem below 640px).
 - **Title** (600, 1.125rem): names of projects and labs, and the "Early stage" subheading. The two large labs use 1.25rem.
 - **Lead** (400, 1.125rem, 1.625): the introduction, the sentence under a section heading, and the background paragraph. Measure is 34rem, or 38rem for the background.
 - **Body** (400, 1rem, 1.5): descriptions under pictures and beside repositories, up to 34rem under a picture. Buttons and text links are the same size at weight 600.
+- **Readouts and small print** (13px to 14px): control labels, notes under figures, captions. Notes stop at 35rem so their lines stay under 80 characters.
 - **Caption** (400, 15px, 1.5): the explanation of the ant and the step count, which uses tabular figures so it does not jitter.
 - **Nav and menus** (13px to 15px): the name is 15px at 700, items are 14px at 500, menu entries are 14px at 600 with a 13px description.
 
 Headings use balanced wrapping and paragraphs use pretty wrapping.
 
 ### Named Rules
-**The Normal Width Rule.** On this page the shared `wide` class is reset to 100%. The expanded cut belongs to the other pages.
+**The Normal Width Rule.** Archivo is used at its normal width only, and the pages load no other width.
 
 ## Layout
 
 Content sits in one centered column, 78rem at most including its margins, which leaves 1200px. Margins are 24px, or 16px below 640px. The nav and footer share the column, so every left edge lines up.
 
-- **First screen:** the hero is at least one screen tall less the nav bar, and the bar rests on the bottom edge. From 1024px the introduction (up to 32.5rem) and the ant (up to 35rem) sit side by side, 64px or more apart. Three equal project pictures follow, 48px below.
-- **Below it:** "More projects" and "Background" put the heading in 4 of 12 columns and the content in 8. Labs are two large, then three smaller, so the smaller ones line up with the projects above.
+- **Page header:** 48px under the nav (64px from 640px), the title, then the introduction up to 38rem wide. No band and no rule; white space separates it from what follows.
+- **Heading beside content:** About and Edvantia repeat the homepage's 4 and 8 column split, with ruled rows on the right.
+- **Homepage, first screen:** the hero is at least one screen tall less the nav bar, and the bar rests on the bottom edge. From 1024px the introduction (up to 32.5rem) and the ant (up to 35rem) sit side by side, 64px or more apart. Three equal project pictures follow, 48px below.
+- **Homepage, below it:** "More projects" and "Background" put the heading in 4 of 12 columns and the content in 8. Labs are two large, then three smaller, so the smaller ones line up with the projects above.
 - **Rhythm:** 32px between columns. Rows of pictures are 40px to 48px apart. Sections are 128px apart, or 96px below 640px; the first one after the nav is 96px, or 80px. A title sits 16px under its picture and its description 4px under that.
 - **Breakpoints:** 640px (margins, headline size, repository columns), 768px (pictures side by side, instead of stacked), 1024px (hero and section columns, dropdown menus instead of the sheet).
 - **Short laptops:** from 1024px wide and up to 800px tall, the hero's top padding and the gap above the projects drop to 28px and the ant narrows to 26.25rem (squares of exactly 3px) and lines up with the right edge of the column, so the project names still clear the bar.
 
 ### Named Rules
-**The Bottom Edge Rule.** The bar starts on the bottom edge of the first screen at every size, even when the hero is taller than the screen, and docks at the top once the hero has gone by. Anything added to the hero has to keep the three project names above the bar on a 1280 by 720 screen.
+**The Bottom Edge Rule.** On the homepage, the bar starts on the bottom edge of the first screen at every size, even when the hero is taller than the screen, and docks at the top once the hero has gone by. Anything added to the hero has to keep the three project names above the bar on a 1280 by 720 screen.
 
 ## Elevation & Depth
 
@@ -246,7 +273,7 @@ Dark, solid and quiet; there is one style.
 - **Focus:** 2px blue outline, 3px away. This is the same for every focusable element.
 - **Play button:** a 40px white square with a 1px Edge Gray border and an ink icon, Pale Gray on hover. It is the page's only icon button outside the nav.
 
-There are no disabled or custom pressed states.
+- **In a lab:** the same dark button, smaller (14px, 8px by 16px), beside white ones with a 1px Edge Gray outline. Disabled buttons are at 40% opacity.
 
 ### Text links
 Ink at weight 600 with a 2px Edge Gray underline, 4px below the text. The underline turns ink on hover. Links to other sites open in a new tab.
@@ -257,6 +284,13 @@ A real frame with its title and one or two sentences below, all one link.
 - **Paper figure:** the same frame, but the figure is shown whole on white with 8px of padding and a 1px Edge Gray border.
 - **Hover:** the title gets a 2px underline. The picture does not move or change.
 - Every picture has alt text that says what the frame shows. Pictures below the first screen load lazily.
+
+### Lab controls
+- **Slider:** a 4px track, ink up to a 16px white thumb with a 2px ink ring, and Edge Gray after it. The ant's slider is the same in blue.
+- **Button group:** plain text options, Pale Gray on hover, ink with white text when chosen.
+- **Readout:** a 13px label over an 18px number, with a Rule Gray line above.
+- **Panel:** Pale Gray, 8px corners, no border.
+- **Dark figure:** #111827 with 10px corners; light figures use Pale Gray.
 
 ### Repository list
 For work with no picture: rows between 1px Rule Gray lines with 16px of padding. The name is a text link in a 15rem column and the description sits beside it, or below it under 640px. Unfinished repositories go under their own "Early stage" heading.
@@ -271,7 +305,7 @@ For work with no picture: rows between 1px Rule Gray lines with 16px of padding.
 A Pale Gray band with ink text at 14px: the name and one sentence, then Labs, Projects and More. Links are underlined on hover only.
 
 ### The ant (signature component)
-William's name in ink squares with the ant marked by a small white circle in an ink ring.
+On the homepage, William's name in ink squares with the ant marked by a small white circle in an ink ring.
 - **Color carries state:** ink is a letter square, Edge Gray is a letter square the ant erased, and blue is a square it filled outside the letters.
 - **Behavior:** it waits 1.2 seconds so the name can be read, walks 6,000 steps, slowly at first and then faster, walks back exactly, and stops with the name whole.
 - **Controls:** play or pause, a slider with a 4px track and a 16px thumb, and a step count. Clicking any square starts the ant there. Dragging the slider pauses it.
@@ -281,7 +315,7 @@ William's name in ink squares with the ant marked by a small white circle in an 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** check which page you are on first. This file is for the homepage, and `CLAUDE.md` covers every other page.
+- **Do** build new pages from `components/ui.js`, so they pick up changes with the rest.
 - **Do** use real frames from the labs and projects, in a 1.83:1 frame with 10px corners.
 - **Do** show a figure from a paper whole, on white with a 1px #D1D5DB border.
 - **Do** keep blue (#2563EB) to the ant, its slider and focus rings.
@@ -290,11 +324,10 @@ William's name in ink squares with the ant marked by a small white circle in an 
 - **Do** keep the ant exactly reversible, and keep it from starting by itself under reduced motion.
 
 ### Don't:
-- **Don't** apply these colors, corners or type widths to About, a lab or a project page.
-- **Don't** edit `components/theme.js` or the shared nav and footer to restyle the homepage. Override the values in `index.html`.
+- **Don't** give a single page its own colors, corners or type.
 - **Don't** put pictures of work in cards or add shadows to anything.
 - **Don't** use decorative gradients. The slider's two-color track is a hard-edged progress fill.
 - **Don't** add tag chips, all-caps or mono labels, labels above headings, section numbers, middots between facts or decorative arrows.
-- **Don't** add entrance animations or anything else that moves by itself. The ant is the only one.
+- **Don't** add entrance animations, or anything that moves by itself outside a simulation.
 - **Don't** draw icons or illustrations in place of a picture of the work.
 - **Don't** publish an email address, a phone number or grades. Contact goes through LinkedIn and GitHub.

@@ -129,7 +129,7 @@ function ScoreRows({ title, rows, bar }) {
           <td className="w-px whitespace-nowrap py-[3px] pr-4 text-right tabular-nums text-moss">{age(hours)}</td>
           <td className="py-[3px] sm:w-[30%]">
             <span className="flex items-center gap-2">
-              <span className={`h-2.5 rounded-r ${bar}`} style={{ width: `${(score / 52.5) * 75}%` }} />
+              <span className={`h-2.5 rounded-r-[2px] ${bar}`} style={{ width: `${(score / 52.5) * 75}%` }} />
               <span className="tabular-nums">{score.toFixed(1)}</span>
             </span>
           </td>
@@ -155,7 +155,7 @@ function Scores() {
         <ScoreRows title="Downloaded" rows={RESULTS.slice(0, DOWNLOADED)} bar="bg-ink" />
         <ScoreRows title="Skipped" rows={RESULTS.slice(DOWNLOADED)} bar="bg-ghost" />
       </table>
-      <figcaption className={LAB_UI.caption + ' mt-4 max-w-[44rem]'}>
+      <figcaption className={LAB_UI.caption + ' mt-4'}>
         None of these came from a wire service, so the order is mostly down to how recent they were. A Reuters or
         Bloomberg story from the same day would have scored over 100.
       </figcaption>
@@ -165,17 +165,16 @@ function Scores() {
 
 function Notes({ title, items }) {
   return (
-    <section className="pt-24 sm:pt-32">
-      <SectionTitle>{title}</SectionTitle>
-      <div className="mt-10 grid gap-y-9 sm:mt-12">
+    <SideSection title={title}>
+      <div className="border-t border-rule">
         {items.map(item => (
-          <div key={item.title} className="grid gap-x-8 gap-y-2 md:grid-cols-12">
-            <h3 className="wide text-balance text-lg font-semibold leading-snug md:col-span-5">{item.title}</h3>
-            <p className="max-w-[40rem] text-pretty leading-relaxed text-moss md:col-span-7">{item.text}</p>
+          <div key={item.title} className="border-b border-rule py-6">
+            <h3 className="text-balance text-lg font-semibold leading-snug">{item.title}</h3>
+            <p className="mt-2 max-w-[34rem] text-pretty leading-normal text-moss">{item.text}</p>
           </div>
         ))}
       </div>
-    </section>
+    </SideSection>
   );
 }
 
@@ -206,17 +205,17 @@ function EdvantiaPage() {
           </>
         }
       >
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href={EDVANTIA_URL} {...OUTSIDE} className={LAB_UI.btn}>Open Edvantia</a>
-          <p className="text-sm">You can run a report without an account. The code is in a private repository.</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={EDVANTIA_URL} {...OUTSIDE} className={BUTTON}>Open Edvantia</a>
+          <p className="text-[15px] text-moss">You can run a report without an account. The code is in a private repository.</p>
         </div>
       </PageHeader>
 
-      <main className="mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16">
+      <main className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pb-32">
         <figure>
-          <img src="/images/edvantia/report.webp" width="1800" height="1108" className="h-auto w-full rounded"
+          <img src="/images/edvantia/report.webp" width="1800" height="1108" className="h-auto w-full rounded-picture"
             alt="A report on Apple: a paragraph with five numbered citations, then five key points, each marked as a fact and followed by its source, then links to the five articles." />
-          <figcaption className={LAB_UI.caption + ' mt-3 max-w-[44rem]'}>
+          <figcaption className={LAB_UI.caption + ' mt-3'}>
             Part of a report on Apple from 31 December 2026. The first words appeared 12 seconds after it was requested,
             and it was finished after 15.
           </figcaption>
@@ -224,8 +223,8 @@ function EdvantiaPage() {
 
         <section className="pt-24 sm:pt-32">
           <SectionTitle>How a report is made</SectionTitle>
-          <div className="mt-10 grid gap-x-12 gap-y-12 sm:mt-12 lg:grid-cols-12">
-            <div className="max-w-[40rem] space-y-4 text-pretty leading-relaxed text-moss lg:col-span-5">
+          <div className="mt-8 grid gap-x-12 gap-y-12 lg:grid-cols-12">
+            <div className="max-w-[34rem] space-y-4 text-pretty leading-relaxed text-moss lg:col-span-5">
               <p>
                 Django puts one job per asset on a queue. Each job looks through 20 Google News results, scores them, and
                 downloads the best five.

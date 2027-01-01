@@ -118,7 +118,7 @@ function HamiltonianZoo() {
         return React.createElement('line', {
           key: 'bond-' + i,
           x1: s1.x, y1: s1.y, x2: s2.x, y2: s2.y,
-          stroke: isHL ? ham.color : '#3E6F5A',
+          stroke: isHL ? ham.color : '#5D687A',
           strokeWidth: isHL ? 2.5 : 1.5
         });
       }),
@@ -130,8 +130,8 @@ function HamiltonianZoo() {
           key: 'site-' + s.idx,
           cx: s.x, cy: s.y,
           r: s.isImpurity ? 10 : 7,
-          fill: isHL ? ham.color : (isNB ? ham.color + '88' : '#2A5A47'),
-          stroke: isHL || isNB ? ham.color : '#86AB96',
+          fill: isHL ? ham.color : (isNB ? ham.color + '88' : '#3F4A5D'),
+          stroke: isHL || isNB ? ham.color : '#9CA3AF',
           strokeWidth: isHL ? 2.5 : 1.5,
           style: { cursor: 'pointer' },
           onMouseEnter: function() { setHighlightedSite(s.idx); },
@@ -156,7 +156,7 @@ function HamiltonianZoo() {
               var isExpanded = selectedHam === ham.name;
               return React.createElement('div', {
                 key: ham.name,
-                className: 'flex cursor-pointer flex-col rounded bg-deep p-4 transition-all ' +
+                className: 'flex cursor-pointer flex-col rounded-picture bg-deep p-4 transition-all ' +
                   (isExpanded ? 'ring-2' : 'hover:ring-1'),
                 style: { borderColor: ham.color, '--tw-ring-color': ham.color },
                 onClick: function() { setSelectedHam(isExpanded ? null : ham.name); setHighlightedSite(-1); }

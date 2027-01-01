@@ -122,9 +122,9 @@
           onClick={() => setOpenId(open ? null : id)}
           className={`inline-flex items-center gap-1 rounded py-1.5 pl-3 pr-2.5 text-sm font-medium ${open || active ? LINK_ACTIVE : LINK}`}>
           {label}
-          <Chevron className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${open !== up ? 'rotate-180' : ''}`} />
+          <Chevron className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 motion-reduce:transition-none ${open !== up ? 'rotate-180' : ''}`} />
         </button>
-        <div className={`absolute left-0 ${side} transition-[opacity,transform,visibility] duration-150 ${open ? 'visible translate-y-0 opacity-100' : `invisible opacity-0 ${shut}`}`}>
+        <div className={`absolute left-0 ${side} transition-[opacity,transform,visibility] duration-150 motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : `invisible opacity-0 ${shut}`}`}>
           <div className="w-[540px] rounded border border-ghost bg-white p-2">
             <MenuList items={items} />
             <a href={more.href} className={`mt-2 block rounded px-3 py-2 text-sm font-semibold ${LINK}`}>{more.label}</a>
@@ -199,11 +199,11 @@
     }, []);
 
     return (
-      <div className="relative border-b border-pad bg-white">
+      <div className="relative border-b border-rule bg-white">
         <div ref={rowRef} className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           {/* Nav items sit right next to the name: About always, the dropdowns from lg up. */}
           <div className="flex min-w-0 items-center">
-            <a href="/" className="wide mr-3 shrink-0 text-[15px] font-bold sm:mr-6">William Seward</a>
+            <a href="/" className="mr-3 shrink-0 text-[15px] font-bold sm:mr-6">William Seward</a>
             <div ref={desktopRef} className="flex items-center gap-1">
               <a href={ABOUT_HREF} aria-current={aboutActive ? 'page' : undefined}
                 className={`rounded px-3 py-1.5 text-sm font-medium ${aboutActive ? LINK_ACTIVE : LINK}`}>
@@ -234,15 +234,15 @@
             while the bar sits low (capped to the room up there). */}
         {sheetOpen && (
           <div style={up ? { maxHeight: room } : undefined}
-            className={`overflow-y-auto border-pad bg-white lg:hidden ${up
+            className={`overflow-y-auto border-rule bg-white lg:hidden ${up
               ? 'absolute inset-x-0 bottom-full overscroll-contain border-y'
               : 'max-h-[calc(100dvh-3.5rem)] border-t'}`}>
             <div className="mx-auto max-w-6xl px-2.5 pb-5 pt-3 sm:px-4">
-              <p className="wide px-3 pb-1 pt-2 font-bold">Labs</p>
+              <p className="px-3 pb-1 pt-2 font-bold">Labs</p>
               <MenuList items={LABS} />
-              <p className="wide px-3 pb-1 pt-6 font-bold">Projects</p>
+              <p className="px-3 pb-1 pt-6 font-bold">Projects</p>
               <MenuList items={PROJECTS} />
-              <p className="wide px-3 pb-1 pt-6 font-bold">Elsewhere</p>
+              <p className="px-3 pb-1 pt-6 font-bold">Elsewhere</p>
               <div className="flex flex-wrap gap-0.5">
                 {[[GITHUB_URL, 'GitHub'], [LINKEDIN_URL, 'LinkedIn']].map(([href, label]) => (
                   <a key={href} href={href} target="_blank" rel="noopener noreferrer"

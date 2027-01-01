@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Anti-Aircraft Turret — William Seward</title>
   <meta name="description" content="Fly a plane against a turret that has to lead its shots, with a learned trajectory predictor and a CNN that tracks the plane from pixels." />
-  <meta name="theme-color" content="#D3E4CB" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&display=swap" />
   <link rel="stylesheet" href="/components/base.css" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,49 +21,49 @@
 </head>
 <body class="bg-white font-sans text-ink">
   <nav id="navbar"></nav>
-  <div id="header" class="min-h-[20rem] bg-pad"></div>
+  <div id="header" class="min-h-[16rem]"></div>
 
   <!-- Plain HTML, not React: the game scripts look these elements up by id. The
        classes are LAB_UI's btn, btnSecondary and label from components/ui.js. -->
-  <main class="mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16">
+  <main class="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pb-32">
     <!-- As wide as the page, but never taller than the space under the nav bar. -->
-    <canvas id="game" class="block aspect-[960/600] w-full max-w-[calc((100svh-6rem)*1.6)] touch-none rounded bg-deep"></canvas>
+    <canvas id="game" class="block aspect-[960/600] w-full max-w-[calc((100svh-6rem)*1.6)] touch-none rounded-picture bg-deep"></canvas>
 
     <div class="mt-5 flex flex-wrap gap-2">
       <button id="toggle-mode" class="rounded bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-black">Turret: AI</button>
-      <button id="toggle-source" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Predictor: Const-vel</button>
-      <button id="toggle-perception" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Perception: Oracle</button>
-      <button id="toggle-overlay" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Overlays: On</button>
-      <button id="toggle-record" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Record</button>
-      <button id="download-data" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Download</button>
-      <button id="reset-stats" class="rounded bg-pad px-4 py-2 text-sm font-semibold hover:bg-ghost">Reset stats</button>
+      <button id="toggle-source" class="rounded bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ghost hover:bg-mist">Predictor: Const-vel</button>
+      <button id="toggle-perception" class="rounded bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ghost hover:bg-mist">Perception: Oracle</button>
+      <button id="toggle-overlay" class="rounded bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ghost hover:bg-mist">Overlays: On</button>
+      <button id="toggle-record" class="rounded bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ghost hover:bg-mist">Record</button>
+      <button id="download-data" class="rounded bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ghost hover:bg-mist">Download</button>
+      <button id="reset-stats" class="rounded bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ghost hover:bg-mist">Reset stats</button>
     </div>
 
     <p id="stats" class="mt-4 whitespace-pre-wrap text-sm tabular-nums"></p>
 
     <dl class="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       <div>
-        <dt class="wide font-semibold">Fly</dt>
+        <dt class="font-semibold">Fly</dt>
         <dd class="mt-1.5 text-pretty leading-relaxed text-moss">Arrow keys or WASD: left and right turn, up and down throttle.</dd>
       </div>
       <div>
-        <dt class="wide font-semibold">Manual turret</dt>
+        <dt class="font-semibold">Manual turret</dt>
         <dd class="mt-1.5 text-pretty leading-relaxed text-moss">Aim with the mouse, hold to fire.</dd>
       </div>
       <div>
-        <dt class="wide font-semibold">AI turret</dt>
+        <dt class="font-semibold">AI turret</dt>
         <dd class="mt-1.5 text-pretty leading-relaxed text-moss">A pink ✕ marks the predicted intercept point. The dashed pink curve is the learned predicted path.</dd>
       </div>
       <div>
-        <dt class="wide font-semibold">Predictor</dt>
+        <dt class="font-semibold">Predictor</dt>
         <dd class="mt-1.5 text-pretty leading-relaxed text-moss"><em>Const-vel</em> is the analytic baseline. <em>Learned</em> uses the ONNX model from <code class="font-sans">training/</code>, and falls back to const-vel until you train and export one.</dd>
       </div>
       <div>
-        <dt class="wide font-semibold">Perception</dt>
+        <dt class="font-semibold">Perception</dt>
         <dd class="mt-1.5 text-pretty leading-relaxed text-moss"><em>Oracle</em> reads the plane’s true position. <em>Vision</em> instead regresses it from pixels with a CNN (the green ring is its estimate), and the stats show the live tracking error against the oracle.</dd>
       </div>
       <div>
-        <dt class="wide font-semibold">Record, then Download</dt>
+        <dt class="font-semibold">Record, then Download</dt>
         <dd class="mt-1.5 text-pretty leading-relaxed text-moss">Capture your flight as a JSON session to train the predictor on real maneuvering.</dd>
       </div>
     </dl>

@@ -30,21 +30,21 @@ function QubitVisualization() {
     const cx = width / 2;
     const cy = height / 2;
     return (
-      <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full rounded bg-mist">
+      <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full rounded-picture bg-mist">
         {/* Grid */}
         {[-2, -1, 0, 1, 2].map(i => (
           <React.Fragment key={i}>
-            <line x1={cx + i * scale/2} y1={0} x2={cx + i * scale/2} y2={height} stroke="#D3E4CB" strokeWidth="1"/>
-            <line x1={0} y1={cy + i * scale/2} x2={width} y2={cy + i * scale/2} stroke="#D3E4CB" strokeWidth="1"/>
+            <line x1={cx + i * scale/2} y1={0} x2={cx + i * scale/2} y2={height} stroke="#DDE0E5" strokeWidth="1"/>
+            <line x1={0} y1={cy + i * scale/2} x2={width} y2={cy + i * scale/2} stroke="#DDE0E5" strokeWidth="1"/>
           </React.Fragment>
         ))}
 
         {/* Axes */}
-        <line x1={0} y1={cy} x2={width} y2={cy} stroke="#7F9F85" strokeWidth="2"/>
-        <line x1={cx} y1={0} x2={cx} y2={height} stroke="#7F9F85" strokeWidth="2"/>
+        <line x1={0} y1={cy} x2={width} y2={cy} stroke="#9CA3AF" strokeWidth="2"/>
+        <line x1={cx} y1={0} x2={cx} y2={height} stroke="#9CA3AF" strokeWidth="2"/>
 
         {/* Unit circle */}
-        <circle cx={cx} cy={cy} r={scale} fill="none" stroke="#7F9F85" strokeWidth="1" strokeDasharray="4,4"/>
+        <circle cx={cx} cy={cy} r={scale} fill="none" stroke="#6B7280" strokeWidth="1" strokeDasharray="4,4"/>
 
         {/* Magnitude circle */}
         <circle cx={cx} cy={cy} r={magnitude * scale} fill="none" stroke={color} strokeWidth="1" opacity="0.4"/>
@@ -54,14 +54,14 @@ function QubitVisualization() {
         <circle cx={cx + real * scale} cy={cy - imag * scale} r="6" fill={color}/>
 
         {/* Labels */}
-        <text x={width - 25} y={cy - 10} fill="#48655A" fontSize="12">Re</text>
-        <text x={cx + 10} y={20} fill="#48655A" fontSize="12">Im</text>
-        <text x={cx + scale - 5} y={cy + 15} fill="#7F9F85" fontSize="10">1</text>
+        <text x={width - 25} y={cy - 10} fill="#4B5563" fontSize="12">Re</text>
+        <text x={cx + 10} y={20} fill="#4B5563" fontSize="12">Im</text>
+        <text x={cx + scale - 5} y={cy + 15} fill="#6B7280" fontSize="10">1</text>
 
         {/* Component label */}
         <text x={15} y={25} fill={color} fontSize="16" fontWeight="bold">{label}</text>
         <text x={15} y={45} fill={color} fontSize="11">{formatComplex(real, imag)}</text>
-        <text x={15} y={62} fill="#48655A" fontSize="10">|{label}| = {format(magnitude)}</text>
+        <text x={15} y={62} fill="#4B5563" fontSize="10">|{label}| = {format(magnitude)}</text>
       </svg>
     );
   };
@@ -111,7 +111,7 @@ function QubitVisualization() {
               <label className={LAB_UI.field}>
                 <span className={LAB_UI.fieldLabel}>
                   <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-pink-600" />arg(β)</span>
-                  <span className="tabular-nums text-pink-600">{format(betaPhase)} rad</span>
+                  <span className="tabular-nums text-pink-700">{format(betaPhase)} rad</span>
                 </span>
                 <input
                   type="range" min="0" max={2 * Math.PI} step="0.01" value={betaPhase}
@@ -132,7 +132,7 @@ function QubitVisualization() {
                 <span className="text-ink">)|0⟩</span>
                 <br/>
                 <span className="text-ink ml-8">+ (</span>
-                <span className="text-pink-600">{formatComplex(betaReal, betaImag)}</span>
+                <span className="text-pink-700">{formatComplex(betaReal, betaImag)}</span>
                 <span className="text-ink">)|1⟩</span>
               </div>
 
@@ -143,11 +143,11 @@ function QubitVisualization() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-moss">|β|² =</span>
-                  <span className="text-pink-600 tabular-nums">{format(betaMag * betaMag)}</span>
+                  <span className="text-pink-700 tabular-nums">{format(betaMag * betaMag)}</span>
                 </div>
-                <div className="flex justify-between border-t border-pad pt-1.5">
+                <div className="flex justify-between border-t border-ghost pt-1.5">
                   <span className="text-moss">|α|² + |β|² =</span>
-                  <span className="text-green-600 tabular-nums">1.000 ✓</span>
+                  <span className="text-green-700 tabular-nums">1.000 ✓</span>
                 </div>
               </div>
             </div>
@@ -161,9 +161,9 @@ function QubitVisualization() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-moss">arg(β) =</span>
-                  <span className="text-pink-600 tabular-nums">{format(betaPhase)} rad</span>
+                  <span className="text-pink-700 tabular-nums">{format(betaPhase)} rad</span>
                 </div>
-                <div className="flex justify-between border-t border-pad pt-1.5">
+                <div className="flex justify-between border-t border-ghost pt-1.5">
                   <span className="text-moss">Relative phase =</span>
                   <span className="text-purple-600 tabular-nums">{format(betaPhase - alphaPhase)} rad</span>
                 </div>

@@ -13,34 +13,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&display=swap" />
   <link rel="stylesheet" href="/components/base.css" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/components/theme.js"></script>
-  <!-- The home page has its own look: white, gray and one blue. These replace the
-       site's greens under the same names, so the shared nav and footer follow. -->
-  <script>
-    Object.assign(tailwind.config.theme.extend, {
-      colors: {
-        pad: '#F3F4F6',     // footer, open and hovered menu items
-        mist: '#F3F4F6',    // hover states
-        ghost: '#D1D5DB',   // borders, link underlines, letters the ant erased
-        ink: '#111827',     // text and the main button
-        moss: '#4B5563',    // secondary text
-        ant: '#2563EB',     // Langton's ant and what it has drawn, and focus rings
-      },
-      maxWidth: { '6xl': '78rem' },
-      borderRadius: { DEFAULT: '8px' },
-    });
-  </script>
   <style>
-    ::selection { background: #DBEAFE; }
-    .bg-pad ::selection { background: #BFDBFE; }
-    :focus-visible { outline-color: #2563EB; }
-    .wide { font-stretch: 100%; }
-
-    /* The bar has a line above it as well here, so it's 2px of border, not 1. */
+    /* At least one screen tall less the nav bar (56px and a line above and below
+       it), so on load the bar rests on the bottom edge of the screen (svh
+       ignores mobile toolbars). */
     .hero-screen {
       min-height: calc(100vh - 3.5rem - 2px);
       min-height: calc(100svh - 3.5rem - 2px);
@@ -56,25 +37,10 @@
        keeps it on the bottom edge of the first screen even when the hero is
        taller than that; it rides up and docks once the hero has gone by. */
     #navbar { bottom: 0; }
-    #navbar > div { border-top: 1px solid #E5E7EB; border-bottom-color: #E5E7EB; }
+    #navbar > div { border-top: 1px solid #E5E7EB; }
 
-    /* The ant's step slider. --done is how far along it is, set in home.js. */
-    .ant-range {
-      -webkit-appearance: none; appearance: none;
-      width: 100%; height: 24px; margin: 0; background: none; cursor: pointer;
-      --track: linear-gradient(to right, #2563EB var(--done, 0%), #D1D5DB var(--done, 0%));
-    }
-    .ant-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
-    .ant-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
-    .ant-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 16px; height: 16px; margin-top: -6px;
-      border: 2px solid #2563EB; border-radius: 50%; background: #fff;
-    }
-    .ant-range::-moz-range-thumb {
-      box-sizing: border-box; width: 16px; height: 16px;
-      border: 2px solid #2563EB; border-radius: 50%; background: #fff;
-    }
+    /* The ant's slider is the ant's color. */
+    input.ant-range { --fill: #2563EB; }
   </style>
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>

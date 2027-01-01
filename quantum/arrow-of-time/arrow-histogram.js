@@ -118,15 +118,15 @@ function ArrowHistogram() {
                 width: W, height: H, viewBox: '0 0 ' + W + ' ' + H,
                 className: 'mx-auto block h-auto w-full'
               },
-                React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
+                React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#182032', rx: 4 }),
 
                 // Zero line
                 React.createElement('line', {
                   x1: toX(0), y1: pad.top, x2: toX(0), y2: pad.top + plotH,
-                  stroke: '#3E6F5A', strokeWidth: 1.5, strokeDasharray: '4,3'
+                  stroke: '#5D687A', strokeWidth: 1.5, strokeDasharray: '4,3'
                 }),
-                React.createElement('text', { x: toX(0) - 6, y: pad.top - 7, fill: '#A9C7B2', fontSize: '11', textAnchor: 'end' }, 'backward'),
-                React.createElement('text', { x: toX(0) + 6, y: pad.top - 7, fill: '#A9C7B2', fontSize: '11' }, 'forward'),
+                React.createElement('text', { x: toX(0) - 6, y: pad.top - 7, fill: '#C1C7D0', fontSize: '11', textAnchor: 'end' }, 'backward'),
+                React.createElement('text', { x: toX(0) + 6, y: pad.top - 7, fill: '#C1C7D0', fontSize: '11' }, 'forward'),
 
                 // Mean line
                 mean !== 0 ? React.createElement('line', {
@@ -135,7 +135,7 @@ function ArrowHistogram() {
                 }) : null,
                 React.createElement('text', {
                   x: toX(mean), y: 14,
-                  fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle'
+                  fill: '#E5E7EB', fontSize: '11', textAnchor: 'middle'
                 }, 'mean ' + mean.toFixed(2)),
 
                 // Histogram bars
@@ -155,21 +155,21 @@ function ArrowHistogram() {
                 // Gaussian overlay
                 sampleCount > 0 ? React.createElement('path', {
                   d: gaussPath.join(' '), fill: 'none',
-                  stroke: '#EEF5EA', strokeWidth: 2, opacity: 0.9
+                  stroke: '#F9FAFB', strokeWidth: 2, opacity: 0.9
                 }) : null,
 
                 // X-axis ticks
                 [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map(function(v) {
                   return React.createElement('g', { key: 'xt-' + v },
-                    React.createElement('line', { x1: toX(v), y1: pad.top + plotH, x2: toX(v), y2: pad.top + plotH + 4, stroke: '#86AB96' }),
-                    React.createElement('text', { x: toX(v), y: H - pad.bottom + 14, fill: '#A9C7B2', fontSize: '10', textAnchor: 'middle' }, v)
+                    React.createElement('line', { x1: toX(v), y1: pad.top + plotH, x2: toX(v), y2: pad.top + plotH + 4, stroke: '#9CA3AF' }),
+                    React.createElement('text', { x: toX(v), y: H - pad.bottom + 14, fill: '#C1C7D0', fontSize: '10', textAnchor: 'middle' }, v)
                   );
                 }),
 
                 // X-axis label
                 React.createElement('text', {
                   x: pad.left + plotW / 2, y: H - 5,
-                  fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle'
+                  fill: '#E5E7EB', fontSize: '11', textAnchor: 'middle'
                 }, 'ln \u211e\u2093   (arrow of time quantifier)')
               )
             ),
@@ -244,7 +244,7 @@ function ArrowHistogram() {
           ),
 
           // Key insight callout
-          React.createElement('div', { className: LAB_UI.inset + ' mt-4 text-sm leading-relaxed text-moss' },
+          React.createElement('div', { className: LAB_UI.note + ' mt-4' },
             React.createElement('span', { className: 'font-semibold text-ink' }, 'Key result: '),
             '\u27e8ln \u211e\u2093\u27e9 \u2248 (T/2\u03c4)(3 + \u03a7). ',
             'At \u03a7 = \u22123 the arrow vanishes — forward and backward trajectories are indistinguishable. ',

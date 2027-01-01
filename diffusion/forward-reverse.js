@@ -195,13 +195,13 @@ function ForwardReverse() {
             React.createElement('div', { className: 'w-full max-w-[606px]' },
               React.createElement('div', { className: LAB_UI.dark },
                 React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'block h-auto w-full' },
-                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#06231A' }),
+                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#111827' }),
 
                   // Grid lines
                   [0.25, 0.5, 0.75].map(function(v) {
                     return React.createElement('g', { key: 'grid-' + v },
-                      React.createElement('line', { x1: toCanvasX(v), y1: pad, x2: toCanvasX(v), y2: H - pad, stroke: '#174434', strokeWidth: 0.5 }),
-                      React.createElement('line', { x1: pad, y1: toCanvasY(v), x2: W - pad, y2: toCanvasY(v), stroke: '#174434', strokeWidth: 0.5 })
+                      React.createElement('line', { x1: toCanvasX(v), y1: pad, x2: toCanvasX(v), y2: H - pad, stroke: '#2B3548', strokeWidth: 0.5 }),
+                      React.createElement('line', { x1: pad, y1: toCanvasY(v), x2: W - pad, y2: toCanvasY(v), stroke: '#2B3548', strokeWidth: 0.5 })
                     );
                   }),
 
@@ -220,13 +220,13 @@ function ForwardReverse() {
                   }),
 
                   // Step label
-                  React.createElement('text', { x: W / 2, y: H - 5, fill: '#86AB96', fontSize: '11', textAnchor: 'middle' },
+                  React.createElement('text', { x: W / 2, y: H - 5, fill: '#9CA3AF', fontSize: '11', textAnchor: 'middle' },
                     direction === 'forward' ? 'x₀ → xₜ (adding noise)' : 'xₜ → x₀ (denoising)'
                   ),
 
                   // Arrow showing direction
                   React.createElement('text', {
-                    x: W / 2, y: 16, fill: '#A9C7B2', fontSize: '12', fontWeight: '500', textAnchor: 'middle'
+                    x: W / 2, y: 16, fill: '#C1C7D0', fontSize: '12', fontWeight: '500', textAnchor: 'middle'
                   }, 't = ' + step + (step === 0 ? ' (clean data)' : step === TOTAL_STEPS ? ' (pure noise)' : ''))
                 )
               ),
@@ -317,7 +317,7 @@ function ForwardReverse() {
                     'Signal Preserved ', React.createElement('span', { className: 'whitespace-nowrap' }, '(ᾱₜ)')
                   ),
                   React.createElement('p', { className: LAB_UI.statValue }, (alphaBar * 100).toFixed(1) + '%'),
-                  React.createElement('div', { className: 'mt-2 h-1.5 overflow-hidden rounded-full bg-pad' },
+                  React.createElement('div', { className: 'mt-2 h-1.5 overflow-hidden rounded-full bg-rule' },
                     React.createElement('div', {
                       className: 'h-full rounded-full transition-all',
                       style: { width: (alphaBar * 100) + '%', backgroundColor: pointColor }

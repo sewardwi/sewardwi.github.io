@@ -183,15 +183,15 @@ function NoiseSchedule() {
               onMouseLeave: function() { setHoverStep(-1); }
             },
 
-              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#0A2E22', rx: 4 }),
+              React.createElement('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#182032', rx: 4 }),
 
               // Grid lines
               [0, 0.25, 0.5, 0.75, 1].map(function(f) {
                 var v = yMin + f * (yMax - yMin);
                 var y = toY(v);
                 return React.createElement('g', { key: 'gy-' + f },
-                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#174434', strokeWidth: 0.5 }),
-                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#A9C7B2', fontSize: '9', textAnchor: 'end' },
+                  React.createElement('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#2B3548', strokeWidth: 0.5 }),
+                  React.createElement('text', { x: pad.left - 5, y: y + 3, fill: '#C1C7D0', fontSize: '9', textAnchor: 'end' },
                     chartMode === 'beta' ? v.toFixed(3) : chartMode === 'snr' ? v.toFixed(0) : v.toFixed(2)
                   )
                 );
@@ -203,14 +203,14 @@ function NoiseSchedule() {
                 return React.createElement('text', {
                   key: 'xt-' + t,
                   x: toX(t), y: H - pad.bottom + 18,
-                  fill: '#A9C7B2', fontSize: '9', textAnchor: 'middle'
+                  fill: '#C1C7D0', fontSize: '9', textAnchor: 'middle'
                 }, t);
               }),
 
               // Axis labels
-              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle' }, 'Timestep t'),
+              React.createElement('text', { x: pad.left + plotW / 2, y: H - 5, fill: '#E5E7EB', fontSize: '11', textAnchor: 'middle' }, 'Timestep t'),
               React.createElement('text', {
-                x: 12, y: pad.top + plotH / 2, fill: '#D3E4CB', fontSize: '11', textAnchor: 'middle',
+                x: 12, y: pad.top + plotH / 2, fill: '#E5E7EB', fontSize: '11', textAnchor: 'middle',
                 transform: 'rotate(-90, 12, ' + (pad.top + plotH / 2) + ')'
               }, yLabel),
 
@@ -230,7 +230,7 @@ function NoiseSchedule() {
               // Hover line
               hoverStep >= 0 ? React.createElement('line', {
                 x1: toX(hoverStep), y1: pad.top, x2: toX(hoverStep), y2: pad.top + plotH,
-                stroke: '#EEF5EA', strokeWidth: 1, strokeDasharray: '4,2'
+                stroke: '#F9FAFB', strokeWidth: 1, strokeDasharray: '4,2'
               }) : null,
 
               // Hover dots
@@ -270,7 +270,7 @@ function NoiseSchedule() {
               return React.createElement('div', { key: 'card-' + key, className: LAB_UI.inset },
                 React.createElement('div', { className: 'flex items-center gap-2' },
                   React.createElement('span', { className: 'h-2 w-2 rounded-full', style: { backgroundColor: SCHEDULES[key].color } }),
-                  React.createElement('h4', { className: LAB_UI.heading }, SCHEDULES[key].label + ' Schedule')
+                  React.createElement('h3', { className: LAB_UI.heading }, SCHEDULES[key].label + ' Schedule')
                 ),
                 React.createElement('div', { className: 'mt-3 space-y-1.5 text-[13px] text-moss' },
                   React.createElement('div', { className: 'flex items-baseline justify-between gap-3' },
@@ -287,7 +287,7 @@ function NoiseSchedule() {
                       (sched.alphaBars[T - 1] * 100).toFixed(3) + '%'
                     )
                   ),
-                  hoverStep >= 0 ? React.createElement('div', { className: 'flex items-baseline justify-between gap-3 border-t border-pad pt-2' },
+                  hoverStep >= 0 ? React.createElement('div', { className: 'flex items-baseline justify-between gap-3 border-t border-ghost pt-2' },
                     React.createElement('span', null, 'At t=' + hoverStep),
                     React.createElement('span', { className: 'tabular-nums font-medium', style: { color: SCHEDULES[key].color } },
                       chartMode === 'alphaBar' ? (sched.alphaBars[hoverStep] * 100).toFixed(2) + '%' :

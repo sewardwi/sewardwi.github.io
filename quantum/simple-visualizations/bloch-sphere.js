@@ -121,13 +121,13 @@ function BlochSphere() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,540px)_18rem] lg:gap-12">
             {/* Bloch Sphere */}
             <div>
-              <svg viewBox="42 38 236 236" className="block h-auto w-full max-w-[540px] rounded bg-mist">
+              <svg viewBox="42 38 236 236" className="block h-auto w-full max-w-[540px] rounded-picture bg-mist">
                 {/* Back meridians (behind sphere) */}
-                <polyline points={meridianXZ} fill="none" stroke="#B9D0B2" strokeWidth="1" opacity="0.8"/>
-                <polyline points={meridianYZ} fill="none" stroke="#B9D0B2" strokeWidth="1" opacity="0.8"/>
+                <polyline points={meridianXZ} fill="none" stroke="#C4C9D1" strokeWidth="1" opacity="0.8"/>
+                <polyline points={meridianYZ} fill="none" stroke="#C4C9D1" strokeWidth="1" opacity="0.8"/>
 
                 {/* Equator */}
-                <polyline points={equator} fill="none" stroke="#7F9F85" strokeWidth="1.5" strokeDasharray="4,3"/>
+                <polyline points={equator} fill="none" stroke="#6B7280" strokeWidth="1.5" strokeDasharray="4,3"/>
 
                 {/* Axes */}
                 <line x1={xAxis.neg.x} y1={xAxis.neg.y} x2={xAxis.pos.x} y2={xAxis.pos.y} stroke="#dc2626" strokeWidth="1.5" opacity="0.8"/>
@@ -165,12 +165,12 @@ function BlochSphere() {
                 <polyline points={phiArc} fill="none" stroke="#9333ea" strokeWidth="2"/>
 
                 {/* Projection line to XY plane */}
-                <line x1={statePoint.x} y1={statePoint.y} x2={xyProj.x} y2={xyProj.y} stroke="#48655A" strokeWidth="1" strokeDasharray="3,3"/>
-                <circle cx={xyProj.x} cy={xyProj.y} r="3" fill="#48655A"/>
+                <line x1={statePoint.x} y1={statePoint.y} x2={xyProj.x} y2={xyProj.y} stroke="#4B5563" strokeWidth="1" strokeDasharray="3,3"/>
+                <circle cx={xyProj.x} cy={xyProj.y} r="3" fill="#4B5563"/>
 
                 {/* State vector */}
                 <line x1={origin.x} y1={origin.y} x2={statePoint.x} y2={statePoint.y} stroke="#db2777" strokeWidth="3"/>
-                <circle cx={statePoint.x} cy={statePoint.y} r="8" fill="#db2777" stroke="#0B3B2A" strokeWidth="2"/>
+                <circle cx={statePoint.x} cy={statePoint.y} r="8" fill="#db2777" stroke="#111827" strokeWidth="2"/>
 
                 {/* Angle labels */}
                 <text x={origin.x + 15} y={origin.y - 30} fill="#d97706" fontSize="11" fontWeight="bold">θ</text>
@@ -231,12 +231,12 @@ function BlochSphere() {
             <div className={LAB_UI.panel}>
               <h3 className={LAB_UI.heading}>Bloch Parametrization</h3>
               <div className={LAB_UI.code + ' mt-3 space-y-1'}>
-                <div><span className="text-moss">|ψ⟩ = </span><span className="text-blue-600">cos(θ/2)</span><span className="text-ink">|0⟩ + </span><span className="text-pink-600">e<sup>iφ</sup>sin(θ/2)</span><span className="text-ink">|1⟩</span></div>
-                <div className="border-t border-pad pt-2 mt-2">
+                <div><span className="text-moss">|ψ⟩ = </span><span className="text-blue-600">cos(θ/2)</span><span className="text-ink">|0⟩ + </span><span className="text-pink-700">e<sup>iφ</sup>sin(θ/2)</span><span className="text-ink">|1⟩</span></div>
+                <div className="border-t border-ghost pt-2 mt-2">
                   <span className="text-moss">α = </span><span className="text-blue-600">{format(alpha)}</span>
                 </div>
                 <div>
-                  <span className="text-moss">β = </span><span className="text-pink-600">{formatComplex(betaReal, betaImag)}</span>
+                  <span className="text-moss">β = </span><span className="text-pink-700">{formatComplex(betaReal, betaImag)}</span>
                 </div>
               </div>
 
@@ -247,7 +247,7 @@ function BlochSphere() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-moss">|β|² = sin²(θ/2) =</span>
-                  <span className="text-pink-600 tabular-nums">{format(betaMag * betaMag)}</span>
+                  <span className="text-pink-700 tabular-nums">{format(betaMag * betaMag)}</span>
                 </div>
               </div>
             </div>
@@ -257,20 +257,20 @@ function BlochSphere() {
               <h3 className={LAB_UI.heading}>Bloch Vector (x, y, z)</h3>
               <div className="mt-3 tabular-nums text-[13px] space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-red-600">x = sin(θ)cos(φ) =</span>
-                  <span className="text-red-600">{format(x)}</span>
+                  <span className="text-red-700">x = sin(θ)cos(φ) =</span>
+                  <span className="text-red-700">{format(x)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-green-600">y = sin(θ)sin(φ) =</span>
-                  <span className="text-green-600">{format(y)}</span>
+                  <span className="text-green-700">y = sin(θ)sin(φ) =</span>
+                  <span className="text-green-700">{format(y)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-blue-600">z = cos(θ) =</span>
                   <span className="text-blue-600">{format(z)}</span>
                 </div>
-                <div className="flex justify-between border-t border-pad pt-1.5">
+                <div className="flex justify-between border-t border-ghost pt-1.5">
                   <span className="text-moss">|r|² = x² + y² + z² =</span>
-                  <span className="text-green-600">{format(x*x + y*y + z*z)} ✓</span>
+                  <span className="text-green-700">{format(x*x + y*y + z*z)} ✓</span>
                 </div>
               </div>
             </div>

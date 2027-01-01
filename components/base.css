@@ -8,23 +8,32 @@ html {
 }
 html, body { overscroll-behavior: none; }
 
-::selection { background: #D3E4CB; }
+::selection { background: #DBEAFE; }
+/* On gray the selection color would be too faint. */
+.bg-pad ::selection, .bg-mist ::selection { background: #BFDBFE; }
 
-/* Archivo's wide cut, for headings and names of things. */
-.wide { font-stretch: 125%; }
+:focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
 
-/* On the headers the selection color would vanish into the background. */
-.bg-pad ::selection { background: #9DBF98; }
-
-:focus-visible { outline: 2px solid #0B3B2A; outline-offset: 3px; }
-
-/* Home hero: one screen tall less the nav bar (56px + 1px hairline) that sits
-   right below it, so on load the bar rests on the bottom edge of the viewport
-   (svh ignores mobile toolbars). */
-.hero-screen {
-  min-height: calc(100vh - 3.5rem - 1px);
-  min-height: calc(100svh - 3.5rem - 1px);
+/* Every slider: a thin track with a ring to drag. --done is how far along it
+   is, kept up to date by ui.js (and by home.js for the ant's own slider). */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 24px; margin: 0; background: none; cursor: pointer;
+  --fill: #111827;
+  --track: linear-gradient(to right, var(--fill) var(--done, 0%), #D1D5DB var(--done, 0%));
 }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px; margin-top: -6px;
+  border: 2px solid var(--fill); border-radius: 50%; background: #fff;
+}
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box; width: 16px; height: 16px;
+  border: 2px solid var(--fill); border-radius: 50%; background: #fff;
+}
+input[type="range"]:disabled { cursor: default; opacity: 0.4; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

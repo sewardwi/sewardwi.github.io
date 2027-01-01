@@ -203,8 +203,8 @@ function VQEEnergyLandscape() {
       hovertemplate: 'θ₁: %{x:.2f}<br>θ₂: %{y:.2f}<br>E: %{z:.4f} Ha<extra>Step %{pointNumber}</extra>'
     });
 
-    // Light theme to match the site: transparent backgrounds, pad-green
-    // grid, moss ticks. Width follows the container (autosize + responsive).
+    // Light theme to match the site: transparent backgrounds, gray grid
+    // and ticks. Width follows the container (autosize + responsive).
     // The 3D camera has a fixed vertical field of view, so a narrow plot crops
     // the sides of the scene: step the camera back along the same viewing
     // direction as the plot narrows (unchanged at desktop widths), and on phones
@@ -214,15 +214,15 @@ function VQEEnergyLandscape() {
     var zoomOut = Math.min(1.5, Math.max(1, 600 / plotWidth));
     var layout = {
       scene: {
-        xaxis: { title: 'θ₁', range: [0, Math.PI], color: '#48655A', gridcolor: '#D3E4CB' },
-        yaxis: { title: 'θ₂', range: [0, Math.PI], color: '#48655A', gridcolor: '#D3E4CB' },
-        zaxis: { title: 'Energy (Ha)', color: '#48655A', gridcolor: '#D3E4CB' },
+        xaxis: { title: 'θ₁', range: [0, Math.PI], color: '#4B5563', gridcolor: '#D1D5DB' },
+        yaxis: { title: 'θ₂', range: [0, Math.PI], color: '#4B5563', gridcolor: '#D1D5DB' },
+        zaxis: { title: 'Energy (Ha)', color: '#4B5563', gridcolor: '#D1D5DB' },
         bgcolor: 'rgba(0,0,0,0)',
         camera: { eye: { x: 1.5 * zoomOut, y: 1.5 * zoomOut, z: 0.8 * zoomOut } }
       },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
-      font: { family: 'Archivo, ui-sans-serif, system-ui', color: '#48655A', size: 11 },
+      font: { family: 'Archivo, ui-sans-serif, system-ui', color: '#4B5563', size: 11 },
       margin: narrow ? { l: 0, r: 0, t: 0, b: 0 } : { l: 10, r: 10, t: 30, b: 10 },
       showlegend: false,
       autosize: true,
@@ -297,7 +297,7 @@ function VQEEnergyLandscape() {
           React.createElement('div', { className: 'mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_14rem]' },
 
             // 3D Plot
-            React.createElement('div', { className: 'flex min-w-0 items-center rounded bg-mist p-2 sm:p-4' },
+            React.createElement('div', { className: 'flex min-w-0 items-center rounded-picture bg-mist p-2 sm:p-4' },
               React.createElement('div', { ref: plotRef, style: { width: '100%', minWidth: 0 } })
             ),
 
@@ -309,12 +309,12 @@ function VQEEnergyLandscape() {
                 React.createElement('div', { className: 'mx-auto max-w-xs' },
                   React.createElement('div', { className: LAB_UI.labelOnDark }, 'Circuit Ansatz'),
                   React.createElement('svg', { width: circW, height: circH, viewBox: '0 0 ' + circW + ' ' + circH, className: 'mt-2 block h-auto w-full' },
-                    React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#0A2E22', rx: 4 }),
+                    React.createElement('rect', { x: 0, y: 0, width: circW, height: circH, fill: '#182032', rx: 4 }),
                     // Two qubit wires
-                    React.createElement('text', { x: 5, y: 30, fill: '#A9C7B2', fontSize: '9' }, '|0⟩'),
-                    React.createElement('line', { x1: 25, y1: 27, x2: circW - 10, y2: 27, stroke: '#3E6F5A', strokeWidth: 1 }),
-                    React.createElement('text', { x: 5, y: 60, fill: '#A9C7B2', fontSize: '9' }, '|0⟩'),
-                    React.createElement('line', { x1: 25, y1: 57, x2: circW - 10, y2: 57, stroke: '#3E6F5A', strokeWidth: 1 }),
+                    React.createElement('text', { x: 5, y: 30, fill: '#C1C7D0', fontSize: '9' }, '|0⟩'),
+                    React.createElement('line', { x1: 25, y1: 27, x2: circW - 10, y2: 27, stroke: '#5D687A', strokeWidth: 1 }),
+                    React.createElement('text', { x: 5, y: 60, fill: '#C1C7D0', fontSize: '9' }, '|0⟩'),
+                    React.createElement('line', { x1: 25, y1: 57, x2: circW - 10, y2: 57, stroke: '#5D687A', strokeWidth: 1 }),
                     // Ry gates with current values
                     React.createElement('rect', { x: 40, y: 17, width: 40, height: 20, rx: 3, fill: '#1e1b4b', stroke: '#6366f1', strokeWidth: 1 }),
                     React.createElement('text', { x: 60, y: 30, fill: '#c7d2fe', fontSize: '8', textAnchor: 'middle' }, 'Ry(' + currentPoint.t1.toFixed(2) + ')'),

@@ -58,6 +58,7 @@ function TrajectoryViewer() {
   var [showReversed, setShowReversed] = useStateTV(true);
   var [animFrame, setAnimFrame] = useStateTV(0);
   var [playing, setPlaying] = useStateTV(false);
+  var [plotWidth, setPlotWidth] = useStateTV(0); // redraws the plots when their width changes
   var rafRef = useRefTV(null);
   var lastTimeRef = useRefTV(null);
   var fwdCanvasRef = useRefTV(null);
@@ -101,18 +102,21 @@ function TrajectoryViewer() {
   // Draw canvas
   var drawCanvas = useCallbackTV(function(canvas, traj, reversed, frame) {
     if (!canvas || !traj) return;
+    // Drawn at twice its size on the page, to stay sharp.
+    var W = canvas.clientWidth, H = canvas.clientHeight;
+    if (canvas.width !== W * 2 || canvas.height !== H * 2) { canvas.width = W * 2; canvas.height = H * 2; }
     var ctx = canvas.getContext('2d');
-    var W = canvas.width, H = canvas.height;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
     var padL = 10, padR = 10, padT = 10, padB = 10;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0A2E22';
+    ctx.fillStyle = '#182032';
     ctx.fillRect(0, 0, W, H);
 
     // Zero line
-    ctx.strokeStyle = '#2A5A47';
+    ctx.strokeStyle = '#3F4A5D';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
@@ -162,9 +166,15 @@ function TrajectoryViewer() {
   }, []);
 
   useEffectTV(function() {
+    var ro = new ResizeObserver(function() { setPlotWidth(fwdCanvasRef.current.clientWidth); });
+    ro.observe(fwdCanvasRef.current);
+    return function() { ro.disconnect(); };
+  }, []);
+
+  useEffectTV(function() {
     drawCanvas(fwdCanvasRef.current, fwdTraj, false, animFrame);
     if (showReversed) drawCanvas(bwdCanvasRef.current, fwdTraj, true, animFrame);
-  }, [fwdTraj, animFrame, showReversed, drawCanvas]);
+  }, [fwdTraj, animFrame, showReversed, plotWidth, drawCanvas]);
 
   return (
     React.createElement('div', null,
@@ -188,9 +198,8 @@ function TrajectoryViewer() {
                     '\u25b6 Forward trajectory — time runs left to right'
                   ),
                   React.createElement('canvas', {
-                    ref: fwdCanvasRef, width: 680, height: 110,
-                    className: 'block w-full rounded',
-                    style: { maxWidth: '680px' }
+                    ref: fwdCanvasRef,
+                    className: 'block h-[110px] w-full rounded'
                   })
                 ),
                 // Backward
@@ -199,9 +208,8 @@ function TrajectoryViewer() {
                     '\u25c4 Time-reversed trajectory — same record, run backward'
                   ),
                   React.createElement('canvas', {
-                    ref: bwdCanvasRef, width: 680, height: 110,
-                    className: 'block w-full rounded',
-                    style: { maxWidth: '680px' }
+                    ref: bwdCanvasRef,
+                    className: 'block h-[110px] w-full rounded'
                   })
                 ) : null,
 
@@ -250,14 +258,14 @@ function TrajectoryViewer() {
                   React.createElement('span', { className: 'text-moss' }, '\u27e8\u03c3\u1d63\u27e9 time-reversed')
                 ) : null,
                 React.createElement('div', { className: 'flex items-center gap-2' },
-                  React.createElement('div', { className: 'w-4 h-1 bg-moss rounded', style: { borderTop: '1px dashed #48655A' } }),
+                  React.createElement('div', { className: 'w-4 h-1 bg-moss rounded', style: { borderTop: '1px dashed #4B5563' } }),
                   React.createElement('span', { className: 'text-moss' }, '\u27e8\u03c3\u1d63\u27e9 = 0')
                 )
               )
             )
           ),
 
-          React.createElement('div', { className: LAB_UI.inset + ' mt-6 text-sm leading-relaxed text-moss' },
+          React.createElement('div', { className: LAB_UI.note + ' mt-6' },
             React.createElement('span', { className: 'font-semibold text-ink' }, 'Paper result: '),
             'The measurement-replicating Hamiltonian H\u2098\u2091\u2090\u209b exactly reproduces any stochastic trajectory deterministically, given the measurement record r\u209c. ',
             'The time-reversed version uses \u2212H \u2212 H\u2098\u2091\u2090\u209b, effectively "undoing" decoherence and running dynamics backward in time.'

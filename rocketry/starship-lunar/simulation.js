@@ -2049,7 +2049,7 @@ function DeltaVLadder() {
         {BURNS.map((b, i) => (
           <React.Fragment key={b.label}>
             {i === 1 && (
-              <p className="my-2 border-t-2 border-pad pt-2 text-moss">Refuel in LEO: tanks back to full (~1,200 t)</p>
+              <p className="my-2 border-t border-ghost pt-2 text-moss">Refuel in LEO: tanks back to full (~1,200 t)</p>
             )}
             <div className="flex items-center gap-3">
               <div className="w-[108px] shrink-0 sm:w-[150px]">
@@ -2057,7 +2057,7 @@ function DeltaVLadder() {
                 <p className="text-[13px] text-moss sm:hidden">{b.who}</p>
               </div>
               <div className="min-w-0 flex-1">
-                <div className="h-4 min-w-[2px] rounded-r bg-ink" style={{ width: (b.dv / MAX) * 100 + '%' }} />
+                <div className="h-4 min-w-[2px] rounded-r-[3px] bg-ink" style={{ width: (b.dv / MAX) * 100 + '%' }} />
               </div>
               <p className="w-10 shrink-0 text-right font-semibold tabular-nums">{b.dv.toFixed(2)}</p>
               <p className="hidden w-28 shrink-0 text-moss sm:block">{b.who}</p>
@@ -2110,7 +2110,7 @@ function RefuelingInfographic() {
             <div className="grid max-w-[210px] grid-cols-7 gap-2">
               {Array.from({ length: N }).map((_, i) => (
                 <svg key={i} viewBox="0 0 15 40" className="w-full" aria-hidden="true">
-                  <path d="M7.5 0C12 4 14 9 14 14V40H1V14C1 9 3 4 7.5 0Z" fill="#9DBF98" />
+                  <path d="M7.5 0C12 4 14 9 14 14V40H1V14C1 9 3 4 7.5 0Z" fill="#9CA3AF" />
                 </svg>
               ))}
             </div>

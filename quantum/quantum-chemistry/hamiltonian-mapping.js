@@ -208,20 +208,20 @@ function HamiltonianMapping() {
                 React.createElement('svg', { width: 220, height: 160, viewBox: '0 0 220 160', className: 'mt-2 block w-full' },
                   mol.atoms.map(function(atom, i) {
                     return React.createElement('g', { key: 'atom-' + i },
-                      React.createElement('circle', { cx: atom.x, cy: atom.y, r: atom.symbol === 'H' ? 18 : 24, fill: '#2A5A47', stroke: '#818cf8', strokeWidth: 2 }),
-                      React.createElement('text', { x: atom.x, y: atom.y + 5, fill: '#EEF5EA', fontSize: '14', fontWeight: 'bold', textAnchor: 'middle' }, atom.symbol)
+                      React.createElement('circle', { cx: atom.x, cy: atom.y, r: atom.symbol === 'H' ? 18 : 24, fill: '#3F4A5D', stroke: '#818cf8', strokeWidth: 2 }),
+                      React.createElement('text', { x: atom.x, y: atom.y + 5, fill: '#F9FAFB', fontSize: '14', fontWeight: 'bold', textAnchor: 'middle' }, atom.symbol)
                     );
                   }),
-                  React.createElement('line', { x1: mol.bond.x1, y1: mol.bond.y1, x2: mol.bond.x2, y2: mol.bond.y2, stroke: '#86AB96', strokeWidth: 3 }),
-                  React.createElement('text', { x: 110, y: 140, fill: '#D3E4CB', fontSize: '16', fontWeight: 'bold', textAnchor: 'middle' }, mol.label)
+                  React.createElement('line', { x1: mol.bond.x1, y1: mol.bond.y1, x2: mol.bond.x2, y2: mol.bond.y2, stroke: '#9CA3AF', strokeWidth: 3 }),
+                  React.createElement('text', { x: 110, y: 140, fill: '#E5E7EB', fontSize: '16', fontWeight: 'bold', textAnchor: 'middle' }, mol.label)
                 ),
 
                 // MO energy levels with active space selection
                 step >= 1 ? React.createElement('div', null,
-                  React.createElement('h4', { className: 'mb-1 text-center text-xs text-ghost' }, 'Molecular Orbitals (click to toggle active space)'),
+                  React.createElement('h3', { className: 'mb-1 text-center text-xs text-ghost' }, 'Molecular Orbitals (click to toggle active space)'),
                   React.createElement('svg', { width: 220, height: 30 + mol.orbitals.length * 30, viewBox: '0 0 220 ' + (30 + mol.orbitals.length * 30), className: 'block w-full' },
-                    React.createElement('line', { x1: 30, y1: 10, x2: 30, y2: 10 + mol.orbitals.length * 30, stroke: '#3E6F5A', strokeWidth: 1 }),
-                    React.createElement('text', { x: 12, y: 20, fill: '#86AB96', fontSize: '8', textAnchor: 'middle' }, 'E'),
+                    React.createElement('line', { x1: 30, y1: 10, x2: 30, y2: 10 + mol.orbitals.length * 30, stroke: '#5D687A', strokeWidth: 1 }),
+                    React.createElement('text', { x: 12, y: 20, fill: '#9CA3AF', fontSize: '8', textAnchor: 'middle' }, 'E'),
 
                     mol.orbitals.map(function(orb, i) {
                       var y = 15 + i * 30;
@@ -235,20 +235,20 @@ function HamiltonianMapping() {
                         // Orbital line
                         React.createElement('line', {
                           x1: 50, y1: y, x2: 130, y2: y,
-                          stroke: isActive ? (orb.occupied ? '#818cf8' : '#6366f1') : '#2A5A47',
+                          stroke: isActive ? (orb.occupied ? '#818cf8' : '#6366f1') : '#3F4A5D',
                           strokeWidth: 2,
                           strokeDasharray: isActive ? undefined : '4,3'
                         }),
                         // Label
-                        React.createElement('text', { x: 145, y: y + 4, fill: isActive ? '#D3E4CB' : '#3E6F5A', fontSize: '11' }, orb.label),
+                        React.createElement('text', { x: 145, y: y + 4, fill: isActive ? '#E5E7EB' : '#5D687A', fontSize: '11' }, orb.label),
                         // Frozen label
-                        !isActive ? React.createElement('text', { x: 190, y: y + 4, fill: '#86AB96', fontSize: '8' }, 'frozen') : null,
+                        !isActive ? React.createElement('text', { x: 190, y: y + 4, fill: '#9CA3AF', fontSize: '8' }, 'frozen') : null,
                         // Electron arrows
                         orb.electrons >= 1 ? React.createElement('text', {
-                          x: 75, y: y - 3, fill: isActive ? '#fbbf24' : '#3E6F5A', fontSize: '14', textAnchor: 'middle'
+                          x: 75, y: y - 3, fill: isActive ? '#fbbf24' : '#5D687A', fontSize: '14', textAnchor: 'middle'
                         }, '↑') : null,
                         orb.electrons >= 2 ? React.createElement('text', {
-                          x: 95, y: y - 3, fill: isActive ? '#fbbf24' : '#3E6F5A', fontSize: '14', textAnchor: 'middle'
+                          x: 95, y: y - 3, fill: isActive ? '#fbbf24' : '#5D687A', fontSize: '14', textAnchor: 'middle'
                         }, '↓') : null
                       );
                     })
@@ -294,22 +294,22 @@ function HamiltonianMapping() {
                     return React.createElement('g', { key: 'q-' + i },
                       React.createElement('text', {
                         x: 10, y: y + 4,
-                        fill: isFrozen ? '#2A5A47' : (isHighlighted ? '#818cf8' : '#A9C7B2'),
+                        fill: isFrozen ? '#3F4A5D' : (isHighlighted ? '#818cf8' : '#C1C7D0'),
                         fontSize: '11', fontWeight: isHighlighted ? 'bold' : 'normal'
                       }, 'q' + i),
                       React.createElement('line', {
                         x1: 30, y1: y, x2: 200, y2: y,
-                        stroke: isFrozen ? '#174434' : (isHighlighted ? '#818cf8' : '#3E6F5A'),
+                        stroke: isFrozen ? '#2B3548' : (isHighlighted ? '#818cf8' : '#5D687A'),
                         strokeWidth: isHighlighted ? 2.5 : 1,
                         strokeDasharray: isFrozen ? '3,3' : undefined
                       }),
-                      React.createElement('circle', { cx: 30, cy: y, r: 3, fill: isFrozen ? '#174434' : (isHighlighted ? '#818cf8' : '#86AB96') })
+                      React.createElement('circle', { cx: 30, cy: y, r: 3, fill: isFrozen ? '#2B3548' : (isHighlighted ? '#818cf8' : '#9CA3AF') })
                     );
                   })
                 ),
 
                 step >= 3 ? React.createElement('div', null,
-                  React.createElement('h4', { className: 'mb-1 mt-3 text-xs text-ghost' },
+                  React.createElement('h3', { className: 'mb-1 mt-3 text-xs text-ghost' },
                     'Hamiltonian (' + totalTerms + ' Pauli terms, ' + mapping.toUpperCase() + ')'
                   ),
                   React.createElement('div', { className: 'space-y-1 max-h-[160px] overflow-y-auto' },
@@ -355,7 +355,7 @@ function HamiltonianMapping() {
             React.createElement('div', { className: LAB_UI.dark },
               React.createElement('h3', { className: LAB_UI.labelOnDark }, 'Scaling: Pauli Terms vs Molecule Size'),
               React.createElement('svg', { width: barW, height: barH, viewBox: '0 0 ' + barW + ' ' + barH, className: 'mt-3 block h-auto w-full max-w-[280px] tabular-nums' },
-                React.createElement('rect', { x: barPad.left, y: barPad.top, width: barPlotW, height: barPlotH, fill: '#0A2E22', rx: 4 }),
+                React.createElement('rect', { x: barPad.left, y: barPad.top, width: barPlotW, height: barPlotH, fill: '#182032', rx: 4 }),
 
                 COMPLEXITY_DATA.map(function(d, i) {
                   var barWidth = (barPlotW / COMPLEXITY_DATA.length) * 0.6;
@@ -367,19 +367,19 @@ function HamiltonianMapping() {
                   return React.createElement('g', { key: d.key },
                     React.createElement('rect', {
                       x: x, y: y, width: barWidth, height: barHeight,
-                      fill: isSelected ? '#818cf8' : '#3E6F5A', rx: 3
+                      fill: isSelected ? '#818cf8' : '#5D687A', rx: 3
                     }),
                     React.createElement('text', {
                       x: x + barWidth / 2, y: y - 5,
-                      fill: isSelected ? '#818cf8' : '#A9C7B2', fontSize: '10', textAnchor: 'middle', fontWeight: 'bold'
+                      fill: isSelected ? '#818cf8' : '#C1C7D0', fontSize: '10', textAnchor: 'middle', fontWeight: 'bold'
                     }, d.terms),
                     React.createElement('text', {
                       x: x + barWidth / 2, y: barPad.top + barPlotH + 14,
-                      fill: '#D3E4CB', fontSize: '10', textAnchor: 'middle'
+                      fill: '#E5E7EB', fontSize: '10', textAnchor: 'middle'
                     }, d.label),
                     React.createElement('text', {
                       x: x + barWidth / 2, y: barPad.top + barPlotH + 26,
-                      fill: '#86AB96', fontSize: '9', textAnchor: 'middle'
+                      fill: '#9CA3AF', fontSize: '9', textAnchor: 'middle'
                     }, d.qubits + 'q')
                   );
                 })

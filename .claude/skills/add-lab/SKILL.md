@@ -35,8 +35,8 @@ Keep the `<head>` as it is (font, Tailwind, `theme.js`, `base.css`) and the scri
 Put one component per file in `<slug>/`.
 
 - Style with the `LAB_UI` classes from `components/ui.js` (stage, panel, inset, dark, btn, segment, field, range, stat…), not ad-hoc ones. `disc-golf/disc-visualization.js` shows the usual layout.
-- Dark figures go on `deep` (`#06231A`) with plot areas in `#0A2E22` and grid lines in `#174434`. Canvas and SVG text is Archivo. Use color only where it means something, and keep numbers in text colors.
-- Don't use `ant` red in a lab. The home page has its own colors, set in `index.html`; labs use the ones in `components/theme.js`.
+- Dark figures go on `deep` (`#111827`) with plot areas in `#182032` and grid lines in `#2B3548`; the other figure grays are in `CLAUDE.md`. Canvas and SVG text is Archivo. Use color only where it means something, and keep numbers in text colors.
+- Don't use `ant` blue in a lab, except where blue is a data color. It belongs to the ant on the home page and to focus rings.
 - All scripts on a page share one global scope. Give top-level names something unique, never reuse a name from `ui.js` (`TEXT_LINK`, `PageHeader`, `REDUCED_MOTION`…), and when a page has several scripts, declare with `var` and alias the hooks: `var { useState: useStateSF } = React;`.
 - Cancel animation frames and timers in the effect's cleanup.
 - Make the physics or math correct, and state any simplification on the page.

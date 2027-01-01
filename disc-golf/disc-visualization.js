@@ -196,7 +196,7 @@ function DiscVisualization() {
                   </defs>
 
                   {/* Airflow direction label */}
-                  <text x={30} y={25} fill="#A9C7B2" fontSize="12">Airflow →</text>
+                  <text x={30} y={25} fill="#C1C7D0" fontSize="12">Airflow →</text>
 
                   {/* Streamlines */}
                   {streamlines.map((line, i) => {
@@ -213,7 +213,7 @@ function DiscVisualization() {
                   })}
 
                   {/* Disc body */}
-                  <path d={discPath} fill="#86AB96" stroke="#D3E4CB" strokeWidth="2" />
+                  <path d={discPath} fill="#9CA3AF" stroke="#E5E7EB" strokeWidth="2" />
 
                   {/* Spin indicator */}
                   <g transform={`rotate(${spinPhase}, ${cx}, ${cy})`}>

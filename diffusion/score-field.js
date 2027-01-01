@@ -125,7 +125,7 @@ function ScoreField() {
   // blue at the peaks.
   var densityColor = function(norm) {
     var mix = function(low, high) { return Math.round(low + (high - low) * norm); };
-    return 'rgb(' + mix(10, 40) + ',' + mix(46, 96) + ',' + mix(34, 190) + ')';
+    return 'rgb(' + mix(24, 40) + ',' + mix(32, 96) + ',' + mix(50, 190) + ')';
   };
   var heatmapCells = [];
   if (showDensity) {
@@ -247,10 +247,10 @@ function ScoreField() {
                 React.createElement('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, className: 'block h-auto w-full' },
                   React.createElement('defs', null,
                     React.createElement('marker', { id: 'scoreArrow', markerWidth: '4', markerHeight: '4', refX: '4', refY: '2', orient: 'auto' },
-                      React.createElement('polygon', { points: '0,0 4,2 0,4', fill: '#A9C7B2' })
+                      React.createElement('polygon', { points: '0,0 4,2 0,4', fill: '#C1C7D0' })
                     )
                   ),
-                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#0A2E22', rx: 8 }),
+                  React.createElement('rect', { x: 0, y: 0, width: W, height: H, fill: '#182032', rx: 8 }),
 
                   // Density heatmap
                   heatmapCells,
@@ -271,7 +271,7 @@ function ScoreField() {
                   particleElements,
 
                   // Labels
-                  React.createElement('text', { x: W / 2, y: 14, fill: '#A9C7B2', fontSize: '11', textAnchor: 'middle' },
+                  React.createElement('text', { x: W / 2, y: 14, fill: '#C1C7D0', fontSize: '11', textAnchor: 'middle' },
                     'Step ' + animStep + ' / ' + TOTAL_DENOISE_STEPS
                   )
                 )
