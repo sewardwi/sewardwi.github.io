@@ -18,16 +18,16 @@ const FEATURED = [
     description: 'A paper on RL decoders for the surface code. Matching still wins, but barely on correlated noise.',
   },
   {
-    title: 'AI Anti-Aircraft Turret', href: '/anti-aircraft/', image: '/images/home/turret.webp',
-    alt: 'The turret aiming at a marked point on the curved path it predicts for the plane, its shots on their way.',
-    description: 'Fly the plane while the turret leads its shots. Switch on a trained model to predict your path.',
+    title: 'Wave Field Diffusion', href: '/wave-field-diffusion/', image: '/images/home/wave-field-diffusion.webp',
+    alt: 'Orange and blue rings spreading from four points and interfering where they meet.',
+    description: 'A diffusion model made of waves instead of attention. Pick a number and it turns static into a voice.',
   },
 ];
 
 const REPOS = [
   {
-    title: 'Wave Field Diffusion', href: '/wave-field-diffusion/',
-    description: 'A diffusion model that trades attention for waves. Pick a number and it says it, live in your browser.',
+    title: 'AI Anti-Aircraft Turret', href: '/anti-aircraft/',
+    description: 'Fly the plane while the turret leads its shots. Switch on a trained model to predict your path.',
   },
   {
     title: 'Hardwired QEC Decoder', href: 'https://github.com/sewardwi/hardwired-qec-decoder',
@@ -302,10 +302,10 @@ function Hero() {
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,32.5rem)_minmax(0,35rem)] lg:justify-between">
         <div>
           <h1 className="text-balance text-[2.1rem] font-bold leading-[1.1] tracking-[-0.02em] [word-spacing:0.04em] sm:text-[2.75rem]">
-            I’m William, a&nbsp;software engineer in&nbsp;quantum computing
+            Hi, I'm William
           </h1>
           <p className="mt-5 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
-            I’m interning at Keysight and finishing an M.S. in computer science at Northeastern.
+            I'm interning at Keysight and finishing an M.S. in computer science at Northeastern.
             Most of what I build sits where software meets physics.
           </p>
           <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
