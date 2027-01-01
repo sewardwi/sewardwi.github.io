@@ -243,7 +243,7 @@ Headings use balanced wrapping and paragraphs use pretty wrapping.
 
 Content sits in one centered column, 78rem at most including its margins, which leaves 1200px. Margins are 24px, or 16px below 640px. The nav and footer share the column, so every left edge lines up.
 
-- **Page header:** 48px under the nav (64px from 640px), the title, then the introduction up to 38rem wide. No band and no rule; white space separates it from what follows.
+- **Page header:** 48px under the nav (64px from 640px), the title, then the introduction up to 38rem wide. No band and no rule; white space separates it from what follows. A page that opens with something to use (Wave Field Diffusion) puts its controls to the right of the introduction and the figure straight below, so both fit on the first screen.
 - **Heading beside content:** About and Edvantia repeat the homepage's 4 and 8 column split, with ruled rows on the right.
 - **Homepage, first screen:** the hero is at least one screen tall less the nav bar, and the bar rests on the bottom edge. From 1024px the introduction (up to 32.5rem) and the ant (up to 35rem) sit side by side, 64px or more apart. Three equal project pictures follow, 48px below.
 - **Homepage, below it:** "More projects" and "Background" put the heading in 4 of 12 columns and the content in 8. Labs are two large, then three smaller, so the smaller ones line up with the projects above.

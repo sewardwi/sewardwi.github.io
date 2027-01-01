@@ -59,18 +59,25 @@ function SideSection({ title, note, children }) {
 }
 
 /*
- * <PageHeader title description [parent]>
+ * <PageHeader title description [parent] [aside]>
  *   parent: the href of the lab this page belongs to ('/quantum/'); shows a
  *           link back to it above the title
+ *   aside:  goes to the right of the title and description on wide screens,
+ *           under them on narrow ones
  * Children go under the description: links, or anything the page opens with.
  */
-function PageHeader({ title, description, parent, children }) {
+function PageHeader({ title, description, parent, aside, children }) {
   const lab = parent && SITE.labs.find(l => l.href === parent);
   return (
     <header className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
       {lab && <a href={lab.href} className={TEXT_LINK + ' mb-4 inline-block'}>{lab.label}</a>}
-      <h1 className="max-w-[50rem] text-balance text-[2.1rem] font-bold leading-[1.1] tracking-[-0.02em] [word-spacing:0.04em] sm:text-[2.75rem]">{title}</h1>
-      {description && <div className="mt-5 max-w-[38rem] text-pretty text-lg leading-relaxed text-moss">{description}</div>}
+      <div className={aside ? 'grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-end' : undefined}>
+        <div>
+          <h1 className="max-w-[50rem] text-balance text-[2.1rem] font-bold leading-[1.1] tracking-[-0.02em] [word-spacing:0.04em] sm:text-[2.75rem]">{title}</h1>
+          {description && <div className="mt-5 max-w-[38rem] text-pretty text-lg leading-relaxed text-moss">{description}</div>}
+        </div>
+        {aside}
+      </div>
       {children}
     </header>
   );

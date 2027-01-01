@@ -22,13 +22,15 @@ Building blocks are in `components/ui.js`, and each page ends with `renderPage(<
 - **Section landing pages** (`quantum/`, `rocketry/`): `<SectionPage title description items>`, which shows the items as the same picture tiles as the home page (`Work`); each item has a frame of its page, 1.83:1, in `images/labs/` (or `images/home/`).
 - **Lab (visualization) pages**: `<LabPage title description [parent]>` with one `<VizSection>` per visualization (`diffusion/` is a good example). `parent` is the lab's href (`'/quantum/'`) on a sub-page and shows a link back to it. Inside visualizations, style with the `LAB_UI` class vocabulary at the bottom of `components/ui.js` (stage, panel, inset, dark, btn, segment, range, stat…) instead of ad-hoc classes, so every lab stays consistent.
 - **Rocketry sims**: the canvas is dark (it's space); the controls and page around it are light like the rest, from `rocketry/sim-core.js`.
-- **Project pages**: `qec-rl-comparison/` and `edvantia/` use `<PageHeader>`, with one `BUTTON` and text links beside it. `<SideSection>` puts a section's heading on the left and ruled rows beside it, as on the home page; About and Edvantia use it. Edvantia's text is data at the top of `edvantia/edvantia.js`; its code is private, so link the live site, not the repo. `anti-aircraft/` is static HTML with the same classes, because its game code looks elements up by id; only its header is React.
+- **Project pages**: `qec-rl-comparison/` and `edvantia/` use `<PageHeader>`, with one `BUTTON` and text links beside it. `<PageHeader aside>` puts something to the right of the introduction. `<SideSection>` puts a section's heading on the left and ruled rows beside it, as on the home page; About and Edvantia use it. Edvantia's text is data at the top of `edvantia/edvantia.js`; its code is private, so link the live site, not the repo.
+- **`wave-field-diffusion/`** runs the project's trained voice model in the browser. `engine/model.js` is a port of the PyTorch model, checked against it to about 3 parts in a million; its slow parts are `engine/kernels.ts`, compiled to the committed `kernels.wasm` (the command is at the top of the file). `engine/export.py` packs a checkpoint from the project's repo into `model.bin`. The numbers in `results.js` and the 91-of-120 accuracy on the page are measurements, so re-measure them if the model, step count or guidance changes.
+- **`anti-aircraft/`** is static HTML with the same classes, because its game code looks elements up by id; only its header is React.
 
 ## Current Sections
 - `quantum/` — Quantum computing (simple visualizations, quantum chemistry, arrow of time)
 - `rocketry/` — Artemis II and Starship lunar mission simulations (shared code in `rocketry/sim-core.js`)
 - `diffusion/`, `disc-golf/`, `biefeld-brown/` — single-page labs
-- Project pages: `anti-aircraft/` (game + ML pipeline in `training/`), `qec-rl-comparison/`, `edvantia/`
+- Project pages: `anti-aircraft/` (game + ML pipeline in `training/`), `qec-rl-comparison/`, `edvantia/`, `wave-field-diffusion/`
 
 ## Tech Stack
 - Plain HTML, CSS, JavaScript (no build tools)

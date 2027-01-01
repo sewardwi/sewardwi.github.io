@@ -26,8 +26,8 @@ const FEATURED = [
 
 const REPOS = [
   {
-    title: 'Wave Field Diffusion', href: 'https://github.com/sewardwi/wave-field-diffusion',
-    description: 'A diffusion model built on wave field dynamics.',
+    title: 'Wave Field Diffusion', href: '/wave-field-diffusion/',
+    description: 'A diffusion model that trades attention for waves. Pick a number and it says it, live in your browser.',
   },
   {
     title: 'Hardwired QEC Decoder', href: 'https://github.com/sewardwi/hardwired-qec-decoder',
@@ -284,7 +284,7 @@ function RepoList({ title, repos }) {
       <ul className="border-t border-rule">
         {repos.map(r => (
           <li key={r.href} className="grid gap-x-8 gap-y-1 border-b border-rule py-4 sm:grid-cols-[15rem_1fr]">
-            <a href={r.href} {...OUTSIDE} className={TEXT_LINK + ' justify-self-start self-start'}>{r.title}</a>
+            <a href={r.href} {...(r.href.startsWith('/') ? {} : OUTSIDE)} className={TEXT_LINK + ' justify-self-start self-start'}>{r.title}</a>
             <p className="text-pretty leading-normal text-moss">{r.description}</p>
           </li>
         ))}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wave Field Diffusion — William Seward</title>
+  <meta name="description" content="A diffusion model that swaps attention for damped waves. Pick a number and the trained model says it, running live in your browser." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&display=swap" />
+  <link rel="stylesheet" href="/components/base.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/components/theme.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script src="engine/model.js"></script>
+  <script src="engine/client.js"></script>
+</head>
+<body class="bg-white font-sans text-ink">
+  <nav id="navbar"></nav>
+  <div id="root"></div>
+  <footer id="footer"></footer>
+
+  <script type="text/babel" src="/components/navbar.js"></script>
+  <!-- ?v=2 skips copies browsers saved before PageHeader had `aside`, which would hide the number buttons. -->
+  <script type="text/babel" src="/components/ui.js?v=2"></script>
+  <script type="text/babel" src="speak.js"></script>
+  <script type="text/babel" src="waves.js"></script>
+  <script type="text/babel" src="results.js"></script>
+  <script type="text/babel">
+    renderPage(
+      <>
+        <Speak
+          title="Wave Field Diffusion"
+          description={
+            <>
+              <p>
+                A diffusion model that trades attention for waves. Each attention head becomes a damped ripple, and the
+                ripples change shape as the model turns noise into a picture or a voice. Click multiple times on a number
+                to see it produced different ways.
+              </p>
+              <p className="mt-6 text-base text-ink">
+                <a href="https://github.com/sewardwi/wave-field-diffusion" {...OUTSIDE} className={TEXT_LINK}>View on GitHub</a>
+              </p>
+            </>
+          }
+        />
+        <main className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pb-32">
+          <VizSection><Ripples /></VizSection>
+          <VizSection><LearnedWaves /></VizSection>
+          <VizSection><Results /></VizSection>
+        </main>
+      </>
+    );
+  </script>
+  <script type="text/babel" src="/components/footer.js"></script>
+
+<script data-goatcounter="https://wsewy4.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

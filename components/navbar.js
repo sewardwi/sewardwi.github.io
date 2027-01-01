@@ -31,8 +31,8 @@
     { href: '/edvantia/',          label: 'Edvantia',                blurb: 'News reports on the assets you follow' },
     { href: '/qec-rl-comparison/', label: 'QEC RL Comparison',       blurb: 'RL for quantum error correction' },
     { href: '/anti-aircraft/',     label: 'AI Anti-Aircraft Turret', blurb: 'An ML turret that leads its shots' },
+    { href: '/wave-field-diffusion/', label: 'Wave Field Diffusion', blurb: 'A diffusion model made of waves' },
     { href: 'https://github.com/sewardwi/bb-neural-decoder',                     label: 'BB Neural Decoder',           blurb: 'Decoding bivariate bicycle codes',  external: true },
-    { href: 'https://github.com/sewardwi/wave-field-diffusion',                  label: 'Wave Field Diffusion',        blurb: 'A wave-field-based diffusion model',  external: true },
     { href: 'https://github.com/sewardwi/hardwired-qec-decoder',                 label: 'Hardwired QEC Decoder',       blurb: 'Neural decoding in FPGA logic',  external: true },
     { href: 'https://github.com/sewardwi/simulated-launch-vehicle-flight-stack', label: 'Launch Vehicle Flight Stack', blurb: 'Launch sim to ground station', external: true },
   ];
