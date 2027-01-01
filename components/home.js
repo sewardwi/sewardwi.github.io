@@ -26,16 +26,9 @@ const FEATURED = [
 
 const REPOS = [
   {
-    title: 'BB Neural Decoder', href: 'https://github.com/sewardwi/bb-neural-decoder',
-    description: 'A neural network decoder for bivariate bicycle codes, a family of high-rate quantum LDPC codes.',
-  },
-  {
     title: 'Wave Field Diffusion', href: 'https://github.com/sewardwi/wave-field-diffusion',
     description: 'A diffusion model built on wave field dynamics.',
   },
-];
-
-const EARLY_REPOS = [
   {
     title: 'Hardwired QEC Decoder', href: 'https://github.com/sewardwi/hardwired-qec-decoder',
     description:
@@ -43,17 +36,12 @@ const EARLY_REPOS = [
       'The goal is PyMatching-level accuracy in tens of nanoseconds.',
   },
   {
-    title: 'Reweave', href: 'https://github.com/sewardwi/reweave',
-    description:
-      'Finds duplicated logic and architectural drift in AI-written code. It aims to fix them with ' +
-      'pull requests that are checked against the tests.',
+    title: 'BB Neural Decoder', href: 'https://github.com/sewardwi/bb-neural-decoder',
+    description: 'A neural network decoder for bivariate bicycle codes, a family of high-rate quantum LDPC codes.',
   },
-  {
-    title: 'Sightline', href: 'https://github.com/sewardwi/sightline-football',
-    description:
-      'Measures how much of a foul the referee could actually see, by tracing sight lines from the official’s ' +
-      'eye to the contact and scoring how much other players block.',
-  },
+];
+
+const EARLY_REPOS = [
   {
     title: 'Launch Vehicle Flight Stack', href: 'https://github.com/sewardwi/simulated-launch-vehicle-flight-stack',
     description: 'An end-to-end flight software stack: launch simulator, flight state machine, telemetry protocol, and ground station.',
@@ -350,7 +338,6 @@ function HomePage() {
       <section className="grid gap-x-8 gap-y-8 pt-20 sm:pt-24 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionTitle>More projects</SectionTitle>
-          <p className="mt-3 text-lg leading-relaxed text-moss">The code for these is on GitHub.</p>
         </div>
         <div className="grid gap-12 lg:col-span-8">
           <RepoList repos={REPOS} />
@@ -361,7 +348,7 @@ function HomePage() {
       <section id="labs" className="scroll-mt-14 pt-24 sm:pt-32">
         <SectionTitle>Labs</SectionTitle>
         <p className="mt-3 max-w-[34rem] text-pretty text-lg leading-relaxed text-moss">
-          Simulations of things I wanted to understand. They all run in your browser.
+          Simulations of things I wanted to understand.
         </p>
         <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-6">
           {HOME_LABS.map((lab, i) => (

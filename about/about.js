@@ -11,7 +11,6 @@
 const ABOUT_CURRENTLY = [
   { label: 'Working', title: 'R&D Software Engineering Intern, Quantum Computing', detail: 'Keysight Technologies, Cambridge, MA' },
   { label: 'Studying', title: 'M.S. Computer Science (PlusOne)', detail: 'Northeastern University, expected May 2027' },
-  { label: 'This semester', title: 'Agentic AI and Quantum Computation & Information', detail: 'Graduate coursework, Fall 2026' },
 ];
 
 const EXPERIENCE = [
@@ -218,7 +217,7 @@ function AboutPage() {
               <a href={SITE.github} {...OUTSIDE} className={TEXT_LINK}>GitHub</a>
             </p>
           </div>
-          <dl className="grid content-start gap-6 sm:grid-cols-3 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:pt-1">
+          <dl className="grid content-start gap-6 sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:pt-1">
             {ABOUT_CURRENTLY.map(c => (
               <div key={c.label}>
                 <dt className="text-[15px] text-moss">{c.label}</dt>

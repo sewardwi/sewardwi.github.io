@@ -34,8 +34,6 @@
     { href: 'https://github.com/sewardwi/bb-neural-decoder',                     label: 'BB Neural Decoder',           blurb: 'Decoding bivariate bicycle codes',  external: true },
     { href: 'https://github.com/sewardwi/wave-field-diffusion',                  label: 'Wave Field Diffusion',        blurb: 'A wave-field-based diffusion model',  external: true },
     { href: 'https://github.com/sewardwi/hardwired-qec-decoder',                 label: 'Hardwired QEC Decoder',       blurb: 'Neural decoding in FPGA logic',  external: true },
-    { href: 'https://github.com/sewardwi/reweave',                               label: 'Reweave',                     blurb: 'Codebase health for the AI era',  external: true },
-    { href: 'https://github.com/sewardwi/sightline-football',                    label: 'Sightline',                   blurb: 'What could the referee see?',  external: true },
     { href: 'https://github.com/sewardwi/simulated-launch-vehicle-flight-stack', label: 'Launch Vehicle Flight Stack', blurb: 'Launch sim to ground station', external: true },
   ];
 
