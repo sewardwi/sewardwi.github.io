@@ -28,9 +28,9 @@
   ];
 
   const PROJECTS = [
-    { href: '/anti-aircraft/',     label: 'AI Anti-Aircraft Turret', blurb: 'An ML turret that leads its shots' },
-    { href: '/qec-rl-comparison/', label: 'QEC RL Comparison',       blurb: 'RL for quantum error correction' },
     { href: '/edvantia/',          label: 'Edvantia',                blurb: 'News reports on the assets you follow' },
+    { href: '/qec-rl-comparison/', label: 'QEC RL Comparison',       blurb: 'RL for quantum error correction' },
+    { href: '/anti-aircraft/',     label: 'AI Anti-Aircraft Turret', blurb: 'An ML turret that leads its shots' },
     { href: 'https://github.com/sewardwi/bb-neural-decoder',                     label: 'BB Neural Decoder',           blurb: 'Decoding bivariate bicycle codes',  external: true },
     { href: 'https://github.com/sewardwi/wave-field-diffusion',                  label: 'Wave Field Diffusion',        blurb: 'A wave-field-based diffusion model',  external: true },
     { href: 'https://github.com/sewardwi/hardwired-qec-decoder',                 label: 'Hardwired QEC Decoder',       blurb: 'Neural decoding in FPGA logic',  external: true },
